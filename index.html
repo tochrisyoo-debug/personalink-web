@@ -1745,7 +1745,21 @@
                     </select>
                 </div>
 
-                <!-- DRAG & DROP RESUME UPLOAD -->
+                <fieldset id="position-questions" disabled hidden class="space-y-4 text-xs text-brand-navy">
+<label class="block font-bold"><span lang="en">Desired annual base salary range (USD)</span><span lang="ko" hidden>희망 기본연봉 범위(미국 달러)</span> *
+<input name="Desired_Base_Salary_Range" required pattern=".*\S.*" type="text" maxlength="80" placeholder="$80,000 – $95,000" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 font-normal"></label>
+<fieldset><legend class="font-bold mb-1"><span lang="en">Can you relocate to the location listed in this posting?</span><span lang="ko" hidden>공고에 안내된 근무지로 이주하실 수 있나요?</span> *</legend>
+<div class="flex flex-wrap gap-x-5"><label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="Relocation" value="Yes" required><span lang="en">Yes</span><span lang="ko" hidden>예</span></label>
+<label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="Relocation" value="No" required><span lang="en">No</span><span lang="ko" hidden>아니요</span></label>
+<label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="Relocation" value="Already within commuting distance" required><span lang="en">Already within commuting distance</span><span lang="ko" hidden>이미 통근 가능</span></label></div></fieldset>
+<fieldset><legend class="font-bold mb-1"><span lang="en">Are you currently legally authorized to work in the United States?</span><span lang="ko" hidden>현재 미국에서 합법적으로 근무할 자격이 있으신가요?</span> *</legend>
+<div class="flex flex-wrap gap-x-5"><label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="US_Work_Authorization" value="Yes" required><span lang="en">Yes</span><span lang="ko" hidden>예</span></label>
+<label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="US_Work_Authorization" value="No" required><span lang="en">No</span><span lang="ko" hidden>아니요</span></label></div></fieldset>
+<fieldset><legend class="font-bold mb-1"><span lang="en">Do you now or will you in the future require employer visa sponsorship to work in the United States?</span><span lang="ko" hidden>현재 또는 향후 미국에서 근무하기 위해 고용주의 비자 스폰서십이 필요하신가요?</span> *</legend>
+<div class="flex flex-wrap gap-x-5"><label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="Visa_Sponsorship" value="Yes" required><span lang="en">Yes</span><span lang="ko" hidden>예</span></label>
+<label class="inline-flex items-center gap-2 py-3 cursor-pointer"><input type="radio" name="Visa_Sponsorship" value="No" required><span lang="en">No</span><span lang="ko" hidden>아니요</span></label></div></fieldset>
+</fieldset>
+                    <!-- DRAG & DROP RESUME UPLOAD -->
                 <div>
                     <label class="block text-xs font-bold text-brand-navy mb-1" data-i18n="resume-attach-resume-file-pdf-doc">Attach Resume File (PDF, DOC, DOCX) *</label>
                     <div id="candidate-dropzone" onclick="document.getElementById('cand-file').click()" class="border-2 border-dashed border-slate-300 hover:border-brand-orange rounded-xl p-5 text-center cursor-pointer transition-all bg-slate-50 hover:bg-brand-orange-light/30 group">
@@ -3212,6 +3226,14 @@
         function openCandidateModal(job = null) {
             window.clearLumiAttachment?.();
             document.getElementById('candidate-modal').classList.remove('hidden');
+            const questions = document.getElementById('position-questions');
+            if (document.getElementById('candidate-position-id').value !== (job?.id || '')) {
+                questions.querySelectorAll('input').forEach(input => {
+                    if (input.type === 'radio') input.checked = false;
+                    else input.value = '';
+                });
+            }
+            questions.hidden = questions.disabled = !job?.active;
             document.getElementById('candidate-position-id').value = job ? job.id : '';
             const notes = document.getElementById('cand-resume-text');
             const draft = positionPrefix && notes.value.startsWith(positionPrefix.trimEnd())
