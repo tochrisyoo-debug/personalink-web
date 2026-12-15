@@ -152,6 +152,29 @@
         html[lang="ko"] #view-home [data-i18n="hero-headline"] .gradient-text {
             display: block;
         }
+
+        html[lang="ko"] :is([data-i18n$="-intro-title"], [data-i18n$="-intro-desc"],
+            [data-i18n="emp-title"], [data-i18n="emp-sub"], [data-i18n="hero-subheading"],
+            #view-about h3, #view-about h4, #view-about p) {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+            line-height: 1.65;
+        }
+        html[lang="ko"] h1:is([data-i18n$="-intro-title"], [data-i18n="emp-title"]) {
+            line-height: 1.3;
+        }
+        html[lang="ko"] #view-about [data-i18n="about-intro-desc"] {
+            max-width: 46rem;
+        }
+        html[lang="ko"] #view-about p:not([data-i18n="about-intro-desc"]) {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+        html[lang="ko"] #view-about .grid p {
+            font-size: 0.9375rem;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
@@ -1383,23 +1406,23 @@
 
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8 text-sm text-brand-charcoal leading-relaxed">
                 <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 shadow-sm">
-                    <h3 class="text-xl font-bold text-brand-navy mb-3">Our Core Business Philosophy</h3>
-                    <p>
+                    <h3 class="text-xl font-bold text-brand-navy mb-3" data-i18n="about-philosophy">Our Core Business Philosophy</h3>
+                    <p data-i18n="about-approach">
                         We believe that successful hiring in complex technical sectors cannot be accomplished through automated algorithms alone. Specialized positions in semiconductor equipment, EV battery manufacturing, and cross-border management require direct sourcing, genuine industry understanding, and thorough human evaluation.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-                        <h4 class="font-bold text-brand-navy text-base mb-2"><i class="fa-solid fa-map-location-dot text-brand-orange mr-2"></i> Georgia Base, National Scope</h4>
-                        <p class="text-xs text-brand-muted leading-relaxed">
+                        <h4 class="font-bold text-brand-navy text-base mb-2"><i class="fa-solid fa-map-location-dot text-brand-orange mr-2"></i> <span data-i18n="about-reach">Georgia Base, National Scope</span></h4>
+                        <p class="text-xs text-brand-muted leading-relaxed" data-i18n="about-regions">
                             Located near major Southeastern industrial and technological corridors, we recruit for operations nationwide including Georgia, Texas, North Carolina, Alabama, Tennessee, and California.
                         </p>
                     </div>
 
                     <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm">
-                        <h4 class="font-bold text-brand-navy text-base mb-2"><i class="fa-solid fa-user-shield text-brand-orange mr-2"></i> Stealth & Confidentiality</h4>
-                        <p class="text-xs text-brand-muted leading-relaxed">
+                        <h4 class="font-bold text-brand-navy text-base mb-2"><i class="fa-solid fa-user-shield text-brand-orange mr-2"></i> <span data-i18n="about-privacy">Stealth & Confidentiality</span></h4>
+                        <p class="text-xs text-brand-muted leading-relaxed" data-i18n="about-discretion">
                             We protect our clients' confidential search projects and our candidates' active career status with strict professional discretion throughout the recruiting cycle.
                         </p>
                     </div>
@@ -2003,6 +2026,12 @@
                 "about-intro-label": "ABOUT PERSONA LINK",
                 "about-intro-title": "Specialized Search Firm Based in Georgia",
                 "about-intro-desc": "Persona Link is a specialized recruiting and executive search firm headquartered in Georgia, serving clients and candidates across the United States.",
+                "about-philosophy": "Our Core Business Philosophy",
+                "about-approach": "We believe that successful hiring in complex technical sectors cannot be accomplished through automated algorithms alone. Specialized positions in semiconductor equipment, EV battery manufacturing, and cross-border management require direct sourcing, genuine industry understanding, and thorough human evaluation.",
+                "about-reach": "Georgia Base, National Scope",
+                "about-regions": "Located near major Southeastern industrial and technological corridors, we recruit for operations nationwide including Georgia, Texas, North Carolina, Alabama, Tennessee, and California.",
+                "about-privacy": "Stealth & Confidentiality",
+                "about-discretion": "We protect our clients' confidential search projects and our candidates' active career status with strict professional discretion throughout the recruiting cycle.",
                 "contact-intro-label": "GET IN TOUCH",
                 "contact-intro-title": "Connect with Persona Link",
                 "contact-intro-desc": "For employer hiring inquiries, candidate submissions, or general questions.",
@@ -2094,7 +2123,13 @@
                 "jobs-intro-desc": "비공개 채용 기회를 살펴보고 향후 채용을 위해 인재풀에 등록하세요. 인재풀에 표시된 직무는 현재 채용이 확정된 공고가 아닙니다.",
                 "about-intro-label": "회사 소개",
                 "about-intro-title": "조지아주에 본사를 둔 채용 전문 기업",
-                "about-intro-desc": "Persona Link는 미국 전역의 기업과 구직자를 연결하며 전문 인력과 임원 채용을 지원합니다.",
+                "about-intro-desc": "페르소나링크는 미국 전역에서 기업과 전문 인력을 연결하고 임원 채용을 지원합니다.",
+                "about-philosophy": "페르소나링크의 채용 철학",
+                "about-approach": "반도체 장비, 전기차 배터리 제조, 해외 법인 운영처럼 전문성이 필요한 분야에서는 자동화된 서류 심사만으로 후보자의 역량을 파악하기 어렵습니다. 페르소나링크의 채용 전문가는 각 산업과 직무에 맞는 인재를 직접 찾고 후보자의 실무 경험과 역량을 면밀히 검토합니다.",
+                "about-reach": "조지아에서 미국 전역으로",
+                "about-regions": "미국 남동부의 주요 산업 단지와 가까운 조지아주를 거점으로 텍사스, 노스캐롤라이나, 앨라배마, 테네시, 캘리포니아 등 미국 전역에서 기업의 채용을 지원합니다.",
+                "about-privacy": "기업과 후보자의 정보 보호",
+                "about-discretion": "채용 전 과정에서 기업의 비공개 채용 계획과 후보자의 이직 의사를 철저히 보호합니다.",
                 "contact-intro-label": "문의하기",
                 "contact-intro-title": "Persona Link에 문의하세요",
                 "contact-intro-desc": "기업 채용 상담, 이력서 제출, 기타 문의를 받습니다.",
