@@ -128,8 +128,18 @@
             background: #94A3B8;
         }
 
-        html[lang="ko"] #view-home .hero-copy {
+        #view-home .hero-copy {
             container-type: inline-size;
+        }
+        html[lang="en"] #view-home [data-i18n="hero-headline"] {
+            font-size: 1.75rem;
+            font-size: clamp(1.625rem, 8.35cqw, 3.375rem);
+            line-height: 1.28;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
+        }
+        html[lang="en"] #view-home [data-i18n="hero-headline"] .gradient-text {
+            white-space: nowrap;
         }
         html[lang="ko"] #view-home [data-i18n="hero-headline"] {
             font-size: 2rem;
@@ -2003,7 +2013,7 @@
                 "nav-candidate-cta": "Candidate Portal",
                 "nav-primary-cta": "REQUEST TALENT",
                 "hero-badge": "U.S. RECRUITING & EXECUTIVE SEARCH FIRM",
-                "hero-headline": "Specialized Talent for Hard-to-Fill Positions.",
+                "hero-headline": "Specialized Talent for <span class='gradient-text'>Hard-to-Fill</span> Positions.",
                 "hero-subheading": "We help companies across the United States recruit specialized engineering, semiconductor equipment, field service, manufacturing, IT, executive, and Korean-English bilingual talent.",
                 "cta-request-talent": "REQUEST TALENT",
                 "cta-view-opportunities": "VIEW OPPORTUNITIES",
