@@ -175,6 +175,21 @@
         html[lang="ko"] #view-about .grid p {
             font-size: 0.9375rem;
         }
+
+        html[lang="ko"] .page-view:not(#view-jobs) :is(h2,h3,h4,p,li,label,button,[data-i18n^="ui-"]) {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+        html[lang="ko"] .page-view:not(#view-jobs) :is(h2,h3,h4) {
+            text-wrap: balance;
+            line-height: 1.4;
+        }
+        html[lang="ko"] .page-view:not(#view-jobs) p:not([data-i18n$="-intro-desc"]) {
+            text-wrap: pretty;
+        }
+        html[lang="ko"] :is(#view-employers,#view-expertise,#view-semiconductor,#view-bilingual,#view-contact,#view-request-talent) :is(p,li,label) {
+            line-height: 1.7;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
@@ -183,7 +198,7 @@
         <div class="max-w-7xl mx-auto w-full flex justify-between items-center">
             <div class="flex items-center gap-2 text-slate-300">
                 <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-brand-orange/20 text-brand-orange border border-brand-orange/30">
-                    <i class="fa-solid fa-bolt mr-1 text-[10px]"></i> Employer Fast-Track
+                    <i class="fa-solid fa-bolt mr-1 text-[10px]"></i> <span data-i18n="ui-employer-fast-track">Employer Fast-Track</span>
                 </span>
                 <span class="hidden sm:inline" data-i18n="topbar-msg">Need critical talent in Engineering, Semiconductor, or Manufacturing?</span>
             </div>
@@ -209,7 +224,7 @@
                         <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
                             PERSONA<span class="text-brand-orange">LINK</span>
                         </span>
-                        <span class="text-[10px] tracking-widest text-slate-400 uppercase font-semibold">Recruiting & Executive Search</span>
+                        <span class="text-[10px] tracking-widest text-slate-400 uppercase font-semibold" data-i18n="ui-recruiting-executive-search">Recruiting & Executive Search</span>
                     </div>
                 </a>
 
@@ -257,7 +272,7 @@
             <a href="#contact" onclick="navigateTo('contact'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-contact">Contact Us</a>
             <div class="pt-2 border-t border-slate-800 flex flex-col gap-2">
                 <button onclick="switchLanguage(); toggleMobileMenu();" class="w-full text-left py-2 text-slate-300 font-semibold text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-globe text-brand-orange"></i> Switch Language (EN / 한국어)
+                    <i class="fa-solid fa-globe text-brand-orange"></i> <span data-i18n="ui-switch-language-en">Switch Language (EN / 한국어)</span>
                 </button>
             </div>
         </div>
@@ -331,7 +346,7 @@
                         <div class="lg:col-span-5 relative">
                             <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-2xl border border-slate-200 text-brand-navy relative z-10">
                                 <div class="absolute -top-3 -right-3 bg-brand-orange text-white text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">
-                                    Employer Fast-Track
+                                    <span data-i18n="ui-employer-fast-track">Employer Fast-Track</span>
                                 </div>
                                 <h3 class="text-xl font-bold text-brand-navy mb-1" data-i18n="quick-widget-title">What Position Do You Need to Fill?</h3>
                                 <p class="text-xs text-brand-muted mb-6" data-i18n="quick-widget-sub">Select your industry requirement to initiate a specialized recruiter review.</p>
@@ -343,8 +358,8 @@
                                                 <i class="fa-solid fa-microchip"></i>
                                             </div>
                                             <div>
-                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange">Semiconductor & Equipment</div>
-                                                <div class="text-[11px] text-brand-muted">Field Service, Process, Fab Cleanroom</div>
+                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange" data-i18n="ui-semiconductor-equipment">Semiconductor & Equipment</div>
+                                                <div class="text-[11px] text-brand-muted" data-i18n="ui-field-service-process-fab-cleanroom">Field Service, Process, Fab Cleanroom</div>
                                             </div>
                                         </div>
                                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-brand-orange"></i>
@@ -356,8 +371,8 @@
                                                 <i class="fa-solid fa-gear"></i>
                                             </div>
                                             <div>
-                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange">Engineering & Manufacturing</div>
-                                                <div class="text-[11px] text-brand-muted">Mechanical, Electrical, Production</div>
+                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange" data-i18n="ui-engineering-manufacturing">Engineering & Manufacturing</div>
+                                                <div class="text-[11px] text-brand-muted" data-i18n="ui-mechanical-electrical-production">Mechanical, Electrical, Production</div>
                                             </div>
                                         </div>
                                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-brand-orange"></i>
@@ -369,8 +384,8 @@
                                                 <i class="fa-solid fa-language"></i>
                                             </div>
                                             <div>
-                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange">Korean-English Bilingual</div>
-                                                <div class="text-[11px] text-brand-muted">Plant Leaders, HQ Liaisons, Engineers</div>
+                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange" data-i18n="ui-korean-english-bilingual">Korean-English Bilingual</div>
+                                                <div class="text-[11px] text-brand-muted" data-i18n="ui-plant-leaders-hq-liaisons-engineers">Plant Leaders, HQ Liaisons, Engineers</div>
                                             </div>
                                         </div>
                                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-brand-orange"></i>
@@ -382,8 +397,8 @@
                                                 <i class="fa-solid fa-car-battery"></i>
                                             </div>
                                             <div>
-                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange">Automotive & EV Battery</div>
-                                                <div class="text-[11px] text-brand-muted">Cell Engineers, Assembly, Supply Chain</div>
+                                                <div class="text-sm font-bold text-brand-navy group-hover:text-brand-orange" data-i18n="ui-automotive-ev-battery">Automotive & EV Battery</div>
+                                                <div class="text-[11px] text-brand-muted" data-i18n="ui-cell-engineers-assembly-supply-chain">Cell Engineers, Assembly, Supply Chain</div>
                                             </div>
                                         </div>
                                         <i class="fa-solid fa-chevron-right text-xs text-slate-400 group-hover:text-brand-orange"></i>
@@ -416,9 +431,9 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div class="rounded-2xl border border-slate-200 bg-brand-light overflow-hidden shadow-sm card-hover flex flex-col justify-between group">
                             <div class="h-48 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Semiconductor+Cleanroom';" alt="Semiconductor Cleanroom Fab" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Semiconductor+Cleanroom';" data-alt-key="ui-image-semiconductor-cleanroom-fab" alt="Semiconductor Cleanroom Fab" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay flex items-end p-4">
-                                    <span class="px-2.5 py-1 rounded bg-brand-orange text-white text-[11px] font-bold">Semiconductor & Fab Tech</span>
+                                    <span class="px-2.5 py-1 rounded bg-brand-orange text-white text-[11px] font-bold" data-i18n="ui-semiconductor-fab-tech">Semiconductor & Fab Tech</span>
                                 </div>
                             </div>
                             <div class="p-6 flex-grow flex flex-col justify-between">
@@ -429,17 +444,17 @@
                                     </p>
                                 </div>
                                 <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-brand-navy flex items-center justify-between">
-                                    <span>Persona Link Solution:</span>
-                                    <span class="text-brand-orange font-bold">Targeted Sourcing</span>
+                                    <span data-i18n="ui-persona-link-solution">Persona Link Solution:</span>
+                                    <span class="text-brand-orange font-bold" data-i18n="ui-targeted-sourcing">Targeted Sourcing</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="rounded-2xl border border-slate-200 bg-brand-light overflow-hidden shadow-sm card-hover flex flex-col justify-between group">
                             <div class="h-48 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Bilingual+Global+Meeting';" alt="Global Business Meeting" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Bilingual+Global+Meeting';" data-alt-key="ui-image-global-business-meeting" alt="Global Business Meeting" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay flex items-end p-4">
-                                    <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[11px] font-bold">Cross-Border Leadership</span>
+                                    <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[11px] font-bold" data-i18n="ui-cross-border-leadership">Cross-Border Leadership</span>
                                 </div>
                             </div>
                             <div class="p-6 flex-grow flex flex-col justify-between">
@@ -450,17 +465,17 @@
                                     </p>
                                 </div>
                                 <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-brand-navy flex items-center justify-between">
-                                    <span>Persona Link Solution:</span>
-                                    <span class="text-purple-600 font-bold">Bilingual Recruiter Network</span>
+                                    <span data-i18n="ui-persona-link-solution">Persona Link Solution:</span>
+                                    <span class="text-purple-600 font-bold" data-i18n="ui-bilingual-recruiter-network">Bilingual Recruiter Network</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="rounded-2xl border border-slate-200 bg-brand-light overflow-hidden shadow-sm card-hover flex flex-col justify-between group">
                             <div class="h-48 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Industrial+Manufacturing';" alt="Automated Manufacturing Line" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Industrial+Manufacturing';" data-alt-key="ui-image-automated-manufacturing-line" alt="Automated Manufacturing Line" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay flex items-end p-4">
-                                    <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[11px] font-bold">Plant & Operations</span>
+                                    <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[11px] font-bold" data-i18n="ui-plant-operations">Plant & Operations</span>
                                 </div>
                             </div>
                             <div class="p-6 flex-grow flex flex-col justify-between">
@@ -471,8 +486,8 @@
                                     </p>
                                 </div>
                                 <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-brand-navy flex items-center justify-between">
-                                    <span>Persona Link Solution:</span>
-                                    <span class="text-blue-600 font-bold">Dedicated Search Partner</span>
+                                    <span data-i18n="ui-persona-link-solution">Persona Link Solution:</span>
+                                    <span class="text-blue-600 font-bold" data-i18n="ui-dedicated-search-partner">Dedicated Search Partner</span>
                                 </div>
                             </div>
                         </div>
@@ -495,7 +510,7 @@
                             <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy mt-2" data-i18n="spec-title">Specialized Recruiting Practices</h2>
                         </div>
                         <a href="#expertise" onclick="navigateTo('expertise')" class="mt-4 md:mt-0 text-sm font-bold text-brand-orange hover:text-brand-orange-hover flex items-center gap-2">
-                            <span>Explore All Disciplines</span>
+                            <span data-i18n="ui-explore-all-disciplines">Explore All Disciplines</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -504,9 +519,9 @@
                         
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Semiconductor';" alt="Semiconductor Equipment" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Semiconductor';" data-alt-key="ui-image-semiconductor-equipment" alt="Semiconductor Equipment" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-brand-orange text-white text-[10px] font-extrabold uppercase">High-Tech Practice</span>
+                                    <span class="px-2.5 py-1 rounded bg-brand-orange text-white text-[10px] font-extrabold uppercase" data-i18n="ui-high-tech-practice">High-Tech Practice</span>
                                     <i class="fa-solid fa-microchip text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -517,22 +532,22 @@
                                         Specialized recruiting for engineering, equipment installation, cleanroom operations, maintenance, and field-service roles supporting U.S. fab facilities.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Field Service Engineers (FSE)</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Equipment & Process Engineers</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> Fab Facilities & Cleanroom Operations</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> <span data-i18n="ui-field-service-engineers-fse">Field Service Engineers (FSE)</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> <span data-i18n="ui-equipment-process-engineers">Equipment & Process Engineers</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange text-[10px]"></i> <span data-i18n="ui-fab-facilities-cleanroom-operations">Fab Facilities & Cleanroom Operations</span></li>
                                     </ul>
                                 </div>
                                 <a href="#semiconductor" onclick="navigateTo('semiconductor')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Learn More</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-learn-more">Learn More</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1558442074-3c19857bc1dc?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=EV+Battery+Manufacturing';" alt="EV Battery Plant" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1558442074-3c19857bc1dc?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=EV+Battery+Manufacturing';" data-alt-key="ui-image-ev-battery-plant" alt="EV Battery Plant" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[10px] font-extrabold uppercase">Gigafactory & OEM</span>
+                                    <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-gigafactory-oem">Gigafactory & OEM</span>
                                     <i class="fa-solid fa-car-battery text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -543,22 +558,22 @@
                                         Sourcing technical and leadership talent for battery cell manufacturing, gigafactories, and Tier-1 automotive component suppliers across the Southeast and Nationwide.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> Battery Cell & Module Engineers</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> Automated Assembly Technicians</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> Quality & Supply Chain Directors</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> <span data-i18n="ui-battery-cell-module-engineers">Battery Cell & Module Engineers</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> <span data-i18n="ui-automated-assembly-technicians">Automated Assembly Technicians</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-600 text-[10px]"></i> <span data-i18n="ui-quality-supply-chain-directors">Quality & Supply Chain Directors</span></li>
                                     </ul>
                                 </div>
                                 <a href="#request-talent" onclick="navigateTo('request-talent')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Discuss EV Hiring Need</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-discuss-ev-hiring-need">Discuss EV Hiring Need</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Manufacturing+Engineering';" alt="Engineering Plant Operations" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Manufacturing+Engineering';" data-alt-key="ui-image-engineering-plant-operations" alt="Engineering Plant Operations" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Industrial Operations</span>
+                                    <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-industrial-operations">Industrial Operations</span>
                                     <i class="fa-solid fa-industry text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -569,22 +584,22 @@
                                         Recruiting mechanical, electrical, maintenance, production, and plant operations leadership for demanding industrial manufacturing operations.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Plant Managers & Operations Leads</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Maintenance & EH&S Managers</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Process & Automation Engineers</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> <span data-i18n="ui-plant-managers-operations-leads">Plant Managers & Operations Leads</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> <span data-i18n="ui-maintenance-eh-s-managers">Maintenance & EH&S Managers</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> <span data-i18n="ui-process-automation-engineers">Process & Automation Engineers</span></li>
                                     </ul>
                                 </div>
                                 <a href="#request-talent" onclick="navigateTo('request-talent')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Request Engineering Talent</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-request-engineering-talent">Request Engineering Talent</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Bilingual+Network';" alt="Global Network Connection" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Bilingual+Network';" data-alt-key="ui-image-global-network-connection" alt="Global Network Connection" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[10px] font-extrabold uppercase">HQ & Subsidiary</span>
+                                    <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-hq-subsidiary">HQ & Subsidiary</span>
                                     <i class="fa-solid fa-language text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -595,22 +610,22 @@
                                         Specialized capability sourcing bilingual professionals capable of bridging technical, operational, and managerial needs between U.S. subsidiaries and international HQs.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> Executive & HQ Liaison Roles</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> Bilingual Technical Engineers</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> HR, Legal & Finance Leadership</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> <span data-i18n="ui-executive-hq-liaison-roles">Executive & HQ Liaison Roles</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> <span data-i18n="ui-bilingual-technical-engineers">Bilingual Technical Engineers</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-600 text-[10px]"></i> <span data-i18n="ui-hr-legal-finance-leadership">HR, Legal & Finance Leadership</span></li>
                                     </ul>
                                 </div>
                                 <a href="#bilingual" onclick="navigateTo('bilingual')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Bilingual Overview</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-bilingual-overview">Bilingual Overview</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Cloud+Security+Infrastructure';" alt="Server Network Data Center" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Cloud+Security+Infrastructure';" data-alt-key="ui-image-server-network-data-center" alt="Server Network Data Center" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-cyan-600 text-white text-[10px] font-extrabold uppercase">Enterprise Tech</span>
+                                    <span class="px-2.5 py-1 rounded bg-cyan-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-enterprise-tech">Enterprise Tech</span>
                                     <i class="fa-solid fa-server text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -621,22 +636,22 @@
                                         Placing software engineers, cloud architects, data specialists, and IT infrastructure professionals into corporate and manufacturing technology teams.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> Enterprise Cloud Architects</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> MES & Industrial IT Specialists</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> Cybersecurity & Infrastructure Leads</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> <span data-i18n="ui-enterprise-cloud-architects">Enterprise Cloud Architects</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> <span data-i18n="ui-mes-industrial-it-specialists">MES & Industrial IT Specialists</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-600 text-[10px]"></i> <span data-i18n="ui-cybersecurity-infrastructure-leads">Cybersecurity & Infrastructure Leads</span></li>
                                     </ul>
                                 </div>
                                 <a href="#request-talent" onclick="navigateTo('request-talent')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Request IT Talent</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-request-it-talent">Request IT Talent</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
 
                         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-hover overflow-hidden group flex flex-col justify-between">
                             <div class="h-40 overflow-hidden relative">
-                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Executive+Corporate+Office';" alt="Corporate Executive Boardroom" class="w-full h-full object-cover img-zoom">
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=Executive+Corporate+Office';" data-alt-key="ui-image-corporate-executive-boardroom" alt="Corporate Executive Boardroom" class="w-full h-full object-cover img-zoom">
                                 <div class="absolute inset-0 image-card-overlay p-4 flex items-start justify-between">
-                                    <span class="px-2.5 py-1 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">Confidential Search</span>
+                                    <span class="px-2.5 py-1 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-confidential-search">Confidential Search</span>
                                     <i class="fa-solid fa-user-tie text-white text-2xl"></i>
                                 </div>
                             </div>
@@ -647,13 +662,13 @@
                                         Confidential executive search and functional leadership recruiting across HR, Accounting, Finance, Supply Chain, and Corporate Administration.
                                     </p>
                                     <ul class="text-xs text-brand-slate space-y-1.5 mb-6 font-medium">
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> HR Directors & Talent Acquisition</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> Controllers & Senior Accountants</li>
-                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> Supply Chain & Logistics Managers</li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> <span data-i18n="ui-hr-directors-talent-acquisition">HR Directors & Talent Acquisition</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> <span data-i18n="ui-controllers-senior-accountants">Controllers & Senior Accountants</span></li>
+                                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-600 text-[10px]"></i> <span data-i18n="ui-supply-chain-logistics-managers">Supply Chain & Logistics Managers</span></li>
                                     </ul>
                                 </div>
                                 <a href="#request-talent" onclick="navigateTo('request-talent')" class="text-xs font-bold text-brand-navy group-hover:text-brand-orange flex items-center gap-1 transition-colors">
-                                    <span>Start Executive Search</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                    <span><span data-i18n="ui-start-executive-search">Start Executive Search</span></span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
                                 </a>
                             </div>
                         </div>
@@ -721,26 +736,26 @@
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700 backdrop-blur">
-                            <div class="text-xs font-bold text-brand-orange uppercase mb-1">Semiconductor</div>
-                            <h4 class="font-bold text-base text-white">Global Semiconductor Equipment Manufacturer</h4>
+                            <div class="text-xs font-bold text-brand-orange uppercase mb-1" data-i18n="ui-semiconductor">Semiconductor</div>
+                            <h4 class="font-bold text-base text-white" data-i18n="ui-global-semiconductor-equipment-manufacturer">Global Semiconductor Equipment Manufacturer</h4>
                             <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                                Recruited Field Service Engineers and Equipment Technicians for cleanroom fab operations across major U.S. manufacturing hubs.
+                                <span data-i18n="ui-recruited-field-service-engineers-and-equipment">Recruited Field Service Engineers and Equipment Technicians for cleanroom fab operations across major U.S. manufacturing hubs.</span>
                             </p>
                         </div>
 
                         <div class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700 backdrop-blur">
-                            <div class="text-xs font-bold text-brand-orange uppercase mb-1">EV & Battery</div>
-                            <h4 class="font-bold text-base text-white">Global EV Battery Cell Facility</h4>
+                            <div class="text-xs font-bold text-brand-orange uppercase mb-1" data-i18n="ui-ev-battery">EV & Battery</div>
+                            <h4 class="font-bold text-base text-white" data-i18n="ui-global-ev-battery-cell-facility">Global EV Battery Cell Facility</h4>
                             <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                                Sourced bilingual process engineers, automated cell assembly specialists, and EH&S supervisors for large-scale plant commissioning.
+                                <span data-i18n="ui-sourced-bilingual-process-engineers-automated-cell">Sourced bilingual process engineers, automated cell assembly specialists, and EH&S supervisors for large-scale plant commissioning.</span>
                             </p>
                         </div>
 
                         <div class="p-6 rounded-2xl bg-slate-800/80 border border-slate-700 backdrop-blur">
-                            <div class="text-xs font-bold text-brand-orange uppercase mb-1">Automotive</div>
-                            <h4 class="font-bold text-base text-white">Tier-1 Automotive Component Supplier</h4>
+                            <div class="text-xs font-bold text-brand-orange uppercase mb-1" data-i18n="ui-automotive">Automotive</div>
+                            <h4 class="font-bold text-base text-white" data-i18n="ui-tier-1-automotive-component-supplier">Tier-1 Automotive Component Supplier</h4>
                             <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-                                Placed Plant Managers, Quality Control Directors, and Materials Logistics Managers supporting Southeast OEM supply chains.
+                                <span data-i18n="ui-placed-plant-managers-quality-control-directors">Placed Plant Managers, Quality Control Directors, and Materials Logistics Managers supporting Southeast OEM supply chains.</span>
                             </p>
                         </div>
                     </div>
@@ -762,7 +777,7 @@
                             <span data-i18n="cta-request-talent">REQUEST TALENT NOW</span>
                         </a>
                         <a href="#contact" onclick="navigateTo('contact')" class="bg-white/20 hover:bg-white/30 text-white border border-white/40 px-6 py-4 rounded-xl font-bold text-base transition-all">
-                            <span>Schedule Consultation</span>
+                            <span data-i18n="ui-schedule-consultation">Schedule Consultation</span>
                         </a>
                     </div>
                 </div>
@@ -810,24 +825,24 @@
                             <div class="border-b border-slate-200 pb-6">
                                 <h3 class="text-base font-bold text-brand-navy mb-4 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-brand-orange-light text-brand-orange flex items-center justify-center text-xs font-bold">1</span>
-                                    <span>Company & Contact Details</span>
+                                    <span data-i18n="ui-company-contact-details">Company & Contact Details</span>
                                 </h3>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-company">Company Name *</label>
-                                        <input type="text" id="req-company" name="Company_Name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" placeholder="e.g., Global Tech Manufacturing">
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-company" data-i18n="ui-company-name">Company Name *</label>
+                                        <input type="text" id="req-company" name="Company_Name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" data-placeholder-key="ui-e-g-global-tech-manufacturing" placeholder="e.g., Global Tech Manufacturing">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-contact">Contact Name *</label>
-                                        <input type="text" id="req-contact" name="Contact_Name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" placeholder="e.g., Jane Doe">
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-contact" data-i18n="ui-contact-name">Contact Name *</label>
+                                        <input type="text" id="req-contact" name="Contact_Name" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" data-placeholder-key="ui-e-g-jane-doe" placeholder="e.g., Jane Doe">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-email">Business Email *</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-email" data-i18n="ui-business-email">Business Email *</label>
                                         <input type="email" id="req-email" name="Business_Email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" placeholder="jdoe@company.com">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-phone">Phone Number</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-phone" data-i18n="ui-phone-number">Phone Number</label>
                                         <input type="tel" id="req-phone" name="Phone_Number" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" placeholder="(404) 555-0199">
                                     </div>
                                 </div>
@@ -837,56 +852,56 @@
                             <div class="border-b border-slate-200 pb-6">
                                 <h3 class="text-base font-bold text-brand-navy mb-4 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-brand-orange-light text-brand-orange flex items-center justify-center text-xs font-bold">2</span>
-                                    <span>Position Requirements</span>
+                                    <span data-i18n="ui-position-requirements">Position Requirements</span>
                                 </h3>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-title">Job Title Needed *</label>
-                                        <input type="text" id="req-title" name="Job_Title_Needed" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" placeholder="e.g., Semiconductor Field Service Engineer">
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-title" data-i18n="ui-job-title-needed">Job Title Needed *</label>
+                                        <input type="text" id="req-title" name="Job_Title_Needed" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/20 text-sm outline-none" data-placeholder-key="ui-e-g-semiconductor-field-service-engineer" placeholder="e.g., Semiconductor Field Service Engineer">
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-industry">Industry Category</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-industry" data-i18n="ui-industry-category">Industry Category</label>
                                         <select id="req-industry" name="Industry_Category" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none bg-white">
-                                            <option value="Semiconductor & Equipment">Semiconductor & Equipment</option>
-                                            <option value="Engineering & Manufacturing">Engineering & Manufacturing</option>
-                                            <option value="Automotive & EV Battery">Automotive & EV Battery</option>
-                                            <option value="Korean-English Bilingual">Korean-English Bilingual</option>
-                                            <option value="IT, Cloud & Cybersecurity">IT, Cloud & Cybersecurity</option>
-                                            <option value="Corporate Functions (HR, Finance)">Corporate Functions (HR, Finance)</option>
-                                            <option value="Construction & Infrastructure">Construction & Infrastructure</option>
-                                            <option value="Other Industry">Other Industry</option>
+                                            <option value="Semiconductor & Equipment" data-i18n="ui-semiconductor-equipment">Semiconductor & Equipment</option>
+                                            <option value="Engineering & Manufacturing" data-i18n="ui-engineering-manufacturing">Engineering & Manufacturing</option>
+                                            <option value="Automotive & EV Battery" data-i18n="ui-automotive-ev-battery">Automotive & EV Battery</option>
+                                            <option value="Korean-English Bilingual" data-i18n="ui-korean-english-bilingual">Korean-English Bilingual</option>
+                                            <option value="IT, Cloud & Cybersecurity" data-i18n="ui-it-cloud-cybersecurity">IT, Cloud & Cybersecurity</option>
+                                            <option value="Corporate Functions (HR, Finance)" data-i18n="ui-corporate-functions-hr-finance">Corporate Functions (HR, Finance)</option>
+                                            <option value="Construction & Infrastructure" data-i18n="ui-construction-infrastructure">Construction & Infrastructure</option>
+                                            <option value="Other Industry" data-i18n="ui-other-industry">Other Industry</option>
                                         </select>
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-openings">Number of Openings</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-openings" data-i18n="ui-number-of-openings">Number of Openings</label>
                                         <select id="req-openings" name="Number_of_Openings" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none bg-white">
-                                            <option value="1 Position">1 Position</option>
-                                            <option value="2-5 Positions">2-5 Positions</option>
-                                            <option value="5-10 Positions">5-10 Positions</option>
-                                            <option value="10+ Positions (Bulk Recruiting)">10+ Positions (Bulk Recruiting)</option>
+                                            <option value="1 Position" data-i18n="ui-1-position">1 Position</option>
+                                            <option value="2-5 Positions" data-i18n="ui-2-5-positions">2-5 Positions</option>
+                                            <option value="5-10 Positions" data-i18n="ui-5-10-positions">5-10 Positions</option>
+                                            <option value="10+ Positions (Bulk Recruiting)" data-i18n="ui-10-positions-bulk-recruiting">10+ Positions (Bulk Recruiting)</option>
                                         </select>
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-location">Job Location (City, State / Remote)</label>
-                                        <input type="text" id="req-location" name="Job_Location" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" placeholder="e.g., Atlanta, GA or Austin, TX">
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-location" data-i18n="ui-job-location-city-state-remote">Job Location (City, State / Remote)</label>
+                                        <input type="text" id="req-location" name="Job_Location" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" data-placeholder-key="ui-e-g-atlanta-ga-or-austin" placeholder="e.g., Atlanta, GA or Austin, TX">
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-salary">Target Salary Range</label>
-                                        <input type="text" id="req-salary" name="Target_Salary_Range" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" placeholder="e.g., $90,000 - $120,000">
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-salary" data-i18n="ui-target-salary-range">Target Salary Range</label>
+                                        <input type="text" id="req-salary" name="Target_Salary_Range" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" data-placeholder-key="ui-e-g-90-000-120-000" placeholder="e.g., $90,000 - $120,000">
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-urgency">Hiring Urgency</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-urgency" data-i18n="ui-hiring-urgency">Hiring Urgency</label>
                                         <select id="req-urgency" name="Hiring_Urgency" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none bg-white">
-                                            <option value="Immediate (Critical Vacancy)">Immediate (Critical Vacancy)</option>
-                                            <option value="Within 30 Days">Within 30 Days</option>
-                                            <option value="Within 60-90 Days">Within 60-90 Days</option>
-                                            <option value="Pipeline Building">Pipeline Building</option>
+                                            <option value="Immediate (Critical Vacancy)" data-i18n="ui-immediate-critical-vacancy">Immediate (Critical Vacancy)</option>
+                                            <option value="Within 30 Days" data-i18n="ui-within-30-days">Within 30 Days</option>
+                                            <option value="Within 60-90 Days" data-i18n="ui-within-60-90-days">Within 60-90 Days</option>
+                                            <option value="Pipeline Building" data-i18n="ui-pipeline-building">Pipeline Building</option>
                                         </select>
                                     </div>
                                 </div>
@@ -896,27 +911,27 @@
                             <div>
                                 <h3 class="text-base font-bold text-brand-navy mb-4 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-brand-orange-light text-brand-orange flex items-center justify-center text-xs font-bold">3</span>
-                                    <span>Specialized Qualifications & Job Details</span>
+                                    <span data-i18n="ui-specialized-qualifications-job-details">Specialized Qualifications & Job Details</span>
                                 </h3>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-bilingual">Bilingual Requirement?</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-bilingual" data-i18n="ui-bilingual-requirement">Bilingual Requirement?</label>
                                         <select id="req-bilingual" name="Bilingual_Requirement" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none bg-white">
-                                            <option value="Not Required">Not Required (English Only)</option>
-                                            <option value="Korean-English Bilingual Preferred">Korean-English Bilingual Preferred</option>
-                                            <option value="Korean-English Bilingual Required">Korean-English Bilingual Required</option>
-                                            <option value="Other Language Needed">Other Language Needed</option>
+                                            <option value="Not Required" data-i18n="ui-not-required-english-only">Not Required (English Only)</option>
+                                            <option value="Korean-English Bilingual Preferred" data-i18n="ui-korean-english-bilingual-preferred">Korean-English Bilingual Preferred</option>
+                                            <option value="Korean-English Bilingual Required" data-i18n="ui-korean-english-bilingual-required">Korean-English Bilingual Required</option>
+                                            <option value="Other Language Needed" data-i18n="ui-other-language-needed">Other Language Needed</option>
                                         </select>
                                     </div>
 
                                     <div>
-                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-sponsorship">Work Authorization Requirement</label>
+                                        <label class="block text-xs font-bold text-brand-navy mb-1" for="req-sponsorship" data-i18n="ui-work-authorization-requirement">Work Authorization Requirement</label>
                                         <select id="req-sponsorship" name="Work_Authorization" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none bg-white">
-                                            <option value="U.S. Citizens / Green Card Only">U.S. Citizens / Green Card Only</option>
-                                            <option value="Open to STEM OPT / F-1 Students (3-Year Auth)">Open to STEM OPT / F-1 Students (3-Year Auth)</option>
-                                            <option value="Open to Visa Sponsorship (H-1B, E-2, etc.)">Open to Visa Sponsorship (H-1B, E-2, etc.)</option>
-                                            <option value="Flexible / To Be Discussed">Flexible / To Be Discussed</option>
+                                            <option value="U.S. Citizens / Green Card Only" data-i18n="ui-u-s-citizens-green-card-only">U.S. Citizens / Green Card Only</option>
+                                            <option value="Open to STEM OPT / F-1 Students (3-Year Auth)" data-i18n="ui-open-to-stem-opt-f-1">Open to STEM OPT / F-1 Students (3-Year Auth)</option>
+                                            <option value="Open to Visa Sponsorship (H-1B, E-2, etc.)" data-i18n="ui-open-to-visa-sponsorship-h-1b">Open to Visa Sponsorship (H-1B, E-2, etc.)</option>
+                                            <option value="Flexible / To Be Discussed" data-i18n="ui-flexible-to-be-discussed">Flexible / To Be Discussed</option>
                                         </select>
                                     </div>
                                 </div>
@@ -924,7 +939,7 @@
                                 <!-- DRAG & DROP JOB DESCRIPTION UPLOAD ZONE -->
                                 <div class="mb-4">
                                     <label class="block text-xs font-bold text-brand-navy mb-1">
-                                        Upload Job Description (PDF, DOCX, DOC, TXT)
+                                        <span data-i18n="ui-upload-job-description-pdf-docx-doc">Upload Job Description (PDF, DOCX, DOC, TXT)</span>
                                     </label>
                                     <div id="employer-dropzone" onclick="document.getElementById('req-jd-file').click()" class="border-2 border-dashed border-slate-300 hover:border-brand-orange rounded-2xl p-6 text-center cursor-pointer transition-all bg-slate-50 hover:bg-brand-orange-light/30 group">
                                         <input type="file" id="req-jd-file" name="Attached_Job_Description" accept=".pdf,.doc,.docx,.txt" class="hidden" onchange="handleEmployerFileSelect(this.files)">
@@ -934,9 +949,9 @@
                                                 <i class="fa-solid fa-cloud-arrow-up"></i>
                                             </div>
                                             <p class="text-xs font-bold text-brand-navy">
-                                                Drag and drop your Job Description file here, or <span class="text-brand-orange underline">Browse Files</span>
+                                                <span data-i18n="ui-drag-and-drop-your-job-description">Drag and drop your Job Description file here, or</span> <span class="text-brand-orange underline" data-i18n="ui-browse-files">Browse Files</span>
                                             </p>
-                                            <p class="text-[11px] text-brand-muted">Supports PDF, Word (.doc, .docx), or Text files (Max 15MB)</p>
+                                            <p class="text-[11px] text-brand-muted" data-i18n="ui-supports-pdf-word-doc-docx-or">Supports PDF, Word (.doc, .docx), or Text files (Max 15MB)</p>
                                         </div>
 
                                         <div id="employer-upload-selected" class="hidden flex items-center justify-between bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
@@ -959,9 +974,9 @@
                                 <div class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-bold text-brand-navy mb-1" for="req-jd">
-                                            Or Paste Job Description / Key Skill Requirements
+                                            <span data-i18n="ui-or-paste-job-description-key-skill">Or Paste Job Description / Key Skill Requirements</span>
                                         </label>
-                                        <textarea id="req-jd" name="Job_Details_Notes" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" placeholder="If not attaching a file, paste details regarding duties, required equipment experience, education, etc."></textarea>
+                                        <textarea id="req-jd" name="Job_Details_Notes" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-orange text-sm outline-none" data-placeholder-key="ui-if-not-attaching-a-file-paste" placeholder="If not attaching a file, paste details regarding duties, required equipment experience, education, etc."></textarea>
                                     </div>
                                 </div>
                             </div>
@@ -970,14 +985,14 @@
                             <div class="pt-4">
                                 <label class="flex items-start gap-2 text-xs text-brand-muted leading-relaxed mb-3">
                                 <input type="checkbox" name="Employer_Data_Consent" value="Yes" required class="mt-0.5 accent-orange-600">
-                                <span>I am authorized to submit this recruiting inquiry. I understand the JD and company information will be handled privately by Persona Link, and any public job advertisement requires separate approval.</span>
+                                <span data-i18n="ui-i-am-authorized-to-submit-this">I am authorized to submit this recruiting inquiry. I understand the JD and company information will be handled privately by Persona Link, and any public job advertisement requires separate approval.</span>
                             </label>
                                 <button type="submit" class="w-full bg-brand-orange hover:bg-brand-orange-hover text-white py-4 rounded-xl font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-paper-plane"></i>
-                                    <span>SUBMIT HIRING INQUIRY</span>
+                                    <span data-i18n="ui-submit-hiring-inquiry">SUBMIT HIRING INQUIRY</span>
                                 </button>
                                 <p class="text-center text-xs text-brand-muted mt-2">
-                                    Confidential submission. Your information will never be shared without authorization.
+                                    <span data-i18n="ui-confidential-submission-your-information-will-never">Confidential submission. Your information will never be shared without authorization.</span>
                                 </p>
                             </div>
 
@@ -992,44 +1007,44 @@
                             <div class="w-10 h-10 rounded-xl bg-brand-orange text-white flex items-center justify-center text-lg mb-4">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
-                            <h3 class="text-xl font-bold mb-2">Email Your Job Description Directly</h3>
+                            <h3 class="text-xl font-bold mb-2" data-i18n="ui-email-your-job-description-directly">Email Your Job Description Directly</h3>
                             <p class="text-xs text-slate-300 mb-6 leading-relaxed">
-                                Prefer to send your job description PDF or document straight from your email application?
+                                <span data-i18n="ui-prefer-to-send-your-job-description">Prefer to send your job description PDF or document straight from your email application?</span>
                             </p>
                             <a id="direct-email-btn" href="mailto:annie@personalink.me?subject=Hiring%20Inquiry%20-%20Persona%20Link" class="w-full bg-white text-brand-navy hover:bg-slate-100 py-3 px-4 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                <span id="email-display-label">Email: annie@personalink.me</span>
+                                <span id="email-display-label" data-i18n="ui-email-annie-personalink-me">Email: annie@personalink.me</span>
                             </a>
                             <p class="text-[11px] text-slate-400 mt-3 text-center">
-                                Direct Destination: <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">annie@personalink.me</code>
+                                <span data-i18n="ui-direct-destination">Direct Destination:</span> <code class="bg-slate-800 px-1 py-0.5 rounded text-amber-300">annie@personalink.me</code>
                             </p>
                         </div>
 
                         <!-- SLA / COMMITMENT -->
                         <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-                            <h4 class="text-sm font-bold text-brand-navy uppercase tracking-wider">The Persona Link Commitment</h4>
+                            <h4 class="text-sm font-bold text-brand-navy uppercase tracking-wider" data-i18n="ui-the-persona-link-commitment">The Persona Link Commitment</h4>
                             
                             <div class="flex items-start gap-3 text-xs">
                                 <i class="fa-solid fa-clock-rotate-left text-brand-orange text-base mt-0.5"></i>
                                 <div>
-                                    <strong class="block text-brand-navy font-bold">24-Hour Review SLA</strong>
-                                    <span class="text-brand-muted">A senior recruiter reviews every employer request within 1 business day.</span>
+                                    <strong class="block text-brand-navy font-bold" data-i18n="ui-24-hour-review-sla">24-Hour Review SLA</strong>
+                                    <span class="text-brand-muted" data-i18n="ui-a-senior-recruiter-reviews-every-employer">A senior recruiter reviews every employer request within 1 business day.</span>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3 text-xs">
                                 <i class="fa-solid fa-shield-halved text-brand-orange text-base mt-0.5"></i>
                                 <div>
-                                    <strong class="block text-brand-navy font-bold">Strict Client Confidentiality</strong>
-                                    <span class="text-brand-muted">Stealth search capability protects sensitive organizational changes or replacement searches.</span>
+                                    <strong class="block text-brand-navy font-bold" data-i18n="ui-strict-client-confidentiality">Strict Client Confidentiality</strong>
+                                    <span class="text-brand-muted" data-i18n="ui-stealth-search-capability-protects-sensitive-organizational">Stealth search capability protects sensitive organizational changes or replacement searches.</span>
                                 </div>
                             </div>
 
                             <div class="flex items-start gap-3 text-xs">
                                 <i class="fa-solid fa-bullseye text-brand-orange text-base mt-0.5"></i>
                                 <div>
-                                    <strong class="block text-brand-navy font-bold">No Risk Contingency Search</strong>
-                                    <span class="text-brand-muted">Fee structures aligned with successful candidate placement.</span>
+                                    <strong class="block text-brand-navy font-bold" data-i18n="ui-no-risk-contingency-search">No Risk Contingency Search</strong>
+                                    <span class="text-brand-muted" data-i18n="ui-fee-structures-aligned-with-successful-candidate">Fee structures aligned with successful candidate placement.</span>
                                 </div>
                             </div>
                         </div>
@@ -1046,7 +1061,7 @@
         <section id="view-employers" class="page-view hidden py-0 bg-white">
             <div class="relative bg-brand-navy text-white py-16 md:py-20 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-25">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Executive+Recruiting+Meeting';" alt="Executive Boardroom Meeting" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Executive+Recruiting+Meeting';" data-alt-key="ui-image-executive-boardroom-meeting" alt="Executive Boardroom Meeting" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span class="inline-block px-3 py-1 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="emp-tag">EMPLOYER RECRUITING SOLUTIONS</span>
@@ -1062,34 +1077,34 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                     <div class="p-8 rounded-2xl border-2 border-slate-200 bg-slate-50 relative card-hover">
-                        <div class="inline-block px-3 py-1 rounded bg-brand-navy text-white text-xs font-bold mb-4">PERFORMANCE SEARCH</div>
-                        <h3 class="text-2xl font-bold text-brand-navy mb-3">Contingency Direct Hire</h3>
+                        <div class="inline-block px-3 py-1 rounded bg-brand-navy text-white text-xs font-bold mb-4" data-i18n="ui-performance-search">PERFORMANCE SEARCH</div>
+                        <h3 class="text-2xl font-bold text-brand-navy mb-3" data-i18n="ui-contingency-direct-hire">Contingency Direct Hire</h3>
                         <p class="text-sm text-brand-muted leading-relaxed mb-6">
-                            Ideal for critical technical, engineering, and professional roles. You only pay a recruiting fee when you successfully hire a candidate presented by Persona Link.
+                            <span data-i18n="ui-ideal-for-critical-technical-engineering-and">Ideal for critical technical, engineering, and professional roles. You only pay a recruiting fee when you successfully hire a candidate presented by Persona Link.</span>
                         </p>
                         <ul class="text-xs text-brand-slate space-y-3 mb-8 font-medium">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Zero upfront financial risk</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Dedicated passive candidate sourcing</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Replacement guarantee period included</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-zero-upfront-financial-risk">Zero upfront financial risk</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-dedicated-passive-candidate-sourcing">Dedicated passive candidate sourcing</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-replacement-guarantee-period-included">Replacement guarantee period included</span></li>
                         </ul>
                         <a href="#request-talent" onclick="navigateTo('request-talent')" class="w-full bg-brand-orange hover:bg-brand-orange-hover text-white py-3 rounded-xl font-bold text-sm text-center block transition-all shadow-md">
-                            START CONTINGENCY SEARCH
+                            <span data-i18n="ui-start-contingency-search">START CONTINGENCY SEARCH</span>
                         </a>
                     </div>
 
                     <div class="p-8 rounded-2xl border-2 border-brand-navy bg-brand-navy text-white relative card-hover shadow-xl">
-                        <div class="inline-block px-3 py-1 rounded bg-brand-orange text-white text-xs font-bold mb-4">PRIORITY & CONFIDENTIAL</div>
-                        <h3 class="text-2xl font-bold text-white mb-3">Retained Executive Search</h3>
+                        <div class="inline-block px-3 py-1 rounded bg-brand-orange text-white text-xs font-bold mb-4" data-i18n="ui-priority-confidential">PRIORITY & CONFIDENTIAL</div>
+                        <h3 class="text-2xl font-bold text-white mb-3" data-i18n="ui-retained-executive-search">Retained Executive Search</h3>
                         <p class="text-xs text-slate-300 leading-relaxed mb-6">
-                            For C-suite, VP, Plant Manager, or confidential replacement searches requiring dedicated executive recruiter resources, market intelligence, and stealth outreach.
+                            <span data-i18n="ui-for-c-suite-vp-plant-manager">For C-suite, VP, Plant Manager, or confidential replacement searches requiring dedicated executive recruiter resources, market intelligence, and stealth outreach.</span>
                         </p>
                         <ul class="text-xs text-slate-300 space-y-3 mb-8 font-medium">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Priority recruiter bandwidth & search mapping</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Exhaustive competitive talent mapping</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> Complete candidate confidentiality & non-disclosure</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-priority-recruiter-bandwidth-search-mapping">Priority recruiter bandwidth & search mapping</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-exhaustive-competitive-talent-mapping">Exhaustive competitive talent mapping</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-brand-orange"></i> <span data-i18n="ui-complete-candidate-confidentiality-non-disclosure">Complete candidate confidentiality & non-disclosure</span></li>
                         </ul>
                         <a href="#request-talent" onclick="navigateTo('request-talent')" class="w-full bg-white text-brand-navy hover:bg-slate-100 py-3 rounded-xl font-bold text-sm text-center block transition-all">
-                            DISCUSS EXECUTIVE SEARCH
+                            <span data-i18n="ui-discuss-executive-search">DISCUSS EXECUTIVE SEARCH</span>
                         </a>
                     </div>
                 </div>
@@ -1102,7 +1117,7 @@
         <section id="view-expertise" class="page-view hidden py-0 bg-slate-50">
             <div class="relative bg-brand-navy text-white py-16 md:py-20 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-20">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Industrial+Architecture';" alt="Modern Technical Facility" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Industrial+Architecture';" data-alt-key="ui-image-modern-technical-facility" alt="Modern Technical Facility" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span class="inline-block px-3 py-1 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="expertise-intro-label">PRACTICE AREAS</span>
@@ -1118,75 +1133,75 @@
                     
                     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
                         <div class="h-44 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1558442074-3c19857bc1dc?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=EV+Battery+Plant';" alt="EV Battery Plant" class="w-full h-full object-cover img-zoom">
+                            <img src="https://images.unsplash.com/photo-1558442074-3c19857bc1dc?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/E85A24?text=EV+Battery+Plant';" data-alt-key="ui-image-ev-battery-plant" alt="EV Battery Plant" class="w-full h-full object-cover img-zoom">
                             <div class="absolute inset-0 image-card-overlay p-4 flex items-end">
-                                <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[10px] font-extrabold uppercase">EV & Gigafactory</span>
+                                <span class="px-2.5 py-1 rounded bg-blue-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-ev-gigafactory">EV & Gigafactory</span>
                             </div>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brand-navy mb-2">Automotive & EV Battery</h3>
+                            <h3 class="text-xl font-bold text-brand-navy mb-2" data-i18n="ui-automotive-ev-battery">Automotive & EV Battery</h3>
                             <p class="text-xs text-brand-muted leading-relaxed">
-                                Battery Cell Design, Formation, Pack Assembly, Stamping, Quality Assurance, and OEM Supply Chain Management.
+                                <span data-i18n="ui-battery-cell-design-formation-pack-assembly">Battery Cell Design, Formation, Pack Assembly, Stamping, Quality Assurance, and OEM Supply Chain Management.</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
                         <div class="h-44 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Industrial Engineering" class="w-full h-full object-cover img-zoom">
+                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" data-alt-key="ui-image-industrial-engineering" alt="Industrial Engineering" class="w-full h-full object-cover img-zoom">
                             <div class="absolute inset-0 image-card-overlay p-4 flex items-end">
-                                <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase">Plant Operations</span>
+                                <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-plant-operations-alt">Plant Operations</span>
                             </div>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brand-navy mb-2">Engineering & Manufacturing</h3>
+                            <h3 class="text-xl font-bold text-brand-navy mb-2" data-i18n="ui-engineering-manufacturing">Engineering & Manufacturing</h3>
                             <p class="text-xs text-brand-muted leading-relaxed">
-                                Mechanical, Electrical, Automation, PLC Programmers, Maintenance Leads, Operations Directors, and Plant Managers.
+                                <span data-i18n="ui-mechanical-electrical-automation-plc-programmers-maintenance">Mechanical, Electrical, Automation, PLC Programmers, Maintenance Leads, Operations Directors, and Plant Managers.</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
                         <div class="h-44 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Bilingual Executive Network" class="w-full h-full object-cover img-zoom">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" data-alt-key="ui-image-bilingual-executive-network" alt="Bilingual Executive Network" class="w-full h-full object-cover img-zoom">
                             <div class="absolute inset-0 image-card-overlay p-4 flex items-end">
-                                <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[10px] font-extrabold uppercase">HQ Liaison</span>
+                                <span class="px-2.5 py-1 rounded bg-purple-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-hq-liaison">HQ Liaison</span>
                             </div>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brand-navy mb-2">Bilingual Talent</h3>
+                            <h3 class="text-xl font-bold text-brand-navy mb-2" data-i18n="ui-bilingual-talent">Bilingual Talent</h3>
                             <p class="text-xs text-brand-muted leading-relaxed">
-                                Korean-English fluent Plant Executives, Project Coordinators, HQ Liaisons, Legal Counsel, and Technical Translators.
+                                <span data-i18n="ui-korean-english-fluent-plant-executives-project">Korean-English fluent Plant Executives, Project Coordinators, HQ Liaisons, Legal Counsel, and Technical Translators.</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
                         <div class="h-44 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Cloud Data Center" class="w-full h-full object-cover img-zoom">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" data-alt-key="ui-image-cloud-data-center" alt="Cloud Data Center" class="w-full h-full object-cover img-zoom">
                             <div class="absolute inset-0 image-card-overlay p-4 flex items-end">
-                                <span class="px-2.5 py-1 rounded bg-cyan-600 text-white text-[10px] font-extrabold uppercase">Cloud & Cyber</span>
+                                <span class="px-2.5 py-1 rounded bg-cyan-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-cloud-cyber">Cloud & Cyber</span>
                             </div>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brand-navy mb-2">IT, Cloud & Cybersecurity</h3>
+                            <h3 class="text-xl font-bold text-brand-navy mb-2" data-i18n="ui-it-cloud-cybersecurity">IT, Cloud & Cybersecurity</h3>
                             <p class="text-xs text-brand-muted leading-relaxed">
-                                AWS/Azure Cloud Engineers, MES Systems Administrators, Network Security Specialists, and Enterprise Software Architects.
+                                <span data-i18n="ui-aws-azure-cloud-engineers-mes-systems">AWS/Azure Cloud Engineers, MES Systems Administrators, Network Security Specialists, and Enterprise Software Architects.</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between">
                         <div class="h-44 overflow-hidden relative">
-                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Executive Office" class="w-full h-full object-cover img-zoom">
+                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" data-alt-key="ui-image-executive-office" alt="Executive Office" class="w-full h-full object-cover img-zoom">
                             <div class="absolute inset-0 image-card-overlay p-4 flex items-end">
-                                <span class="px-2.5 py-1 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">Confidential Search</span>
+                                <span class="px-2.5 py-1 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase" data-i18n="ui-confidential-search">Confidential Search</span>
                             </div>
                         </div>
                         <div class="p-6">
-                            <h3 class="text-xl font-bold text-brand-navy mb-2">Corporate Functions</h3>
+                            <h3 class="text-xl font-bold text-brand-navy mb-2" data-i18n="ui-corporate-functions">Corporate Functions</h3>
                             <p class="text-xs text-brand-muted leading-relaxed">
-                                HR Directors, Talent Acquisition, Accounting Controllers, Legal Counsel, Logistics, and Executive Leadership.
+                                <span data-i18n="ui-hr-directors-talent-acquisition-accounting-controllers">HR Directors, Talent Acquisition, Accounting Controllers, Legal Counsel, Logistics, and Executive Leadership.</span>
                             </p>
                         </div>
                     </div>
@@ -1201,7 +1216,7 @@
         <section id="view-semiconductor" class="page-view hidden py-0 bg-white">
             <div class="relative bg-brand-navy text-white py-16 md:py-24 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-30">
-                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Semiconductor+Cleanroom';" alt="Semiconductor Wafer Fab Cleanroom" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Semiconductor+Cleanroom';" data-alt-key="ui-image-semiconductor-wafer-fab-cleanroom" alt="Semiconductor Wafer Fab Cleanroom" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div class="max-w-3xl">
@@ -1219,27 +1234,27 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6">
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">Deep Tool & Fab Equipment Technical Understanding</h2>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy" data-i18n="ui-deep-tool-fab-equipment-technical-understanding">Deep Tool & Fab Equipment Technical Understanding</h2>
                         <p class="text-sm text-brand-muted leading-relaxed">
-                            Positioning semiconductor talent requires more than simple resume keyword matching. Persona Link recruits engineers and technicians with direct hands-on tool exposure across major semiconductor fabrication processes.
+                            <span data-i18n="ui-positioning-semiconductor-talent-requires-more-than">Positioning semiconductor talent requires more than simple resume keyword matching. Persona Link recruits engineers and technicians with direct hands-on tool exposure across major semiconductor fabrication processes.</span>
                         </p>
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                                 <div class="w-8 h-8 rounded-lg bg-brand-orange-light text-brand-orange flex items-center justify-center font-bold text-sm mb-3"><i class="fa-solid fa-wrench"></i></div>
-                                <h4 class="font-bold text-brand-navy text-sm">Field Service Engineering</h4>
-                                <p class="text-xs text-brand-muted mt-1">Installation, startup, preventative maintenance, and tool optimization FSEs.</p>
+                                <h4 class="font-bold text-brand-navy text-sm" data-i18n="ui-field-service-engineering">Field Service Engineering</h4>
+                                <p class="text-xs text-brand-muted mt-1" data-i18n="ui-installation-startup-preventative-maintenance-and-tool">Installation, startup, preventative maintenance, and tool optimization FSEs.</p>
                             </div>
                             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
                                 <div class="w-8 h-8 rounded-lg bg-brand-orange-light text-brand-orange flex items-center justify-center font-bold text-sm mb-3"><i class="fa-solid fa-microchip"></i></div>
-                                <h4 class="font-bold text-brand-navy text-sm">Equipment & Process Engineers</h4>
-                                <p class="text-xs text-brand-muted mt-1">Lithography, Etch, CVD, PVD, CMP, and Metrology specialists.</p>
+                                <h4 class="font-bold text-brand-navy text-sm" data-i18n="ui-equipment-process-engineers">Equipment & Process Engineers</h4>
+                                <p class="text-xs text-brand-muted mt-1" data-i18n="ui-lithography-etch-cvd-pvd-cmp-and">Lithography, Etch, CVD, PVD, CMP, and Metrology specialists.</p>
                             </div>
                         </div>
 
                         <div class="pt-4">
                             <a href="#request-talent" onclick="navigateTo('request-talent')" class="bg-brand-orange hover:bg-brand-orange-hover text-white px-8 py-4 rounded-xl font-bold text-sm inline-flex items-center gap-2 shadow-md">
-                                <span>START A SEMICONDUCTOR SEARCH</span>
+                                <span data-i18n="ui-start-a-semiconductor-search">START A SEMICONDUCTOR SEARCH</span>
                                 <i class="fa-solid fa-arrow-right text-xs"></i>
                             </a>
                         </div>
@@ -1249,14 +1264,14 @@
                         <div class="absolute -right-10 -bottom-10 opacity-10 text-brand-orange text-9xl">
                             <i class="fa-solid fa-microchip"></i>
                         </div>
-                        <h3 class="text-xl font-bold mb-4 text-brand-orange relative z-10">Semiconductor Roles We Recruit</h3>
+                        <h3 class="text-xl font-bold mb-4 text-brand-orange relative z-10" data-i18n="ui-semiconductor-roles-we-recruit">Semiconductor Roles We Recruit</h3>
                         <ul class="text-xs text-slate-300 space-y-3 font-medium relative z-10">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Senior Field Service Engineers (FSE)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Process Integration Engineers</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Equipment Maintenance Technicians</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Fab Facilities & Cleanroom Managers</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Yield Improvement Specialists</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> Semiconductor Account Managers</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-senior-field-service-engineers-fse">Senior Field Service Engineers (FSE)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-process-integration-engineers">Process Integration Engineers</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-equipment-maintenance-technicians">Equipment Maintenance Technicians</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-fab-facilities-cleanroom-managers">Fab Facilities & Cleanroom Managers</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-yield-improvement-specialists">Yield Improvement Specialists</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-orange"></i> <span data-i18n="ui-semiconductor-account-managers">Semiconductor Account Managers</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1269,7 +1284,7 @@
         <section id="view-bilingual" class="page-view hidden py-0 bg-slate-50">
             <div class="relative bg-brand-navy text-white py-16 md:py-24 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-25">
-                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Global+Bilingual+Network';" alt="Global Business Communication" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Global+Bilingual+Network';" data-alt-key="ui-image-global-business-communication" alt="Global Business Communication" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span class="inline-block px-3.5 py-1.5 rounded-full bg-purple-600 text-white text-xs font-extrabold uppercase tracking-widest mb-4" data-i18n="bilingual-intro-label">COMPETITIVE ADVANTAGE</span>
@@ -1284,32 +1299,32 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
                     <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm card-hover">
                         <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-4"><i class="fa-solid fa-handshake"></i></div>
-                        <h3 class="text-lg font-bold text-brand-navy mb-2">HQ & Subsidiary Liaison</h3>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2" data-i18n="ui-hq-subsidiary-liaison">HQ & Subsidiary Liaison</h3>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            Bridging language and business culture between U.S. plant leadership and global executive headquarters in South Korea.
+                            <span data-i18n="ui-bridging-language-and-business-culture-between">Bridging language and business culture between U.S. plant leadership and global executive headquarters in South Korea.</span>
                         </p>
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm card-hover">
                         <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-4"><i class="fa-solid fa-microchip"></i></div>
-                        <h3 class="text-lg font-bold text-brand-navy mb-2">Technical & Engineering</h3>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2" data-i18n="ui-technical-engineering">Technical & Engineering</h3>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            Bilingual engineers who can interpret technical drawings, equipment manuals, and parent company specifications for U.S. plant staff.
+                            <span data-i18n="ui-bilingual-engineers-who-can-interpret-technical">Bilingual engineers who can interpret technical drawings, equipment manuals, and parent company specifications for U.S. plant staff.</span>
                         </p>
                     </div>
 
                     <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm card-hover">
                         <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-4"><i class="fa-solid fa-building"></i></div>
-                        <h3 class="text-lg font-bold text-brand-navy mb-2">Corporate & Operations</h3>
+                        <h3 class="text-lg font-bold text-brand-navy mb-2" data-i18n="ui-corporate-operations">Corporate & Operations</h3>
                         <p class="text-xs text-brand-muted leading-relaxed">
-                            Bilingual HR Directors, Accounting Controllers, Legal Counsels, Supply Chain Managers, and Administrative Directors.
+                            <span data-i18n="ui-bilingual-hr-directors-accounting-controllers-legal">Bilingual HR Directors, Accounting Controllers, Legal Counsels, Supply Chain Managers, and Administrative Directors.</span>
                         </p>
                     </div>
                 </div>
 
                 <div class="text-center">
                     <a href="#request-talent" onclick="navigateTo('request-talent')" class="bg-brand-navy hover:bg-brand-slate text-white px-8 py-4 rounded-xl font-bold text-sm inline-flex items-center gap-2 shadow-md">
-                        <span>FIND BILINGUAL TALENT</span>
+                        <span data-i18n="ui-find-bilingual-talent">FIND BILINGUAL TALENT</span>
                         <i class="fa-solid fa-arrow-right text-xs"></i>
                     </a>
                 </div>
@@ -1393,7 +1408,7 @@
         <section id="view-about" class="page-view hidden py-0 bg-white">
             <div class="relative bg-brand-navy text-white py-16 md:py-20 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-20">
-                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Georgia+Industrial+Hub';" alt="Georgia Corporate Headquarters" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80" onerror="this.onerror=null; this.src='https://placehold.co/1920x600/0F172A/E85A24?text=Georgia+Industrial+Hub';" data-alt-key="ui-image-georgia-corporate-headquarters" alt="Georgia Corporate Headquarters" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span class="inline-block px-3 py-1 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="about-intro-label">ABOUT PERSONA LINK</span>
@@ -1436,7 +1451,7 @@
         <section id="view-contact" class="page-view hidden py-0 bg-slate-50">
             <div class="relative bg-brand-navy text-white py-16 md:py-20 overflow-hidden border-b border-slate-800">
                 <div class="absolute inset-0 z-0 opacity-20">
-                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80" alt="Corporate Headquarters Office" class="w-full h-full object-cover">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80" data-alt-key="ui-image-corporate-headquarters-office" alt="Corporate Headquarters Office" class="w-full h-full object-cover">
                 </div>
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
                     <span class="inline-block px-3 py-1 rounded bg-brand-orange/20 text-brand-orange border border-brand-orange/30 text-xs font-bold uppercase tracking-widest mb-3" data-i18n="contact-intro-label">GET IN TOUCH</span>
@@ -1450,28 +1465,28 @@
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-md grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
-                        <h3 class="text-lg font-bold text-brand-navy mb-4">Direct Contact Information</h3>
+                        <h3 class="text-lg font-bold text-brand-navy mb-4" data-i18n="ui-direct-contact-information">Direct Contact Information</h3>
                         <div class="space-y-4 text-xs">
                             <div class="flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-brand-orange-light text-brand-orange flex items-center justify-center font-bold"><i class="fa-solid fa-envelope"></i></div>
                                 <div>
-                                    <strong class="block text-brand-navy">General & Search Email</strong>
+                                    <strong class="block text-brand-navy" data-i18n="ui-general-search-email">General & Search Email</strong>
                                     <span class="text-brand-muted">annie@personalink.me</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-3">
                                 <div class="w-8 h-8 rounded-lg bg-brand-orange-light text-brand-orange flex items-center justify-center font-bold"><i class="fa-solid fa-location-dot"></i></div>
                                 <div>
-                                    <strong class="block text-brand-navy">Headquarters</strong>
-                                    <span class="text-brand-muted">Georgia, United States</span>
+                                    <strong class="block text-brand-navy" data-i18n="ui-headquarters">Headquarters</strong>
+                                    <span class="text-brand-muted" data-i18n="ui-georgia-united-states">Georgia, United States</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-8 pt-6 border-t border-slate-200">
-                            <h4 class="font-bold text-brand-navy text-sm mb-2">Employers Fast-Track</h4>
+                            <h4 class="font-bold text-brand-navy text-sm mb-2" data-i18n="ui-employers-fast-track">Employers Fast-Track</h4>
                             <a href="#request-talent" onclick="navigateTo('request-talent')" class="text-xs font-bold text-brand-orange hover:underline flex items-center gap-1">
-                                <span>Go to Request Talent Qualification Form</span>
+                                <span data-i18n="ui-go-to-request-talent-qualification-form">Go to Request Talent Qualification Form</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </a>
                         </div>
@@ -1485,19 +1500,19 @@
                             <input type="hidden" name="_next" value="https://personalink.me/#contact">
 
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1">Your Name *</label>
+                                <label class="block text-xs font-bold text-brand-navy mb-1" data-i18n="ui-your-name">Your Name *</label>
                                 <input type="text" name="Sender_Name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-brand-orange">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1">Business Email *</label>
+                                <label class="block text-xs font-bold text-brand-navy mb-1" data-i18n="ui-business-email">Business Email *</label>
                                 <input type="email" name="Sender_Email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-brand-orange">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-brand-navy mb-1">Message *</label>
+                                <label class="block text-xs font-bold text-brand-navy mb-1" data-i18n="ui-message">Message *</label>
                                 <textarea name="Message_Content" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs outline-none focus:border-brand-orange"></textarea>
                             </div>
                             <button type="submit" class="w-full bg-brand-navy text-white py-3 rounded-xl text-xs font-bold hover:bg-brand-slate transition-all shadow-md">
-                                Send Message
+                                <span data-i18n="ui-send-message">Send Message</span>
                             </button>
                         </form>
                     </div>
@@ -1510,16 +1525,16 @@
         <!-- ==================================================================== -->
         <section id="view-privacy" class="page-view hidden py-16 bg-white">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-xs text-brand-charcoal">
-                <h1 class="text-2xl font-bold text-brand-navy">Privacy Policy</h1>
-                <p>Persona Link ("we", "our", "us") operates personalink.me. We respect your privacy and are committed to protecting candidate and employer data.</p>
-                <h3 class="text-sm font-bold text-brand-navy">Information Collection</h3>
-                <p>We collect information provided directly through forms including employer hiring details, job title needs, candidate resumes, contact details, and work authorization preferences.</p>
-                <h3 class="text-sm font-bold text-brand-navy">Use of Information</h3>
-                <p>Information collected is strictly used for evaluating candidate placement fit and conducting recruitment and executive search engagements. We do not sell or monetize candidate or employer data.</p>
-                <h3 class="text-sm font-bold text-brand-navy">Form Processing and Storage</h3>
-                <p>Submitted forms and attachments are transmitted using FormSubmit to our business email account. Authorized recruiting staff may process the information through Google Workspace, private Drive files, and internal recruiting CRM systems. Do not include Social Security numbers, passport numbers, or other unnecessary sensitive identifiers with an initial application.</p>
-                <h3 class="text-sm font-bold text-brand-navy">Candidate Representation and Your Choices</h3>
-                <p>Applying or joining our talent network does not authorize us to submit your resume to any particular employer. We will explain the specific employer and opportunity and seek separate informed permission before submitting your resume. For access, corrections, withdrawal of interest or a privacy inquiry, contact <a class="text-brand-orange underline" href="mailto:annie@personalink.me">annie@personalink.me</a>.</p>
+                <h1 class="text-2xl font-bold text-brand-navy" data-i18n="ui-privacy-policy">Privacy Policy</h1>
+                <p data-i18n="ui-persona-link-we-our-us-operates">Persona Link ("we", "our", "us") operates personalink.me. We respect your privacy and are committed to protecting candidate and employer data.</p>
+                <h3 class="text-sm font-bold text-brand-navy" data-i18n="ui-information-collection">Information Collection</h3>
+                <p data-i18n="ui-we-collect-information-provided-directly-through">We collect information provided directly through forms including employer hiring details, job title needs, candidate resumes, contact details, and work authorization preferences.</p>
+                <h3 class="text-sm font-bold text-brand-navy" data-i18n="ui-use-of-information">Use of Information</h3>
+                <p data-i18n="ui-information-collected-is-strictly-used-for">Information collected is strictly used for evaluating candidate placement fit and conducting recruitment and executive search engagements. We do not sell or monetize candidate or employer data.</p>
+                <h3 class="text-sm font-bold text-brand-navy" data-i18n="ui-form-processing-and-storage">Form Processing and Storage</h3>
+                <p data-i18n="ui-submitted-forms-and-attachments-are-transmitted">Submitted forms and attachments are transmitted using FormSubmit to our business email account. Authorized recruiting staff may process the information through Google Workspace, private Drive files, and internal recruiting CRM systems. Do not include Social Security numbers, passport numbers, or other unnecessary sensitive identifiers with an initial application.</p>
+                <h3 class="text-sm font-bold text-brand-navy" data-i18n="ui-candidate-representation-and-your-choices">Candidate Representation and Your Choices</h3>
+                <p><span data-i18n="ui-applying-or-joining-our-talent-network">Applying or joining our talent network does not authorize us to submit your resume to any particular employer. We will explain the specific employer and opportunity and seek separate informed permission before submitting your resume. For access, corrections, withdrawal of interest or a privacy inquiry, contact</span> <a class="text-brand-orange underline" href="mailto:annie@personalink.me">annie@personalink.me</a>.</p>
                 <section id="sms-privacy" class="space-y-3">
                     <h2 class="text-sm font-bold text-brand-navy"><span lang="en">SMS Communications and Privacy</span><span lang="ko" hidden>문자 통신 및 개인정보 보호</span></h2>
                     <div lang="en" class="space-y-3">
@@ -1542,7 +1557,7 @@
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-sm text-brand-charcoal">
                 <h1 class="text-2xl font-bold text-brand-navy"><span lang="en">Terms &amp; Conditions</span><span lang="ko" hidden>이용약관</span></h1>
                 <h2 class="text-lg font-bold text-brand-navy"><span lang="en">SMS Terms &amp; Conditions</span><span lang="ko" hidden>문자 서비스 이용약관</span></h2>
-                <p><strong>Persona Link Recruiting SMS</strong> · Skyblue Systems LLC / Persona Link</p>
+                <p><strong><span data-i18n="ui-persona-link-recruiting-sms">Persona Link Recruiting SMS</span></strong> · Skyblue Systems LLC / Persona Link</p>
                 <div lang="en" class="space-y-3">
                     <p><strong>Service Provider</strong> · Persona Link, operated by Skyblue Systems LLC.</p>
                     <p><strong>Program Description</strong> · Persona Link provides recruitment-related SMS communications, including job opportunities, application status updates, interview scheduling, and interview reminders to individuals who have voluntarily opted in.</p>
@@ -1574,10 +1589,10 @@
         <section id="view-404" class="page-view hidden py-24 bg-slate-50 text-center">
             <div class="max-w-md mx-auto px-4">
                 <span class="text-6xl font-black text-brand-orange block">404</span>
-                <h1 class="text-2xl font-bold text-brand-navy mt-2">Page Not Found</h1>
-                <p class="text-xs text-brand-muted mt-2 mb-6">The page you requested could not be located.</p>
+                <h1 class="text-2xl font-bold text-brand-navy mt-2" data-i18n="ui-page-not-found">Page Not Found</h1>
+                <p class="text-xs text-brand-muted mt-2 mb-6" data-i18n="ui-the-page-you-requested-could-not">The page you requested could not be located.</p>
                 <a href="#home" onclick="navigateTo('home')" class="inline-block bg-brand-navy text-white px-6 py-3 rounded-xl font-bold text-xs">
-                    Return to Homepage
+                    <span data-i18n="ui-return-to-homepage">Return to Homepage</span>
                 </a>
             </div>
         </section>
@@ -1738,8 +1753,8 @@
                         Persona Link is a Georgia-based U.S. recruiting and executive search firm specializing in semiconductor, engineering, manufacturing, automotive, EV battery, IT, corporate, and Korean-English bilingual talent.
                     </p>
                     <div class="text-xs text-slate-400 pt-2">
-                        <p><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> Headquarters: Georgia, USA</p>
-                        <p class="mt-1"><i class="fa-solid fa-envelope text-brand-orange mr-2"></i> Contact: <code class="text-amber-300">annie@personalink.me</code></p>
+                        <p><i class="fa-solid fa-location-dot text-brand-orange mr-2"></i> <span data-i18n="ui-headquarters-georgia-usa">Headquarters: Georgia, USA</span></p>
+                        <p class="mt-1"><i class="fa-solid fa-envelope text-brand-orange mr-2"></i> <span data-i18n="ui-contact">Contact:</span> <code class="text-amber-300">annie@personalink.me</code></p>
                     </div>
                 </div>
 
@@ -1755,12 +1770,12 @@
                 </div>
 
                 <div class="md:col-span-3 space-y-3">
-                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Company</h4>
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="ui-company">Company</h4>
                     <ul class="text-xs text-slate-300 space-y-2">
                         <li><a href="#about" onclick="navigateTo('about')" class="hover:text-white" data-i18n="nav-about">About Us</a></li>
                         <li><a href="#jobs" onclick="navigateTo('jobs')" class="hover:text-white" data-i18n="nav-jobs">Careers</a></li>
                         <li><a href="#contact" onclick="navigateTo('contact')" class="hover:text-white" data-i18n="nav-contact">Contact</a></li>
-                        <li><a href="/privacy" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="/privacy" class="hover:text-white"><span data-i18n="ui-privacy-policy">Privacy Policy</span></a></li>
                     </ul>
                 </div>
 
@@ -1768,11 +1783,11 @@
             </div>
 
             <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500">
-                <p>&copy; 2026 Persona Link. All rights reserved. U.S. Executive Search & Recruiting.</p>
+                <p data-i18n="ui-copy-2026-persona-link-all-rights">&copy; 2026 Persona Link. All rights reserved. U.S. Executive Search & Recruiting.</p>
                 <div class="flex gap-4 mt-4 sm:mt-0">
-                    <a href="/privacy" class="hover:text-slate-300">Privacy Policy</a>
-                    <a href="/terms" class="hover:text-slate-300">SMS Terms &amp; Conditions</a>
-                    <a href="#request-talent" onclick="navigateTo('request-talent')" class="hover:text-slate-300">Request Talent</a>
+                    <a href="/privacy" class="hover:text-slate-300" data-i18n="ui-privacy-policy">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-slate-300" data-i18n="ui-sms-terms-amp-conditions">SMS Terms &amp; Conditions</a>
+                    <a href="#request-talent" onclick="navigateTo('request-talent')" class="hover:text-slate-300" data-i18n="ui-request-talent">Request Talent</a>
                 </div>
             </div>
         </div>
@@ -2101,7 +2116,219 @@
                 "emp-title": "Tailored Search Solutions for Demanding Employers",
                 "emp-sub": "Whether scaling a semiconductor fab or launching an EV battery line, Persona Link delivers vetted technical talent.",
                 "footer-desc": "Persona Link is a Georgia-based U.S. recruiting and executive search firm specializing in semiconductor, engineering, manufacturing, automotive, EV battery, IT, corporate, and Korean-English bilingual talent.",
-                "footer-emp-head": "For Employers"
+                "footer-emp-head": "For Employers",
+                "ui-employer-fast-track": "Employer Fast-Track",
+                "ui-recruiting-executive-search": "Recruiting & Executive Search",
+                "ui-switch-language-en": "Switch Language (EN / 한국어)",
+                "ui-semiconductor-equipment": "Semiconductor & Equipment",
+                "ui-field-service-process-fab-cleanroom": "Field Service, Process, Fab Cleanroom",
+                "ui-engineering-manufacturing": "Engineering & Manufacturing",
+                "ui-mechanical-electrical-production": "Mechanical, Electrical, Production",
+                "ui-korean-english-bilingual": "Korean-English Bilingual",
+                "ui-plant-leaders-hq-liaisons-engineers": "Plant Leaders, HQ Liaisons, Engineers",
+                "ui-automotive-ev-battery": "Automotive & EV Battery",
+                "ui-cell-engineers-assembly-supply-chain": "Cell Engineers, Assembly, Supply Chain",
+                "ui-semiconductor-fab-tech": "Semiconductor & Fab Tech",
+                "ui-persona-link-solution": "Persona Link Solution:",
+                "ui-targeted-sourcing": "Targeted Sourcing",
+                "ui-cross-border-leadership": "Cross-Border Leadership",
+                "ui-bilingual-recruiter-network": "Bilingual Recruiter Network",
+                "ui-plant-operations": "Plant & Operations",
+                "ui-dedicated-search-partner": "Dedicated Search Partner",
+                "ui-explore-all-disciplines": "Explore All Disciplines",
+                "ui-high-tech-practice": "High-Tech Practice",
+                "ui-field-service-engineers-fse": "Field Service Engineers (FSE)",
+                "ui-equipment-process-engineers": "Equipment & Process Engineers",
+                "ui-fab-facilities-cleanroom-operations": "Fab Facilities & Cleanroom Operations",
+                "ui-learn-more": "Learn More",
+                "ui-gigafactory-oem": "Gigafactory & OEM",
+                "ui-battery-cell-module-engineers": "Battery Cell & Module Engineers",
+                "ui-automated-assembly-technicians": "Automated Assembly Technicians",
+                "ui-quality-supply-chain-directors": "Quality & Supply Chain Directors",
+                "ui-discuss-ev-hiring-need": "Discuss EV Hiring Need",
+                "ui-industrial-operations": "Industrial Operations",
+                "ui-plant-managers-operations-leads": "Plant Managers & Operations Leads",
+                "ui-maintenance-eh-s-managers": "Maintenance & EH&S Managers",
+                "ui-process-automation-engineers": "Process & Automation Engineers",
+                "ui-request-engineering-talent": "Request Engineering Talent",
+                "ui-hq-subsidiary": "HQ & Subsidiary",
+                "ui-executive-hq-liaison-roles": "Executive & HQ Liaison Roles",
+                "ui-bilingual-technical-engineers": "Bilingual Technical Engineers",
+                "ui-hr-legal-finance-leadership": "HR, Legal & Finance Leadership",
+                "ui-bilingual-overview": "Bilingual Overview",
+                "ui-enterprise-tech": "Enterprise Tech",
+                "ui-enterprise-cloud-architects": "Enterprise Cloud Architects",
+                "ui-mes-industrial-it-specialists": "MES & Industrial IT Specialists",
+                "ui-cybersecurity-infrastructure-leads": "Cybersecurity & Infrastructure Leads",
+                "ui-request-it-talent": "Request IT Talent",
+                "ui-confidential-search": "Confidential Search",
+                "ui-hr-directors-talent-acquisition": "HR Directors & Talent Acquisition",
+                "ui-controllers-senior-accountants": "Controllers & Senior Accountants",
+                "ui-supply-chain-logistics-managers": "Supply Chain & Logistics Managers",
+                "ui-start-executive-search": "Start Executive Search",
+                "ui-semiconductor": "Semiconductor",
+                "ui-global-semiconductor-equipment-manufacturer": "Global Semiconductor Equipment Manufacturer",
+                "ui-recruited-field-service-engineers-and-equipment": "Recruited Field Service Engineers and Equipment Technicians for cleanroom fab operations across major U.S. manufacturing hubs.",
+                "ui-ev-battery": "EV & Battery",
+                "ui-global-ev-battery-cell-facility": "Global EV Battery Cell Facility",
+                "ui-sourced-bilingual-process-engineers-automated-cell": "Sourced bilingual process engineers, automated cell assembly specialists, and EH&S supervisors for large-scale plant commissioning.",
+                "ui-automotive": "Automotive",
+                "ui-tier-1-automotive-component-supplier": "Tier-1 Automotive Component Supplier",
+                "ui-placed-plant-managers-quality-control-directors": "Placed Plant Managers, Quality Control Directors, and Materials Logistics Managers supporting Southeast OEM supply chains.",
+                "ui-schedule-consultation": "Schedule Consultation",
+                "ui-company-contact-details": "Company & Contact Details",
+                "ui-company-name": "Company Name *",
+                "ui-e-g-global-tech-manufacturing": "e.g., Global Tech Manufacturing",
+                "ui-contact-name": "Contact Name *",
+                "ui-e-g-jane-doe": "e.g., Jane Doe",
+                "ui-business-email": "Business Email *",
+                "ui-phone-number": "Phone Number",
+                "ui-position-requirements": "Position Requirements",
+                "ui-job-title-needed": "Job Title Needed *",
+                "ui-e-g-semiconductor-field-service-engineer": "e.g., Semiconductor Field Service Engineer",
+                "ui-industry-category": "Industry Category",
+                "ui-it-cloud-cybersecurity": "IT, Cloud & Cybersecurity",
+                "ui-corporate-functions-hr-finance": "Corporate Functions (HR, Finance)",
+                "ui-construction-infrastructure": "Construction & Infrastructure",
+                "ui-other-industry": "Other Industry",
+                "ui-number-of-openings": "Number of Openings",
+                "ui-1-position": "1 Position",
+                "ui-2-5-positions": "2-5 Positions",
+                "ui-5-10-positions": "5-10 Positions",
+                "ui-10-positions-bulk-recruiting": "10+ Positions (Bulk Recruiting)",
+                "ui-job-location-city-state-remote": "Job Location (City, State / Remote)",
+                "ui-e-g-atlanta-ga-or-austin": "e.g., Atlanta, GA or Austin, TX",
+                "ui-target-salary-range": "Target Salary Range",
+                "ui-e-g-90-000-120-000": "e.g., $90,000 - $120,000",
+                "ui-hiring-urgency": "Hiring Urgency",
+                "ui-immediate-critical-vacancy": "Immediate (Critical Vacancy)",
+                "ui-within-30-days": "Within 30 Days",
+                "ui-within-60-90-days": "Within 60-90 Days",
+                "ui-pipeline-building": "Pipeline Building",
+                "ui-specialized-qualifications-job-details": "Specialized Qualifications & Job Details",
+                "ui-bilingual-requirement": "Bilingual Requirement?",
+                "ui-not-required-english-only": "Not Required (English Only)",
+                "ui-korean-english-bilingual-preferred": "Korean-English Bilingual Preferred",
+                "ui-korean-english-bilingual-required": "Korean-English Bilingual Required",
+                "ui-other-language-needed": "Other Language Needed",
+                "ui-work-authorization-requirement": "Work Authorization Requirement",
+                "ui-u-s-citizens-green-card-only": "U.S. Citizens / Green Card Only",
+                "ui-open-to-stem-opt-f-1": "Open to STEM OPT / F-1 Students (3-Year Auth)",
+                "ui-open-to-visa-sponsorship-h-1b": "Open to Visa Sponsorship (H-1B, E-2, etc.)",
+                "ui-flexible-to-be-discussed": "Flexible / To Be Discussed",
+                "ui-upload-job-description-pdf-docx-doc": "Upload Job Description (PDF, DOCX, DOC, TXT)",
+                "ui-drag-and-drop-your-job-description": "Drag and drop your Job Description file here, or",
+                "ui-browse-files": "Browse Files",
+                "ui-supports-pdf-word-doc-docx-or": "Supports PDF, Word (.doc, .docx), or Text files (Max 15MB)",
+                "ui-or-paste-job-description-key-skill": "Or Paste Job Description / Key Skill Requirements",
+                "ui-if-not-attaching-a-file-paste": "If not attaching a file, paste details regarding duties, required equipment experience, education, etc.",
+                "ui-i-am-authorized-to-submit-this": "I am authorized to submit this recruiting inquiry. I understand the JD and company information will be handled privately by Persona Link, and any public job advertisement requires separate approval.",
+                "ui-submit-hiring-inquiry": "SUBMIT HIRING INQUIRY",
+                "ui-confidential-submission-your-information-will-never": "Confidential submission. Your information will never be shared without authorization.",
+                "ui-email-your-job-description-directly": "Email Your Job Description Directly",
+                "ui-prefer-to-send-your-job-description": "Prefer to send your job description PDF or document straight from your email application?",
+                "ui-email-annie-personalink-me": "Email: annie@personalink.me",
+                "ui-direct-destination": "Direct Destination:",
+                "ui-the-persona-link-commitment": "The Persona Link Commitment",
+                "ui-24-hour-review-sla": "24-Hour Review SLA",
+                "ui-a-senior-recruiter-reviews-every-employer": "A senior recruiter reviews every employer request within 1 business day.",
+                "ui-strict-client-confidentiality": "Strict Client Confidentiality",
+                "ui-stealth-search-capability-protects-sensitive-organizational": "Stealth search capability protects sensitive organizational changes or replacement searches.",
+                "ui-no-risk-contingency-search": "No Risk Contingency Search",
+                "ui-fee-structures-aligned-with-successful-candidate": "Fee structures aligned with successful candidate placement.",
+                "ui-performance-search": "PERFORMANCE SEARCH",
+                "ui-contingency-direct-hire": "Contingency Direct Hire",
+                "ui-ideal-for-critical-technical-engineering-and": "Ideal for critical technical, engineering, and professional roles. You only pay a recruiting fee when you successfully hire a candidate presented by Persona Link.",
+                "ui-zero-upfront-financial-risk": "Zero upfront financial risk",
+                "ui-dedicated-passive-candidate-sourcing": "Dedicated passive candidate sourcing",
+                "ui-replacement-guarantee-period-included": "Replacement guarantee period included",
+                "ui-start-contingency-search": "START CONTINGENCY SEARCH",
+                "ui-priority-confidential": "PRIORITY & CONFIDENTIAL",
+                "ui-retained-executive-search": "Retained Executive Search",
+                "ui-for-c-suite-vp-plant-manager": "For C-suite, VP, Plant Manager, or confidential replacement searches requiring dedicated executive recruiter resources, market intelligence, and stealth outreach.",
+                "ui-priority-recruiter-bandwidth-search-mapping": "Priority recruiter bandwidth & search mapping",
+                "ui-exhaustive-competitive-talent-mapping": "Exhaustive competitive talent mapping",
+                "ui-complete-candidate-confidentiality-non-disclosure": "Complete candidate confidentiality & non-disclosure",
+                "ui-discuss-executive-search": "DISCUSS EXECUTIVE SEARCH",
+                "ui-ev-gigafactory": "EV & Gigafactory",
+                "ui-battery-cell-design-formation-pack-assembly": "Battery Cell Design, Formation, Pack Assembly, Stamping, Quality Assurance, and OEM Supply Chain Management.",
+                "ui-plant-operations-alt": "Plant Operations",
+                "ui-mechanical-electrical-automation-plc-programmers-maintenance": "Mechanical, Electrical, Automation, PLC Programmers, Maintenance Leads, Operations Directors, and Plant Managers.",
+                "ui-hq-liaison": "HQ Liaison",
+                "ui-bilingual-talent": "Bilingual Talent",
+                "ui-korean-english-fluent-plant-executives-project": "Korean-English fluent Plant Executives, Project Coordinators, HQ Liaisons, Legal Counsel, and Technical Translators.",
+                "ui-cloud-cyber": "Cloud & Cyber",
+                "ui-aws-azure-cloud-engineers-mes-systems": "AWS/Azure Cloud Engineers, MES Systems Administrators, Network Security Specialists, and Enterprise Software Architects.",
+                "ui-corporate-functions": "Corporate Functions",
+                "ui-hr-directors-talent-acquisition-accounting-controllers": "HR Directors, Talent Acquisition, Accounting Controllers, Legal Counsel, Logistics, and Executive Leadership.",
+                "ui-deep-tool-fab-equipment-technical-understanding": "Deep Tool & Fab Equipment Technical Understanding",
+                "ui-positioning-semiconductor-talent-requires-more-than": "Positioning semiconductor talent requires more than simple resume keyword matching. Persona Link recruits engineers and technicians with direct hands-on tool exposure across major semiconductor fabrication processes.",
+                "ui-field-service-engineering": "Field Service Engineering",
+                "ui-installation-startup-preventative-maintenance-and-tool": "Installation, startup, preventative maintenance, and tool optimization FSEs.",
+                "ui-lithography-etch-cvd-pvd-cmp-and": "Lithography, Etch, CVD, PVD, CMP, and Metrology specialists.",
+                "ui-start-a-semiconductor-search": "START A SEMICONDUCTOR SEARCH",
+                "ui-semiconductor-roles-we-recruit": "Semiconductor Roles We Recruit",
+                "ui-senior-field-service-engineers-fse": "Senior Field Service Engineers (FSE)",
+                "ui-process-integration-engineers": "Process Integration Engineers",
+                "ui-equipment-maintenance-technicians": "Equipment Maintenance Technicians",
+                "ui-fab-facilities-cleanroom-managers": "Fab Facilities & Cleanroom Managers",
+                "ui-yield-improvement-specialists": "Yield Improvement Specialists",
+                "ui-semiconductor-account-managers": "Semiconductor Account Managers",
+                "ui-hq-subsidiary-liaison": "HQ & Subsidiary Liaison",
+                "ui-bridging-language-and-business-culture-between": "Bridging language and business culture between U.S. plant leadership and global executive headquarters in South Korea.",
+                "ui-technical-engineering": "Technical & Engineering",
+                "ui-bilingual-engineers-who-can-interpret-technical": "Bilingual engineers who can interpret technical drawings, equipment manuals, and parent company specifications for U.S. plant staff.",
+                "ui-corporate-operations": "Corporate & Operations",
+                "ui-bilingual-hr-directors-accounting-controllers-legal": "Bilingual HR Directors, Accounting Controllers, Legal Counsels, Supply Chain Managers, and Administrative Directors.",
+                "ui-find-bilingual-talent": "FIND BILINGUAL TALENT",
+                "ui-direct-contact-information": "Direct Contact Information",
+                "ui-general-search-email": "General & Search Email",
+                "ui-headquarters": "Headquarters",
+                "ui-georgia-united-states": "Georgia, United States",
+                "ui-employers-fast-track": "Employers Fast-Track",
+                "ui-go-to-request-talent-qualification-form": "Go to Request Talent Qualification Form",
+                "ui-your-name": "Your Name *",
+                "ui-message": "Message *",
+                "ui-send-message": "Send Message",
+                "ui-privacy-policy": "Privacy Policy",
+                "ui-persona-link-we-our-us-operates": "Persona Link (\"we\", \"our\", \"us\") operates personalink.me. We respect your privacy and are committed to protecting candidate and employer data.",
+                "ui-information-collection": "Information Collection",
+                "ui-we-collect-information-provided-directly-through": "We collect information provided directly through forms including employer hiring details, job title needs, candidate resumes, contact details, and work authorization preferences.",
+                "ui-use-of-information": "Use of Information",
+                "ui-information-collected-is-strictly-used-for": "Information collected is strictly used for evaluating candidate placement fit and conducting recruitment and executive search engagements. We do not sell or monetize candidate or employer data.",
+                "ui-form-processing-and-storage": "Form Processing and Storage",
+                "ui-submitted-forms-and-attachments-are-transmitted": "Submitted forms and attachments are transmitted using FormSubmit to our business email account. Authorized recruiting staff may process the information through Google Workspace, private Drive files, and internal recruiting CRM systems. Do not include Social Security numbers, passport numbers, or other unnecessary sensitive identifiers with an initial application.",
+                "ui-candidate-representation-and-your-choices": "Candidate Representation and Your Choices",
+                "ui-applying-or-joining-our-talent-network": "Applying or joining our talent network does not authorize us to submit your resume to any particular employer. We will explain the specific employer and opportunity and seek separate informed permission before submitting your resume. For access, corrections, withdrawal of interest or a privacy inquiry, contact",
+                "ui-persona-link-recruiting-sms": "Persona Link Recruiting SMS",
+                "ui-page-not-found": "Page Not Found",
+                "ui-the-page-you-requested-could-not": "The page you requested could not be located.",
+                "ui-return-to-homepage": "Return to Homepage",
+                "ui-headquarters-georgia-usa": "Headquarters: Georgia, USA",
+                "ui-contact": "Contact:",
+                "ui-company": "Company",
+                "ui-copy-2026-persona-link-all-rights": "&copy; 2026 Persona Link. All rights reserved. U.S. Executive Search & Recruiting.",
+                "ui-sms-terms-amp-conditions": "SMS Terms &amp; Conditions",
+                "ui-request-talent": "Request Talent",
+                "ui-image-semiconductor-cleanroom-fab": "Semiconductor Cleanroom Fab",
+                "ui-image-global-business-meeting": "Global Business Meeting",
+                "ui-image-automated-manufacturing-line": "Automated Manufacturing Line",
+                "ui-image-semiconductor-equipment": "Semiconductor Equipment",
+                "ui-image-ev-battery-plant": "EV Battery Plant",
+                "ui-image-engineering-plant-operations": "Engineering Plant Operations",
+                "ui-image-global-network-connection": "Global Network Connection",
+                "ui-image-server-network-data-center": "Server Network Data Center",
+                "ui-image-corporate-executive-boardroom": "Corporate Executive Boardroom",
+                "ui-image-executive-boardroom-meeting": "Executive Boardroom Meeting",
+                "ui-image-modern-technical-facility": "Modern Technical Facility",
+                "ui-image-industrial-engineering": "Industrial Engineering",
+                "ui-image-bilingual-executive-network": "Bilingual Executive Network",
+                "ui-image-cloud-data-center": "Cloud Data Center",
+                "ui-image-executive-office": "Executive Office",
+                "ui-image-semiconductor-wafer-fab-cleanroom": "Semiconductor Wafer Fab Cleanroom",
+                "ui-image-global-business-communication": "Global Business Communication",
+                "ui-image-georgia-corporate-headquarters": "Georgia Corporate Headquarters",
+                "ui-image-corporate-headquarters-office": "Corporate Headquarters Office"
             },
             ko: {
                 "topbar-msg": "반도체, 엔지니어링, 제조 분야 핵심 인재 채용이 필요하십니까?",
@@ -2139,17 +2366,17 @@
                 "nav-contact": "문의하기",
                 "nav-candidate-cta": "구직자 포털",
                 "nav-primary-cta": "인재 요청하기",
-                "hero-badge": "미국 전문 헤드헌팅 & 채용 전문 기업",
+                "hero-badge": "미국 전문 인력 및 임원 채용",
                 "hero-headline": "채용이 까다로운 핵심 직무를 위한 <span class='gradient-text'>맞춤형 인재 추천</span>",
-                "hero-subheading": "페르소나링크는 미국 전역의 반도체 장비, 엔지니어링, 제조, 전기차 배터리, IT 및 한영 이중언어(Bilingual) 전문 인재를 신속하고 정확하게 헤드헌팅합니다.",
+                "hero-subheading": "페르소나링크는 미국 전역의 반도체 장비, 엔지니어링, 제조, 전기차 배터리, IT 및 한영 이중언어 전문 인재를 신속하고 정확하게 헤드헌팅합니다.",
                 "cta-request-talent": "인재 추천 요청",
                 "cta-view-opportunities": "채용 공고 보기",
                 "metric-1-title": "전문 분야",
                 "metric-1-val": "엔지니어링 & 테크",
                 "metric-2-title": "서비스 지역",
-                "metric-2-val": "미국 전지역",
+                "metric-2-val": "미국 전역",
                 "metric-3-title": "채용 방식",
-                "metric-3-val": "타겟 서칭 & 직접 발굴",
+                "metric-3-val": "맞춤형 인재 발굴",
                 "quick-widget-title": "어떤 직무의 인재가 필요하십니까?",
                 "quick-widget-sub": "필요한 산업 분야를 선택하시면 담당 전문 리크루터가 신속히 검토합니다.",
                 "quick-widget-btn": "채용 요구사항 제출하기",
@@ -2157,33 +2384,33 @@
                 "pain-title": "핵심 포지션 공석이 길어지고 계십니까?",
                 "pain-desc": "기술적 난이도가 높은 포지션의 공석이 장기화되면 생산 차질과 매출 손실, 기존 팀의 피로도가 누적됩니다.",
                 "pain-1-title": "특수 기술 및 장비 자격 요건",
-                "pain-1-desc": "반도체 장비 엔지니어 등은 단순 채용 공고만으로는 검증된 수동적(Passive) 인재를 찾기 어렵습니다.",
+                "pain-1-desc": "반도체 장비 엔지니어 등은 단순 채용 공고만으로는 이직을 고려하지 않던 숙련 인재를 찾기 어렵습니다.",
                 "pain-2-title": "한영 이중언어 및 본사 커뮤니케이션",
                 "pain-2-desc": "미국 법인을 설립하는 한국 기업은 본사 보고와 현지 공장 운영을 연결할 수 있는 검증된 이중언어 리더십이 필수적입니다.",
-                "pain-3-title": "사내 HR의 인가용성 한계",
-                "pain-3-desc": "사내 인사팀은 일반 채용 업무로 바빠 전문 엔지니어링 타겟 헤드헌팅에 집중할 시간이 부족합니다.",
+                "pain-3-title": "사내 인사팀의 시간 부족",
+                "pain-3-desc": "사내 인사팀은 일반 채용 업무로 바빠 기술 인재 발굴에 집중할 시간이 부족합니다.",
                 "cta-tell-us": "채용 정보 보내기",
                 "spec-tag": "핵심 전문 영역",
                 "spec-title": "페르소나링크 전문 서치 분야",
                 "p1-title": "반도체 & 장비 분야",
-                "p1-desc": "미국 내 반도체 팹(Fab) 장비 설치, 시운전, CS 필드서비스 엔지니어(FSE), 클린룸 유지보수 전문 인재 헤드헌팅.",
+                "p1-desc": "미국 내 반도체 팹(Fab) 장비 설치, 시운전, 현장 서비스, 클린룸 유지보수 전문 인재 헤드헌팅.",
                 "p2-title": "자동차 & EV 배터리",
                 "p2-desc": "배터리 셀/모듈 제조, 기가팩토리, 완성차 및 1차 서플라이어 대상 전문 기술 및 관리직 인재 검증 추천.",
                 "p3-title": "엔지니어링 & 일반 제조",
-                "p3-desc": "기계, 전기, 설비 보전, 생산 관리, 품질 보증 및 공장장(Plant Manager)급 임원 채용 지원.",
-                "p4-title": "한국어-영어 이중언어 (Bilingual)",
+                "p3-desc": "기계, 전기, 설비 보전, 생산 관리, 품질 보증 및 공장장급 임원 채용 지원.",
+                "p4-title": "한영 이중언어 인재",
                 "p4-desc": "미국 법인과 한국 본사 간의 기술, 경영, 행정 소통을 원활하게 수행할 검증된 이중언어 전문가 추천.",
                 "p5-title": "IT, 클라우드 & 기술 분야",
                 "p5-desc": "기업 IT 인프라, MES 제조 시스템, AWS/Azure 클라우드 및 사이버 보안 전문가 발굴.",
-                "p6-title": "임원 및 경영 지원 (Corporate)",
-                "p6-desc": "HR 이사, 재무/회계 컨트롤러, 공급망(SCM) 및 비공개 임원 헤드헌팅 서비스.",
+                "p6-title": "임원 및 경영 지원",
+                "p6-desc": "인사 이사, 재무·회계 책임자, 공급망 관리 및 비공개 임원 헤드헌팅 서비스.",
                 "proc-tag": "채용 프로세스",
                 "proc-title": "체계적인 인재 발굴 프로세스",
                 "proc-sub": "단순 이력서 전달이 아닌, 고객사의 기술 및 조직 요구사항에 부합하는 타깃 인재를 선별합니다.",
                 "step-1-title": "01. 요구사항 분석",
                 "step-1-desc": "기술 스펙, 연봉 조건, 조직 문화, 비자 및 근무지 환경을 사전 분석합니다.",
-                "step-2-title": "02. 타겟 서칭",
-                "step-2-desc": "전문 네트워크와 직접 타겟 아웃리치를 통해 재직 중인 핵심 인재를 발굴합니다.",
+                "step-2-title": "02. 인재 발굴",
+                "step-2-desc": "전문 네트워크와 개별 연락을 통해 재직 중인 핵심 인재를 발굴합니다.",
                 "step-3-title": "03. 검증 & 심층 면접",
                 "step-3-desc": "기술 역량, 이직 동기, 희망 처우, 이주 가능 여부를 심층 평가합니다.",
                 "step-4-title": "04. 후보자 추천 & 지원",
@@ -2199,7 +2426,219 @@
                 "emp-title": "검증된 헤드헌팅 서비스",
                 "emp-sub": "반도체 팹 확장이든 배터리 공장 신설이든, 페르소나링크가 최적의 인재를 추천합니다.",
                 "footer-desc": "페르소나링크는 조지아주에 본사를 두고 미국 전역의 반도체, 엔지니어링, 제조, 배터리, IT 및 이중언어 인재를 추천하는 전문 헤드헌팅 기업입니다.",
-                "footer-emp-head": "기업 고객"
+                "footer-emp-head": "기업 고객",
+                "ui-employer-fast-track": "기업 채용 빠른 상담",
+                "ui-recruiting-executive-search": "전문 인력 및 임원 채용",
+                "ui-switch-language-en": "언어 전환 (한국어 / EN)",
+                "ui-semiconductor-equipment": "반도체 및 장비",
+                "ui-field-service-process-fab-cleanroom": "현장 서비스, 공정, 클린룸",
+                "ui-engineering-manufacturing": "엔지니어링 및 제조",
+                "ui-mechanical-electrical-production": "기계, 전기, 생산",
+                "ui-korean-english-bilingual": "한영 이중언어 인재",
+                "ui-plant-leaders-hq-liaisons-engineers": "공장 책임자, 본사 협력 담당자, 엔지니어",
+                "ui-automotive-ev-battery": "자동차 및 전기차 배터리",
+                "ui-cell-engineers-assembly-supply-chain": "배터리 셀 개발, 조립, 공급망 관리",
+                "ui-semiconductor-fab-tech": "반도체 및 생산 기술",
+                "ui-persona-link-solution": "페르소나링크의 해결책",
+                "ui-targeted-sourcing": "직무에 맞는 인재 직접 발굴",
+                "ui-cross-border-leadership": "해외 법인 경영",
+                "ui-bilingual-recruiter-network": "한영 이중언어 채용 전문가 네트워크",
+                "ui-plant-operations": "공장 운영 및 생산 관리",
+                "ui-dedicated-search-partner": "전담 채용 전문가 배정",
+                "ui-explore-all-disciplines": "전문 분야 전체 보기",
+                "ui-high-tech-practice": "첨단 기술",
+                "ui-field-service-engineers-fse": "현장 서비스 엔지니어",
+                "ui-equipment-process-engineers": "장비 및 공정 엔지니어",
+                "ui-fab-facilities-cleanroom-operations": "반도체 생산 시설 및 클린룸 운영 인력",
+                "ui-learn-more": "자세히 보기",
+                "ui-gigafactory-oem": "대규모 배터리 공장 및 완성차 기업",
+                "ui-battery-cell-module-engineers": "배터리 셀 및 모듈 엔지니어",
+                "ui-automated-assembly-technicians": "자동 조립 설비 기술자",
+                "ui-quality-supply-chain-directors": "품질 및 공급망 총괄 책임자",
+                "ui-discuss-ev-hiring-need": "전기차 분야 채용 상담",
+                "ui-industrial-operations": "제조 현장 운영",
+                "ui-plant-managers-operations-leads": "공장장 및 운영 책임자",
+                "ui-maintenance-eh-s-managers": "설비 보전 및 환경·안전·보건 관리자",
+                "ui-process-automation-engineers": "공정 및 자동화 엔지니어",
+                "ui-request-engineering-talent": "엔지니어 채용 의뢰",
+                "ui-hq-subsidiary": "본사 및 해외 법인",
+                "ui-executive-hq-liaison-roles": "경영진 및 본사 협력 담당자",
+                "ui-bilingual-technical-engineers": "한국어와 영어에 능통한 엔지니어",
+                "ui-hr-legal-finance-leadership": "인사·법무·재무 책임자",
+                "ui-bilingual-overview": "이중언어 인재 채용 안내",
+                "ui-enterprise-tech": "기업 정보기술",
+                "ui-enterprise-cloud-architects": "기업용 클라우드 설계 전문가",
+                "ui-mes-industrial-it-specialists": "제조 실행 시스템 및 산업 정보기술 전문가",
+                "ui-cybersecurity-infrastructure-leads": "사이버 보안 및 인프라 책임자",
+                "ui-request-it-talent": "정보기술 인재 채용 의뢰",
+                "ui-confidential-search": "비공개 채용",
+                "ui-hr-directors-talent-acquisition": "인사 책임자 및 채용 전문가",
+                "ui-controllers-senior-accountants": "회계 총괄 책임자 및 선임 회계사",
+                "ui-supply-chain-logistics-managers": "공급망 및 물류 관리자",
+                "ui-start-executive-search": "임원 채용 의뢰",
+                "ui-semiconductor": "반도체",
+                "ui-global-semiconductor-equipment-manufacturer": "글로벌 반도체 장비 제조사",
+                "ui-recruited-field-service-engineers-and-equipment": "미국 주요 생산 거점의 반도체 클린룸에서 근무할 현장 서비스 엔지니어와 장비 기술자를 채용했습니다.",
+                "ui-ev-battery": "전기차 및 배터리",
+                "ui-global-ev-battery-cell-facility": "글로벌 전기차 배터리 셀 생산 공장",
+                "ui-sourced-bilingual-process-engineers-automated-cell": "대규모 공장 시운전에 필요한 한영 이중언어 공정 엔지니어, 배터리 셀 자동 조립 전문가, 환경·안전·보건 관리자를 발굴했습니다.",
+                "ui-automotive": "자동차",
+                "ui-tier-1-automotive-component-supplier": "완성차 1차 부품 협력사",
+                "ui-placed-plant-managers-quality-control-directors": "미국 남동부 완성차 기업의 공급망을 담당하는 협력사가 공장장, 품질 관리 책임자, 자재 물류 관리자를 채용하도록 지원했습니다.",
+                "ui-schedule-consultation": "상담 예약",
+                "ui-company-contact-details": "회사 및 담당자 정보",
+                "ui-company-name": "회사명 *",
+                "ui-e-g-global-tech-manufacturing": "예시  글로벌테크 제조",
+                "ui-contact-name": "담당자 성명 *",
+                "ui-e-g-jane-doe": "예시  김민수",
+                "ui-business-email": "업무용 이메일 *",
+                "ui-phone-number": "전화번호",
+                "ui-position-requirements": "채용 직무 및 조건",
+                "ui-job-title-needed": "채용 직무명 *",
+                "ui-e-g-semiconductor-field-service-engineer": "예시  반도체 장비 현장 서비스 엔지니어",
+                "ui-industry-category": "산업 분야",
+                "ui-it-cloud-cybersecurity": "정보기술·클라우드·사이버 보안",
+                "ui-corporate-functions-hr-finance": "경영 지원(인사·재무)",
+                "ui-construction-infrastructure": "건설 및 기반 시설",
+                "ui-other-industry": "기타 산업",
+                "ui-number-of-openings": "채용 인원",
+                "ui-1-position": "1명",
+                "ui-2-5-positions": "2~5명",
+                "ui-5-10-positions": "5~10명",
+                "ui-10-positions-bulk-recruiting": "10명 이상(대규모 채용)",
+                "ui-job-location-city-state-remote": "근무지(도시·주 또는 원격 근무)",
+                "ui-e-g-atlanta-ga-or-austin": "예시  조지아주 애틀랜타 또는 텍사스주 오스틴",
+                "ui-target-salary-range": "예상 연봉 범위",
+                "ui-e-g-90-000-120-000": "예시  $90,000 ~ $120,000",
+                "ui-hiring-urgency": "채용 희망 시기",
+                "ui-immediate-critical-vacancy": "즉시 채용(긴급 충원)",
+                "ui-within-30-days": "30일 이내",
+                "ui-within-60-90-days": "60~90일 이내",
+                "ui-pipeline-building": "향후 채용을 위한 인재 확보",
+                "ui-specialized-qualifications-job-details": "자격 요건 및 상세 직무 내용",
+                "ui-bilingual-requirement": "외국어 요건",
+                "ui-not-required-english-only": "영어만 필요",
+                "ui-korean-english-bilingual-preferred": "한국어·영어 가능자 우대",
+                "ui-korean-english-bilingual-required": "한국어·영어 필수",
+                "ui-other-language-needed": "기타 언어 필요",
+                "ui-work-authorization-requirement": "미국 취업 자격 요건",
+                "ui-u-s-citizens-green-card-only": "미국 시민권자 또는 영주권자만 가능",
+                "ui-open-to-stem-opt-f-1": "STEM OPT 또는 F-1 학생 지원 가능(취업 허가 3년)",
+                "ui-open-to-visa-sponsorship-h-1b": "취업 비자 지원 가능(H-1B, E-2 등)",
+                "ui-flexible-to-be-discussed": "협의 가능",
+                "ui-upload-job-description-pdf-docx-doc": "직무기술서 첨부(PDF, DOCX, DOC, TXT)",
+                "ui-drag-and-drop-your-job-description": "여기에 직무기술서를 끌어다 놓거나 ",
+                "ui-browse-files": "파일 선택",
+                "ui-supports-pdf-word-doc-docx-or": "PDF, 워드 또는 텍스트 파일 첨부 가능(최대 15MB)",
+                "ui-or-paste-job-description-key-skill": "또는 직무 내용과 필수 기술을 직접 입력하세요",
+                "ui-if-not-attaching-a-file-paste": "파일을 첨부하지 않는 경우 담당 업무, 필수 장비 사용 경험, 학력 등을 입력하세요.",
+                "ui-i-am-authorized-to-submit-this": "본인은 이 채용 의뢰를 제출할 권한이 있습니다. 페르소나링크가 직무기술서와 회사 정보를 비공개로 관리하며, 채용 공고를 공개하려면 별도 승인이 필요함을 확인했습니다.",
+                "ui-submit-hiring-inquiry": "채용 의뢰 제출",
+                "ui-confidential-submission-your-information-will-never": "제출하신 정보는 비공개로 관리하며 허락 없이 공유하지 않습니다.",
+                "ui-email-your-job-description-directly": "직무기술서 이메일 제출",
+                "ui-prefer-to-send-your-job-description": "직무기술서를 이메일에 첨부해 직접 보내실 수도 있습니다.",
+                "ui-email-annie-personalink-me": "이메일  annie@personalink.me",
+                "ui-direct-destination": "받는 주소",
+                "ui-the-persona-link-commitment": "페르소나링크의 약속",
+                "ui-24-hour-review-sla": "영업일 기준 하루 이내 검토",
+                "ui-a-senior-recruiter-reviews-every-employer": "모든 채용 의뢰를 선임 채용 전문가가 영업일 기준 하루 이내에 검토합니다.",
+                "ui-strict-client-confidentiality": "고객사 정보 보호",
+                "ui-stealth-search-capability-protects-sensitive-organizational": "조직 개편이나 인력 교체 등 민감한 사안은 비공개로 진행합니다.",
+                "ui-no-risk-contingency-search": "채용 성사 시 수수료 지급",
+                "ui-fee-structures-aligned-with-successful-candidate": "추천한 인재의 채용이 성사되면 수수료가 발생합니다.",
+                "ui-performance-search": "채용 성과에 따른 수수료",
+                "ui-contingency-direct-hire": "성공 보수형 정규직 채용",
+                "ui-ideal-for-critical-technical-engineering-and": "핵심 기술직, 엔지니어, 전문직 채용에 적합합니다. 페르소나링크가 추천한 후보자를 채용한 경우에만 수수료를 지급합니다.",
+                "ui-zero-upfront-financial-risk": "선불 수수료 없음",
+                "ui-dedicated-passive-candidate-sourcing": "이직을 적극적으로 알아보지 않는 재직자도 직접 발굴",
+                "ui-replacement-guarantee-period-included": "채용 후 대체 인력 추천 보증 기간 제공",
+                "ui-start-contingency-search": "성공 보수형 채용 의뢰",
+                "ui-priority-confidential": "우선 배정 및 비공개 진행",
+                "ui-retained-executive-search": "전담 계약형 임원 채용",
+                "ui-for-c-suite-vp-plant-manager": "최고경영진, 부사장, 공장장 채용이나 비공개 후임자 물색에 적합합니다. 전담 전문가가 시장을 조사하고 후보자에게 개별적으로 연락합니다.",
+                "ui-priority-recruiter-bandwidth-search-mapping": "전담 전문가 우선 배정 및 인재 발굴 계획 수립",
+                "ui-exhaustive-competitive-talent-mapping": "경쟁사와 업계의 인재 현황 심층 조사",
+                "ui-complete-candidate-confidentiality-non-disclosure": "후보자 신원과 채용 과정의 기밀 유지",
+                "ui-discuss-executive-search": "임원 채용 상담",
+                "ui-ev-gigafactory": "전기차 및 대규모 배터리 공장",
+                "ui-battery-cell-design-formation-pack-assembly": "배터리 셀 설계, 활성화 공정, 팩 조립, 프레스 가공, 품질 보증 및 완성차 공급망 관리 분야의 인재를 찾습니다.",
+                "ui-plant-operations-alt": "공장 운영",
+                "ui-mechanical-electrical-automation-plc-programmers-maintenance": "기계·전기·자동화 엔지니어, 제어 시스템 프로그래머, 설비 보전 책임자, 운영 총괄 및 공장장을 추천합니다.",
+                "ui-hq-liaison": "본사 협력",
+                "ui-bilingual-talent": "한영 이중언어 인재",
+                "ui-korean-english-fluent-plant-executives-project": "한국어와 영어에 능통한 공장 경영진, 프로젝트 조정 담당자, 본사 협력 담당자, 사내 변호사 및 기술 번역가를 찾습니다.",
+                "ui-cloud-cyber": "클라우드 및 사이버 보안",
+                "ui-aws-azure-cloud-engineers-mes-systems": "AWS·애저 클라우드 엔지니어, 제조 실행 시스템 관리자, 네트워크 보안 전문가 및 기업용 소프트웨어 설계 전문가를 추천합니다.",
+                "ui-corporate-functions": "경영 지원 및 임원",
+                "ui-hr-directors-talent-acquisition-accounting-controllers": "인사 책임자, 채용 전문가, 회계 총괄, 사내 변호사, 물류 전문가 및 경영진을 추천합니다.",
+                "ui-deep-tool-fab-equipment-technical-understanding": "반도체 공정과 장비를 이해하는 채용 전문가",
+                "ui-positioning-semiconductor-talent-requires-more-than": "이력서의 기술 용어만으로는 장비 운용 역량을 판단하기 어렵습니다. 페르소나링크는 주요 반도체 제조 공정에서 장비를 직접 다뤄 본 엔지니어와 기술자를 찾습니다.",
+                "ui-field-service-engineering": "현장 서비스 엔지니어",
+                "ui-installation-startup-preventative-maintenance-and-tool": "장비 설치, 시운전, 예방 정비 및 성능 최적화를 담당합니다.",
+                "ui-lithography-etch-cvd-pvd-cmp-and": "노광, 식각, 화학·물리 기상 증착, 화학적 기계 연마 및 계측 분야에 전문성을 갖춘 인재를 찾습니다.",
+                "ui-start-a-semiconductor-search": "반도체 인재 채용 의뢰",
+                "ui-semiconductor-roles-we-recruit": "주요 반도체 채용 직무",
+                "ui-senior-field-service-engineers-fse": "선임 현장 서비스 엔지니어",
+                "ui-process-integration-engineers": "공정 통합 엔지니어",
+                "ui-equipment-maintenance-technicians": "장비 유지보수 기술자",
+                "ui-fab-facilities-cleanroom-managers": "반도체 생산 시설 및 클린룸 관리자",
+                "ui-yield-improvement-specialists": "수율 개선 전문가",
+                "ui-semiconductor-account-managers": "반도체 고객사 담당 영업 관리자",
+                "ui-hq-subsidiary-liaison": "본사와 미국 법인 간 협력",
+                "ui-bridging-language-and-business-culture-between": "미국 공장 경영진과 한국 본사 사이에서 언어와 업무 문화의 차이를 조율할 인재를 찾습니다.",
+                "ui-technical-engineering": "기술 및 엔지니어링",
+                "ui-bilingual-engineers-who-can-interpret-technical": "기술 도면, 장비 설명서, 한국 본사의 요구 사양을 미국 현장 직원에게 정확히 설명할 수 있는 엔지니어를 추천합니다.",
+                "ui-corporate-operations": "경영 지원 및 운영",
+                "ui-bilingual-hr-directors-accounting-controllers-legal": "두 언어로 업무를 수행할 수 있는 인사 책임자, 회계 총괄, 사내 변호사, 공급망 관리자 및 행정 책임자를 찾습니다.",
+                "ui-find-bilingual-talent": "이중언어 인재 채용 의뢰",
+                "ui-direct-contact-information": "연락처 안내",
+                "ui-general-search-email": "일반 문의 및 채용 상담",
+                "ui-headquarters": "본사 소재지",
+                "ui-georgia-united-states": "미국 조지아주",
+                "ui-employers-fast-track": "기업 채용 빠른 상담",
+                "ui-go-to-request-talent-qualification-form": "인재 요청서 작성하기",
+                "ui-your-name": "성명 *",
+                "ui-message": "문의 내용 *",
+                "ui-send-message": "문의 보내기",
+                "ui-privacy-policy": "개인정보처리방침",
+                "ui-persona-link-we-our-us-operates": "페르소나링크(이하 ‘당사’)는 personalink.me를 운영합니다. 당사는 개인정보를 존중하며 구직자와 기업의 정보를 보호합니다.",
+                "ui-information-collection": "수집하는 정보",
+                "ui-we-collect-information-provided-directly-through": "기업의 채용 조건과 직무, 지원자의 이력서, 연락처, 취업 자격 관련 사항 등 양식을 통해 직접 제공하신 정보를 수집합니다.",
+                "ui-use-of-information": "정보 이용 목적",
+                "ui-information-collected-is-strictly-used-for": "수집한 정보는 후보자의 직무 적합성 검토와 채용 및 임원 추천 업무에만 이용합니다. 구직자와 기업의 정보를 판매하거나 이를 통해 수익을 얻지 않습니다.",
+                "ui-form-processing-and-storage": "양식 처리 및 보관",
+                "ui-submitted-forms-and-attachments-are-transmitted": "제출한 양식과 첨부 파일은 FormSubmit을 거쳐 당사 업무용 이메일로 전송됩니다. 권한이 있는 채용 담당자는 구글 워크스페이스, 비공개 드라이브 파일 및 내부 채용 관리 시스템에서 정보를 처리할 수 있습니다. 최초 지원 시 미국 사회보장번호, 여권 번호 등 불필요한 민감 정보를 기재하지 마세요.",
+                "ui-candidate-representation-and-your-choices": "이력서 제출 동의 및 정보 관리",
+                "ui-applying-or-joining-our-talent-network": "지원 또는 인재풀 등록만으로 특정 기업에 이력서를 전달하는 데 동의한 것으로 보지 않습니다. 당사는 이력서를 전달하기 전에 해당 기업과 직무를 설명하고 별도 동의를 받습니다. 정보 열람과 정정, 지원 의사 철회, 개인정보 관련 문의는 다음 이메일로 보내 주세요. ",
+                "ui-persona-link-recruiting-sms": "페르소나링크 채용 문자 서비스",
+                "ui-page-not-found": "페이지를 찾을 수 없습니다",
+                "ui-the-page-you-requested-could-not": "요청하신 페이지가 없거나 주소가 변경되었습니다.",
+                "ui-return-to-homepage": "홈으로 돌아가기",
+                "ui-headquarters-georgia-usa": "본사 소재지  미국 조지아주",
+                "ui-contact": "문의",
+                "ui-company": "회사 안내",
+                "ui-copy-2026-persona-link-all-rights": "© 2026 페르소나링크. 모든 권리 보유. 미국 전문 인력 및 임원 채용.",
+                "ui-sms-terms-amp-conditions": "문자 서비스 이용약관",
+                "ui-request-talent": "인재 요청하기",
+                "ui-image-semiconductor-cleanroom-fab": "반도체 생산 시설 클린룸",
+                "ui-image-global-business-meeting": "글로벌 기업 회의",
+                "ui-image-automated-manufacturing-line": "자동화 생산 라인",
+                "ui-image-semiconductor-equipment": "반도체 장비",
+                "ui-image-ev-battery-plant": "전기차 배터리 공장",
+                "ui-image-engineering-plant-operations": "제조 공장 운영",
+                "ui-image-global-network-connection": "글로벌 네트워크",
+                "ui-image-server-network-data-center": "서버 데이터센터",
+                "ui-image-corporate-executive-boardroom": "기업 임원 회의실",
+                "ui-image-executive-boardroom-meeting": "경영진 회의",
+                "ui-image-modern-technical-facility": "첨단 기술 시설",
+                "ui-image-industrial-engineering": "산업 공학",
+                "ui-image-bilingual-executive-network": "이중언어 경영진 네트워크",
+                "ui-image-cloud-data-center": "클라우드 데이터센터",
+                "ui-image-executive-office": "임원 사무실",
+                "ui-image-semiconductor-wafer-fab-cleanroom": "반도체 웨이퍼 생산 시설 클린룸",
+                "ui-image-global-business-communication": "글로벌 비즈니스 소통",
+                "ui-image-georgia-corporate-headquarters": "조지아주 본사",
+                "ui-image-corporate-headquarters-office": "본사 사무실"
             }
         };
 
@@ -2317,6 +2756,7 @@
                 document.getElementById('view-404').classList.remove('hidden');
             }
 
+            localizeSharedLabels();
             const navLinks = document.querySelectorAll('nav a');
             navLinks.forEach(link => link.classList.remove('active-nav'));
             const activeNav = document.getElementById('nav-' + viewId);
@@ -2342,6 +2782,18 @@
             }, 100);
         }
 
+        // Preserve the existing bilingual job board, including its shared navigation.
+        function localizeSharedLabels() {
+            const useKorean = currentLang === 'ko' && document.getElementById('view-jobs').classList.contains('hidden');
+            const labels = TRANSLATIONS[useKorean ? 'ko' : 'en'];
+            document.querySelectorAll('[data-i18n^="ui-"]').forEach(el => {
+                if (!el.closest('main')) el.innerHTML = labels[el.dataset.i18n];
+            });
+            document.querySelectorAll('footer a[href^="/privacy"], footer a[href^="/terms"]').forEach(link => {
+                link.hash = useKorean ? 'korean' : '';
+            });
+        }
+
         function switchLanguage() {
             currentLang = currentLang === 'en' ? 'ko' : 'en';
             document.documentElement.lang = currentLang;
@@ -2350,6 +2802,12 @@
             });
             document.getElementById('lang-toggle-text').innerText = currentLang === 'en' ? 'EN | 한국어' : '한국어 | EN';
 
+            document.querySelectorAll('[data-placeholder-key]').forEach(el => {
+                el.placeholder = TRANSLATIONS[currentLang][el.dataset.placeholderKey];
+            });
+            document.querySelectorAll('[data-alt-key]').forEach(el => {
+                el.alt = TRANSLATIONS[currentLang][el.dataset.altKey];
+            });
             const elements = document.querySelectorAll('[data-i18n]');
             elements.forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -2357,6 +2815,7 @@
                     el.innerHTML = TRANSLATIONS[currentLang][key];
                 }
             });
+            localizeSharedLabels();
         }
 
         // ====================================================================
