@@ -1613,6 +1613,41 @@
     </main>
 
     <!-- CANDIDATE RESUME MODAL (WITH ENHANCED DRAG-AND-DROP UPLOAD ZONE) -->
+<style>
+#lumi-launch,#lumi-panel{position:fixed;right:clamp(12px,2vw,30px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:46;font-family:inherit;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 10px 36px #0b193637}
+#lumi-launch{background:#10213e;color:white;border:1px solid #ffffff40;border-radius:32px;display:flex;align-items:center;gap:9px;padding:10px 17px 10px 10px;font-size:14px;font-weight:700}
+.lumi-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ee6228;color:white;font-size:20px;font-weight:800;flex:none}
+#lumi-panel{display:flex;flex-direction:column;width:min(412px,calc(100vw - 24px));height:min(685px,calc(100dvh - 44px));background:#fff;color:#142540;border-radius:22px;overflow:hidden;font-size:14px;line-height:1.6}
+#lumi-panel[hidden],#lumi-launch[hidden],#lumi-panel [hidden]{display:none!important}
+#lumi-panel header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#10213e;color:white}
+#lumi-panel header small{color:#cad6e9;display:block;font-size:11px}
+#lumi-panel button{font-weight:650;padding:8px 11px;border-radius:12px;line-height:1.4}
+#lumi-panel button:focus-visible,#lumi-launch:focus-visible{outline:3px solid #f7975a;outline-offset:-3px}
+#lumi-panel button:disabled{opacity:.5}
+#lumi-panel input,#lumi-panel select{width:100%;border:1px solid #cdd7e4;border-radius:10px;padding:10px;background:white;min-width:0;font-size:16px;color:#142540}
+#lumi-panel select{font-size:14px;text-overflow:ellipsis}
+#lumi-log{flex:1;overflow:auto;overscroll-behavior:contain;background:#f2f5fa;padding:14px}
+#lumi-log p{border-radius:4px 16px 16px 16px;margin:0 20px 10px 0;background:white;border:1px solid #e3e9f1;white-space:pre-line;padding:12px}
+#lumi-log p.mine{background:#19355b;color:white;margin:0 0 10px 40px;border-radius:16px 4px 16px 16px}
+#lumi-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#lumi-actions button{background:white;border:1px solid #c3cfdf;color:#203e64}
+#lumi-panel button.primary{background:#b84215;color:white;border:0}
+#lumi-panel .pad{padding:10px 14px}
+#lumi-panel form{display:flex;gap:6px;margin:0}
+#lumi-panel form button{flex:none;background:#112846;color:white}
+#lumi-panel .hint{color:#53647b;font-size:12px;margin:6px 0 0}
+#lumi-panel .row{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:7px 0;border-bottom:1px solid #dae3ef}
+#lumi-panel .row button{font-size:12px;flex:none;color:#9b3815}
+#lumi-panel .row b{display:block;font-size:12px;color:#53647b}
+@media(max-width:530px){#lumi-panel{right:0;bottom:0;width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding-bottom:env(safe-area-inset-bottom);z-index:48}#lumi-launch{bottom:calc(10px + env(safe-area-inset-bottom))}#lumi-panel header{padding-top:calc(10px + env(safe-area-inset-top))}}
+</style>
+<button id="lumi-launch" aria-controls="lumi-panel" aria-expanded="false"><span class="lumi-symbol" aria-hidden="true">L</span><span id="lumi-name">Chat with Lumi</span></button>
+<aside id="lumi-panel" hidden aria-label="Lumi">
+<header><span class="lumi-symbol" aria-hidden="true">L</span><div style="flex:1"><strong id="lumi-title"></strong><small id="lumi-state"></small></div><button id="lumi-clear"></button><button id="lumi-close" style="font-size:21px">×</button></header>
+<div class="pad" id="lumi-picker"><label for="lumi-job" id="lumi-label"></label><select id="lumi-job"></select></div>
+<div id="lumi-log"><div id="lumi-msg" role="log" aria-live="polite"></div><div id="lumi-actions"></div></div>
+<div class="pad"><form id="lumi-form" autocomplete="off"><input id="lumi-input" maxlength="240" autocomplete="off"><button id="lumi-send"></button></form><div class="hint" id="lumi-help"></div></div>
+</aside>
     <div id="candidate-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 relative">
             <div class="bg-brand-navy text-white p-6 flex justify-between items-center">
@@ -2883,6 +2918,7 @@
         function switchLanguage() {
             currentLang = currentLang === 'en' ? 'ko' : 'en';
             document.documentElement.lang = currentLang;
+            window.refreshLumi?.();
             document.querySelectorAll('#candidate-resume-form [lang], #sms-privacy [lang], #view-terms [lang]').forEach(el => {
                 el.hidden = el.lang !== currentLang;
             });
@@ -3088,7 +3124,8 @@
                         </div>
                     </div>
                     ${!job.active ? `<p class="text-[11px] text-slate-500 mb-3">${label("Talent-network listing only. This is not a currently confirmed vacancy.", "향후 채용을 위한 인재풀 등록입니다. 현재 모집이 확정된 자리가 아닙니다.")}</p>` : ""}
-                    <div class="pt-2 flex gap-2">
+                    <div class="pt-2 flex gap-2 flex-wrap">
+                        <button type="button" onclick="openLumi('${job.id}')" class="w-full border border-slate-300 text-brand-navy py-2.5 rounded-xl font-bold text-sm hover:bg-slate-50">${label("Ask Lumi about this role", "루미에게 이 직무 물어보기")}</button>
                         <button onclick="openApplyForJob('${job.id}')" class="w-full bg-brand-orange hover:bg-brand-orange-hover text-white py-2.5 rounded-xl font-bold text-xs transition-colors text-center">
                             ${job.active ? label("Apply / Express Interest", "지원하기 / 관심 표시") : label("Join Talent Network", "인재풀 등록하기")}
                         </button>
@@ -3132,6 +3169,7 @@
         }
 
         function openCandidateModal(job = null) {
+            window.clearLumiAttachment?.();
             document.getElementById('candidate-modal').classList.remove('hidden');
             document.getElementById('candidate-position-id').value = job ? job.id : '';
             const notes = document.getElementById('cand-resume-text');
@@ -3225,5 +3263,125 @@
             if (hash) navigateTo(hash);
         };
     </script>
+<script>
+(()=>{
+const $=id=>document.getElementById('lumi-'+id), t=(a,b)=>currentLang==='ko'?a:b;
+const panel=$('panel'),launch=$('launch'),pick=$('job'),input=$('input'),actions=$('actions'),log=$('log'),msg=$('msg');
+const terms=["skills","requirements","experience","years","degree","education","license","certification","entry","junior","senior","new grad","no experience","qualification","duties","work","job","role","salary","pay","compensation","bonus","location","where","city","relocation","move","on site","remote","shift","benefits","insurance","company","employer","name","client","address","phone","contact","url","website","hiring","direct","visa","sponsor","authorization","citizen","green card","apply","application","resume","interview","prepare","language","korean","english","bilingual","available","open","future","network","travel","which","what","how","when","start","training","equipment","maintenance","repair","engineering","mechanical","electrical","safety","robot","photo","excel","plc","erp","quality","accounting","기술","스킬","자격","요건","경험","경력","연차","신입","초보","학력","전공","대졸","고졸","졸업","학위","자격증","필수","우대","필요","가능","업무","담당","무슨","하는 일","직무","하는일","연봉","급여","시급","보수","얼마","상여","위치","어디","근무지","지역","이주","이사","이전","출퇴근","리로케이션","재택","교대","복지","보험","회사","기업","고객사","이름","업체","상호","주소","전화","연락처","링크","홈페이지","직접","비자","스폰","취업허가","취업 자격","영주권","시민권","지원","이력서","면접","준비","언어","한국어","영어","이중언어","모집","채용","마감","인재풀","출장","언제","시작","교육","장비","정비","보전","수리","엔지니어","기계","전기","안전","로봇","포토","엑셀","품질","회계","유지보수","어떻게","추천","어떤","없어","없이","무엇","경력자","외국어","연봉대","경력사항","서류","제출","절차","방법","수당","숙소","비용","원격","풀타임","정규직","영주","후원","연락","채용사","지원서","고용주","현재","나중","장소","내용","시간","근무","하는","알려","조건","대우","전형","영문","작성","강조","중요","담당자","요구","경력직","경력무관","자소서","직장","지원금"];
+let serial=0,previous='',answers=[],step=-1,editing=false,focusBack,busy=false,activeJob='',attached=null;
+const find=()=>JOBS_DATA.find(j=>j.id===pick.value);
+const showJob=j=>currentLang==='ko'?{...j,...JOBS_KO[j.id]}:j;
+const scroll=()=>log.scrollTop=log.scrollHeight;
+function say(text,mine=false){const p=document.createElement('p');p.textContent=text;if(mine)p.className='mine';msg.append(p);scroll();return p}
+function choice(label,fn,primary=false,host=actions){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;if(primary)b.className='primary';host.append(b);return b}
+function fields(){const yn=[t('예','Yes'),t('아니요','No'),t('상담 필요','Unsure')];return [
+[t('현재 거주지','Current location'),t('현재 어느 도시와 주에 거주하시나요? 상세 주소는 쓰지 마세요.','What city and state do you live in? Please omit street addresses.'),null,t('예시  조지아주 둘루스','City and state')],
+[t('이주 가능 여부','Relocation'),t('근무지로 이주하실 수 있나요?','Would you relocate for work?'),[t('이주 가능','Yes'),t('조건에 따라 가능','Depends on terms'),t('이주 불가','No'),t('현지 거주','Already local')]],
+[t('미국 취업 자격','US work authorization'),t('현재 미국에서 합법적으로 일할 자격이 있으신가요? 신분증이나 비자 번호는 필요하지 않습니다.','Are you currently authorized to work in the US? No ID or visa numbers, please.'),yn],
+[t('현재 비자 후원','Sponsorship now'),t('지금 입사하려면 고용주의 취업 비자 후원이 필요한가요?','Do you need employer visa sponsorship now?'),yn],
+[t('향후 비자 후원','Future sponsorship'),t('향후 미국에서 계속 근무하려면 고용주의 비자 후원이 필요한가요?','Will you need employer visa sponsorship in the future?'),yn],
+[t('희망 급여','Desired pay'),t('희망 연봉이나 시급을 알려 주세요. 협의 가능하다고 적으셔도 됩니다.','What annual salary or hourly rate would you like? Negotiable is fine.'),null,t('예시  연봉 $85,000','e.g. $85,000/year')],
+[t('입사 가능일','Earliest start'),t('언제부터 근무하실 수 있나요?','When could you start?'),null,t('예시  오퍼 수락 후 2주','e.g. Two weeks after offer')],
+[t('주요 기술과 경력','Skills and experience'),t('가장 자신 있는 기술과 관련 경력을 간단히 알려 주세요. 회사명이나 연락처는 제외해 주세요.','Briefly describe your skills and experience. Omit employer names and contact details.'),null,t('예시  공장 전기 설비 보전 5년','e.g. 5 years in electrical maintenance')]
+]}
+function mode(placeholder,hint){$('form').hidden=!placeholder;input.value='';input.placeholder=placeholder||'';input.setAttribute('aria-label',placeholder||'Lumi');$('help').textContent=hint;scroll()}
+function setBusy(v){busy=v;input.disabled=v;$('send').disabled=v}
+function menu(){
+step=-1;actions.replaceChildren();$('picker').hidden=false;
+mode(t('직무에 대해 질문하세요','Ask about this role'),t('질문에서 추린 채용 키워드만 OpenAI에 보냅니다. 개인정보는 입력하지 마세요.','Only preset job keywords go to OpenAI. Do not enter personal details.'));
+if(find()){
+for(const pair of [['필요한 기술','Required skills'],['연봉과 근무지','Pay and location'],['비자 후원','Visa sponsorship'],['이력서 준비','Resume tips']]){const q=t(...pair);choice(q,()=>ask(q))}
+}else choice(t('채용 공고 둘러보기','View all roles'),()=>{close();location.hash='jobs';navigateTo('jobs')});
+choice(t('상담 후 이력서 제출','Start guided application'),()=>{editing=false;next(0)},true);
+choice(t('바로 이력서 제출','Go to resume form'),()=>handoff(false));scroll()
+}
+function home(){
+serial++;previous='';setBusy(false);msg.replaceChildren();$('state').textContent=t('AI 채용 상담 · 공개 공고 기준','AI recruiting guide · Public listings');
+const job=find();if(activeJob!==pick.value){activeJob=pick.value;answers=[]}
+say(job?t('이 직무에서 궁금한 점을 물어보세요. 고객사와 직접 연락처는 공개하지 않습니다.','Ask about this role. Client identity and direct contacts are confidential.'):t('안녕하세요, 페르소나링크의 AI 상담사 루미입니다. 위에서 직무를 고르면 필요한 기술과 지원 조건을 안내해 드립니다. 관심 직무가 없어도 이력서를 등록할 수 있어요.','Hi, I’m Lumi, Persona Link’s AI guide. Pick a role above to explore skills and requirements, or register your resume for future opportunities.'));menu()
+}
+function init(){
+const old=pick.value;pick.replaceChildren(new Option(t('직무 선택 또는 일반 인재풀 등록','Select a job or join the general network'),''));
+for(const j of [...JOBS_DATA].sort((a,b)=>Number(b.active)-Number(a.active))){const d=showJob(j);pick.add(new Option((j.active?'':t('[인재풀] ','[Network] '))+d.title+' · '+d.location,j.id))}
+pick.value=old;$('name').textContent=t('루미 채용 상담','Chat with Lumi');$('title').textContent=t('루미','Lumi');$('label').textContent=t('관심 직무','Role of interest');$('send').textContent=t('보내기','Send');$('clear').textContent=t('초기화','Reset');$('close').ariaLabel=t('닫기','Close');if(!panel.hidden)home()
+}
+function close(){serial++;setBusy(false);panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');if(focusBack?.isConnected)focusBack.focus({preventScroll:true})}
+window.openLumi=(id)=>{focusBack=document.activeElement;if(id)pick.value=id;panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');home();$('close').focus({preventScroll:true})}
+launch.onclick=()=>openLumi();$('close').onclick=close;pick.onchange=home;
+panel.onkeydown=e=>{if(e.key==='Escape')close()};$('clear').onclick=()=>{answers=[];pick.value='';home()};
+window.refreshLumi=init;
+function next(i){
+if(i>=fields().length)return review();
+step=i;$('picker').hidden=true;actions.replaceChildren();msg.replaceChildren();
+const [label,q,options,hint]=fields()[i];$('state').textContent=t('지원 준비','Application')+' · '+(i+1)+' / '+fields().length;
+say(q);mode(hint,t('선택 사항입니다. 답변은 이 화면에만 보관하며 AI에 보내지 않습니다. 이력서 제출 시에만 담당자에게 전달됩니다.','Optional. Answers stay on this page, never go to AI and are shared only on resume submission.'));
+if(options)for(const v of options)choice(v,()=>answer(v));else{input.value=answers[i]||'';input.focus({preventScroll:true})}
+choice(t('건너뛰기','Skip'),()=>answer(''));if(i&&!editing)choice(t('이전','Back'),()=>next(i-1));choice(t('상담으로 돌아가기','Back to chat'),home)
+}
+function answer(v){answers[step]=v;editing?review():next(step+1)}
+function review(){
+step=99;editing=false;actions.replaceChildren();msg.replaceChildren();$('state').textContent=t('제출 전 확인','Review before submitting');
+say(find()?showJob(find()).title+' · '+showJob(find()).location:t('일반 인재풀 등록','General talent network'));
+fields().forEach(([key],i)=>{const row=document.createElement('div');row.className='row';const left=document.createElement('div'),b=document.createElement('b');b.textContent=key;left.append(b,answers[i]||t('미입력','Skipped'));row.append(left);choice(t('수정','Edit'),()=>{editing=true;next(i)},false,row);msg.append(row)});
+choice(t('답변을 이력서 양식에 추가','Add answers to resume form'),()=>handoff(true),true);choice(t('상담으로 돌아가기','Back to chat'),home);
+mode('',t('아직 전송되지 않았습니다. 양식에서 답변을 수정하거나 삭제할 수 있습니다.','Nothing sent yet. Edit or remove your answers in the form.'));log.scrollTop=0
+}
+function handoff(include){
+const j=find();close();openCandidateModal(j||null);
+const notes=document.getElementById('cand-resume-text');
+if(include){
+const lines=fields().map(([key],i)=>answers[i]?key+' — '+answers[i]:null).filter(Boolean);
+if(lines.length){attached='['+t('루미 상담 요약','Lumi consultation')+']\n'+lines.join('\n');notes.value+=(notes.value&&!notes.value.endsWith('\n')?'\n\n':'')+attached}
+if(answers[0]){const loc=document.getElementById('cand-location');if(!loc.value)loc.value=answers[0]}
+}
+document.getElementById('candidate-resume-form').parentElement.scrollTop=0;
+}
+window.clearLumiAttachment=()=>{const notes=document.getElementById('cand-resume-text');if(attached&&notes.value.includes(attached))notes.value=notes.value.replace(attached,'');attached=null};
+function advise(topic,j){
+const d=showJob(j),ko=currentLang==='ko';
+const follow=t('이력서와 함께 문의를 남기시면 담당자가 확인해 드립니다.','Send your question with your resume for recruiter review.');
+const req=d.requirements.split(/(?<=\.)\s+/);
+const specific=re=>req.filter(x=>re.test(x)).join(' ');
+switch(topic){
+case 'private':return t('고객사명, 담당자 연락처와 직접 지원 링크는 공개하지 않습니다. 기업에 이력서를 전달하기 전에는 별도 동의를 받습니다.','Client names, contacts and direct links are confidential. We obtain separate permission before sharing your resume with an employer.');
+case 'skills':return d.requirements;
+case 'experience':return specific(/경력|학위|경험|신입|졸업|학력|experience|degree|diploma|entry.level|years/i)||d.requirements;
+case 'duties':return d.summary;
+case 'pay':return j.active?d.salary:t('인재풀 등록 직무의 급여는 실제 공고가 열릴 때 확인할 수 있습니다.','Pay will be confirmed when a vacancy opens.');
+case 'location':return d.location;
+case 'relocation':return specific(/이주비|relocation/i)||d.summary.split(/(?<=\.)\s+/).find(x=>/이주비|relocation/i.test(x))||t('이주비 지원 여부는 공고에 명시되어 있지 않습니다. ','Relocation assistance is not specified. ')+follow;
+case 'language':return specific(/영어|한국어|이중언어|bilingual|korean|english/i)||t('언어 요건은 공개 공고에 따로 기재되어 있지 않습니다. ','Language requirements are not specified. ')+follow;
+case 'sponsorship':return specific(/취업 자격|비자|sponsor|work authorization/i)||t('이 공고에는 비자 후원 여부가 명시되어 있지 않습니다. 현재와 향후 후원 필요 여부를 알려주시면 담당자가 확인합니다.','Sponsorship is not specified. Tell the recruiter whether you need sponsorship now or later so they can check.');
+case 'status':return j.active?t('채용 중으로 게시된 직무입니다. 실제 모집 여부는 담당자 확인이 필요합니다.','Listed as recruiting, subject to confirmation.'):t('현재 확정된 공석이 아닌 향후 채용을 위한 인재풀입니다.','This is a talent network listing for future opportunities, not a confirmed vacancy.');
+case 'resume':return t('이력서에는 아래 업무와 관련해 직접 맡은 일, 사용한 도구와 성과를 구체적으로 적어 주세요. 예를 들어 문제를 어떻게 해결했고 결과가 얼마나 개선됐는지 설명해 보세요.\n\n','Describe your role, tools and results. Give a specific example of a problem you solved and how you measured improvement. Relevant work:\n\n')+d.summary;
+case 'apply':return t('아래에서 상담을 시작하거나 바로 이력서 제출을 선택하세요. 성명과 이메일을 입력하고 이력서를 첨부한 뒤 필수 동의 내용을 확인해 주세요. 문자 수신은 선택 사항입니다.','Start the guided application or go straight to the resume form. Add your name, email and resume, then review the required terms. Text alerts are optional.');
+default:return t('공개된 정보만으로는 정확히 안내하기 어렵습니다. ','That detail is not confirmed in the listing. ')+follow
+}}
+async function ask(q){
+if(busy||!q)return;
+const j=find(),n=++serial;say(q,true);input.value='';actions.replaceChildren();
+if(/고객사|회사명|회사 이름|업체명|어느 회사|연락처|담당자 번호|직접 지원|링크|회사 어디|기업명|company|employer name|client|contact|website|link|phone|https?:|@|\d{3}[ .-]?\d{3}[ .-]?\d{4}/i.test(q)){say(advise('private',j||JOBS_DATA[0]));menu();return}
+if(!j){say(t('위에서 관심 직무를 선택해 주세요. 일반 지원은 아래에서 바로 시작할 수 있습니다.','Select a role above for specific information, or start a general application below.'));menu();return}
+const words=terms.map((w,i)=>[i,q.toLowerCase().indexOf(w)]).filter(a=>a[1]>=0).sort((a,b)=>a[1]-b[1]).slice(0,24).map(a=>a[0]);
+let sections=[],ai=false;setBusy(true);const waiting=say(t('공고를 확인하고 있어요…','Checking the listing…'));
+try{
+if(words.length){
+const r=await fetch('https://atlanta-today-brief.tochrisyoo.workers.dev/api/persona-lumi',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({words,previous}),signal:AbortSignal.timeout(13500)});
+const data=await r.json();if(r.ok&&data.engine==='openai'&&data.sections?.length){sections=data.sections;ai=true}
+}
+}catch{}
+if(n!==serial)return;
+waiting.remove();setBusy(false);
+if(!ai){
+for(const [key,re] of [['sponsorship',/비자|스폰|visa|sponsor/i],['pay',/연봉|급여|salary|pay/i],['location',/근무지|지역|location|where/i],['relocation',/이주|이사|relocat/i],['resume',/이력서|resume/i],['skills',/기술|학력|자격|경력|skill|experience|require/i],['language',/영어|한국어|english|korean/i],['duties',/업무|duties/i],['apply',/지원|apply/i]])if(re.test(q))sections.push(key);
+if(!sections.length)sections=['other']
+}
+previous=sections[0];$('state').textContent=ai?t('OpenAI 연결됨 · 공개 공고 기준','OpenAI connected · Public listings'):t('공개 공고에서 안내','Listing guide');
+say([...new Set(sections.slice(0,2).map(k=>advise(k,j)))].join('\n\n'));menu()
+}
+$('form').onsubmit=e=>{e.preventDefault();const v=input.value.trim();if(!v)return;if(step<0)ask(v);else if(step<fields().length)answer(v)};
+init()
+})();
+</script>
 </body>
 </html>
