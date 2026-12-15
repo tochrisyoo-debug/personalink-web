@@ -1637,6 +1637,21 @@
 #lumi-panel #lumi-mic[aria-pressed=true]{background:#b3261e;color:white;border-color:#b3261e}
 #lumi-voice-status{font-size:13px;font-weight:600;margin-top:6px;color:#963512}
 #lumi-panel #lumi-input{flex:1;width:0}
+#lumi-meter{background:#102440;color:#fff;border-radius:18px;padding:12px 14px;margin-bottom:5px}
+#lumi-meter .lv-line{display:flex;align-items:center;gap:10px}
+#lumi-meter .lv-line+.lv-line{margin-top:9px}
+#lumi-meter .lv-dot{width:9px;height:9px;border-radius:50%;background:#ff8854;animation:lv-beat 1.25s infinite}
+#lumi-clock{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:#dce8fb}
+#lumi-panel #lumi-meter button{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;padding:0;background:#304460;font-size:24px;flex:none;color:white}
+#lumi-panel #lumi-meter #lumi-finish{background:#ff8951;color:#0d213a}
+#lumi-wave{height:46px;flex:1;display:flex;gap:3px;align-items:center;overflow:hidden}
+#lumi-wave i{flex:1;min-width:1px;height:4px;background:#ffb389;border-radius:6px;transition:height 75ms ease-out}
+#lumi-wave.pending i{animation:lv-wait 1s infinite alternate;opacity:.55}
+#lumi-live{font-size:14px;line-height:1.5;color:#f0f6ff;max-height:66px;overflow-y:auto;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#lumi-panel #lumi-voice-status{background:#fff4e9;padding:8px 10px;border-radius:10px}
+@keyframes lv-beat{50%{box-shadow:0 0 0 5px #ff885425}}
+@keyframes lv-wait{to{opacity:1;transform:scaleY(3)}}
+@media(prefers-reduced-motion:reduce){#lumi-meter .lv-dot,#lumi-wave.pending i{animation:none}}
 #lumi-panel form{display:flex;gap:6px;margin:0}
 #lumi-panel form button{flex:none;background:#112846;color:white}
 #lumi-panel .hint{color:#53647b;font-size:12px;margin:6px 0 0}
@@ -1650,7 +1665,10 @@
 <header><span class="lumi-symbol" aria-hidden="true">L</span><div style="flex:1"><strong id="lumi-title"></strong><small id="lumi-state"></small></div><button id="lumi-clear"></button><button id="lumi-close" style="font-size:21px">×</button></header>
 <div class="pad" id="lumi-picker"><label for="lumi-job" id="lumi-label"></label><select id="lumi-job"></select></div>
 <div id="lumi-log"><div id="lumi-msg" role="log" aria-live="polite"></div><div id="lumi-actions"></div></div>
-<div class="pad"><form id="lumi-form" autocomplete="off"><input id="lumi-input" maxlength="240" autocomplete="off"><button type="button" id="lumi-mic" aria-pressed="false" aria-describedby="lumi-voice-note"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span id="lumi-mic-label"></span></button><button id="lumi-send"></button></form><div id="lumi-voice-status" role="status" hidden></div><div class="hint" id="lumi-voice-note"></div><div class="hint" id="lumi-help"></div></div>
+<div class="pad"><div id="lumi-meter" hidden>
+<div class="lv-line"><span class="lv-dot"></span><strong id="lumi-phase" role="status"></strong><span id="lumi-clock">0:00</span></div>
+<div class="lv-line"><button type="button" id="lumi-discard">×</button><div id="lumi-wave" aria-hidden="true"></div><button type="button" id="lumi-finish"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div id="lumi-live" dir="auto"></div></div><form id="lumi-form" autocomplete="off"><input id="lumi-input" maxlength="240" autocomplete="off"><button type="button" id="lumi-mic" aria-pressed="false" aria-describedby="lumi-voice-note"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M9 22h6"/></svg><span id="lumi-mic-label"></span></button><button id="lumi-send"></button></form><div id="lumi-voice-status" role="status" hidden></div><div class="hint" id="lumi-voice-note"></div><div class="hint" id="lumi-help"></div></div>
 </aside>
     <div id="candidate-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
         <div class="bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 relative">
@@ -3289,80 +3307,140 @@ function fields(){const yn=[t('예','Yes'),t('아니요','No'),t('상담 필요'
 [t('주요 기술과 경력','Skills and experience'),t('가장 자신 있는 기술과 관련 경력을 간단히 알려 주세요. 회사명이나 연락처는 제외해 주세요.','Briefly describe your skills and experience. Omit employer names and contact details.'),null,t('예시  공장 전기 설비 보전 5년','e.g. 5 years in electrical maintenance')]
 ]}
 const Mic=window.SpeechRecognition||window.webkitSpeechRecognition;
-const mic=$('mic'),status=$('voice-status');
+const mic=$('mic'),status=$('voice-status'),meter=$('meter'),wave=$('wave'),live=$('live');
 let session=null;
+const bars=Array.from({length:36},(_,i)=>{
+ const bar=document.createElement('i');
+ bar.style.animationDelay=(-i*.07)+'s';wave.append(bar);return bar;
+});
 function voiceUI(message=''){
- const recording=!!session;
- const label=recording?t('중지','Stop'):t('말하기','Speak');
- $('mic-label').textContent=label;
- mic.disabled=busy;
- mic.setAttribute('aria-pressed',String(recording));
- mic.title=recording?t('음성 입력 종료','Stop dictation'):t('한국어 음성 입력','English voice input');
- input.readOnly=recording;
- $('send').disabled=busy||recording;
- status.textContent=message;
- status.hidden=!message;
+ const active=!!session;
+ meter.hidden=!active;
+ $('form').hidden=active||!input.placeholder;
  $('voice-note').hidden=$('form').hidden;
- $('voice-note').textContent=Mic?t('음성은 브라우저의 음성 인식 서비스로 전송될 수 있습니다.','Your browser may send audio to its speech service.'):t('입력란을 누른 뒤 키보드의 마이크 또는 Windows 키 + H를 사용하세요.','Focus the field and use keyboard dictation or Windows + H.');
+ $('mic-label').textContent=t('말하기','Speak');
+ mic.disabled=busy;mic.title=t('한국어 음성 입력','English dictation');
+ mic.setAttribute('aria-pressed',String(active));
+ $('discard').ariaLabel=t('음성 입력 취소','Cancel dictation');
+ $('finish').ariaLabel=t('받아쓰기 완료','Finish dictation');
+ input.readOnly=active;$('send').disabled=busy||active;
+ status.textContent=message;status.hidden=!message;
+ $('voice-note').textContent=Mic?t('음성은 브라우저의 음성 인식 서비스로 전송될 수 있습니다.','Your browser may send audio to its speech service.'):t('키보드 마이크 또는 Windows 키 + H를 사용하세요.','Use keyboard dictation or Windows + H.');
 }
-function cancelVoice(){
- const old=session;session=null;
- if(old){clearTimeout(old.timer);try{old.rec.abort()}catch{}}
- voiceUI()
+function release(run){
+ clearTimeout(run.timer);clearTimeout(run.wait);clearInterval(run.tick);
+ run.stream?.getTracks().forEach(track=>track.stop());
+ if(run.ctx&&run.ctx.state!=='closed')run.ctx.close().catch(()=>{});
 }
-function dictate(){
- if(busy||$('form').hidden)return;
- if(!Mic){input.focus();voiceUI(t('브라우저에서 음성 입력을 지원하지 않습니다.','Browser dictation is unavailable.'));return}
- if(session){session.finish();return}
- const base=input.value.trimEnd();
- const limit=input.maxLength;
+function endVoice(run,message='',cancel=false){
+ if(session!==run)return;
+ session=null;
+ if(cancel)input.value=run.original;
+ try{run.rec?.abort()}catch{}
+ release(run);live.textContent='';voiceUI(message);input.scrollLeft=input.scrollWidth;
+}
+function cancelVoice(){if(session)endVoice(session,'',true);else voiceUI()}
+function setPhase(title,detail,pending){
+ $('phase').textContent=title;live.textContent=detail;wave.classList.toggle('pending',pending)
+}
+function meterTick(run){
+ if(run!==session||run.stopping||!run.start)return;
+ const now=Date.now(),seconds=Math.floor((now-run.start)/1000);
+ $('clock').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ if(run.analyser){
+  const data=run.data;run.analyser.getByteTimeDomainData(data);
+  let power=0;for(const b of data)power+=(b-128)**2;
+  const rms=Math.sqrt(power/data.length)/128;
+  if(rms>.009)run.sound=now;
+  const height=Math.round(3+39*Math.min(1,Math.sqrt(Math.max(0,rms-.003)*5)));
+  run.peaks.push(height);run.peaks.shift();
+  bars.forEach((b,i)=>b.style.height=run.peaks[i]+'px');
+ }
+ if(!run.heard&&seconds>=4&&!run.sound&&run.analyser)live.textContent=t('소리가 감지되지 않습니다. 마이크 음소거와 입력 장치를 확인하세요.','No sound detected. Check mute and your input device.');
+ if(!run.heard&&run.sound&&seconds>=4)live.textContent=t('소리가 들어오고 있습니다. 음성 인식을 기다리는 중입니다.','Audio detected. Waiting for transcription.');
+}
+async function dictate(){
+ if(busy||session||$('form').hidden)return;
+ const fallback=t('입력란을 누른 뒤 Windows 키 + H 또는 휴대폰 키보드 마이크를 사용할 수 있습니다.','Focus the field and use Windows + H or keyboard dictation.');
+ if(!Mic){input.focus();voiceUI(fallback);return}
+ const base=input.value.trimEnd(),limit=input.maxLength;
  if(base.length>=limit-1){voiceUI(t('입력한 내용을 줄인 뒤 다시 시도하세요.','Shorten the text before dictating.'));return}
  const errors={
- 'not-allowed':t('주소창의 사이트 설정에서 마이크를 허용해 주세요.','Allow microphone access in site settings.'),
- 'audio-capture':t('마이크 연결과 입력 장치를 확인해 주세요.','Check your microphone and input device.'),
- 'no-speech':t('말소리가 들리지 않았습니다. 다시 말해 주세요.','No speech detected. Please try again.'),
- network:t('음성 인식 연결을 확인하고 다시 시도하세요.','Check your connection and try again.')
+ 'not-allowed':t('마이크 권한이 차단됐습니다. 주소창 왼쪽 사이트 설정에서 마이크를 허용한 뒤 새로고침하세요.','Microphone blocked. Allow it in site settings and reload.'),
+ 'audio-capture':t('마이크를 사용할 수 없습니다. 연결 상태와 기본 입력 장치를 확인하세요.','Microphone unavailable. Check your input device.'),
+ 'no-speech':t('말소리가 감지되지 않았습니다. 다시 말해 주세요.','No speech detected. Please try again.'),
+ network:t('브라우저 음성 인식 서비스에 연결되지 않았습니다.','Could not reach the speech service.'),
+ 'service-not-allowed':t('브라우저에서 음성 인식 서비스가 차단되었습니다.','Speech recognition is blocked in this browser.')
  };
- errors['service-not-allowed']=errors['not-allowed'];
- const fallback=t('키보드 마이크 또는 Windows 키 + H도 사용할 수 있습니다.','You can also use keyboard dictation or Windows + H.');
- let rec;
- try{rec=new Mic()}catch{voiceUI(fallback);return}
- const run=session={rec,heard:false,cut:false,stopping:false};
- rec.lang=t('ko-KR','en-US');rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
- function done(error){
+ const run=session={original:input.value,peaks:bars.map(()=>3),heard:false,cut:false};
+ voiceUI();$('clock').textContent='0:00';$('finish').disabled=true;
+ bars.forEach(b=>b.style.height='4px');
+ setPhase(t('마이크 연결 중','Starting microphone'),t('권한 요청이 나오면 마이크 사용을 허용해 주세요.','Allow microphone access if prompted.'),true);
+ input.blur();
+ const done=err=>{
+  if(session!==run)return;
+  const review=t('받아쓴 내용을 확인하고 보내기를 누르세요.','Review the text and press Send.');
+  endVoice(run,run.cut?t('240자까지 입력했습니다. 내용을 확인하세요.','Only the first 240 characters fit. Please review.'):err?err+' '+fallback:run.heard?review:errors['no-speech']);
+ };
+ run.wait=setTimeout(()=>done(t('마이크 연결 시간이 초과됐습니다. 사이트 권한을 확인하세요.','Microphone timed out. Check site permissions.')),20000);
+ const Context=window.AudioContext||window.webkitAudioContext;
+ if(Context&&navigator.mediaDevices?.getUserMedia){
+  try{run.ctx=new Context();run.ctx.resume().catch(()=>{})}catch{}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+   if(session!==run){stream.getTracks().forEach(t=>t.stop());return}
+   run.stream=stream;
+   if(run.ctx){
+    const source=run.ctx.createMediaStreamSource(stream),an=run.ctx.createAnalyser();
+    an.fftSize=1024;source.connect(an);run.source=source;run.analyser=an;run.data=new Uint8Array(an.fftSize);
+   }
+  }catch(e){
    if(session!==run)return;
-   clearTimeout(run.timer);session=null;
-   const review=t('내용을 확인하고 보내기를 눌러 주세요.','Review the text and press Send.');
-   voiceUI(run.cut?t('240자까지만 입력했습니다. 내용을 확인해 주세요.','Only the first 240 characters fit. Please review.'):error?error:run.heard?review:errors['no-speech']);
+   if(['NotAllowedError','SecurityError'].includes(e.name))return done(errors['not-allowed']);
+   if(['NotFoundError','NotReadableError','AbortError'].includes(e.name))return done(errors['audio-capture']);
+  }
  }
+ if(session!==run)return;
+ clearTimeout(run.wait);
+ run.start=Date.now();
+ setPhase(t('마이크 켜짐','Microphone on'),t('음성 인식 연결 중…','Connecting to speech recognition…'),!run.analyser);
+ run.tick=setInterval(()=>meterTick(run),75);
  run.finish=()=>{
+  if(session!==run||run.stopping)return;
+  run.stopping=true;$('finish').disabled=true;clearTimeout(run.timer);
+  setPhase(t('글자로 바꾸는 중','Transcribing'),run.heard?input.value:t('잠시만 기다려 주세요.','Just a moment…'),true);
+  run.timer=setTimeout(()=>done(),3500);
+  try{run.rec.stop()}catch{done()}
+ };
+ try{
+  const rec=run.rec=new Mic();
+  rec.lang=t('ko-KR','en-US');rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onstart=()=>{
    if(session!==run||run.stopping)return;
-   run.stopping=true;clearTimeout(run.timer);
-   voiceUI(t('입력을 마치는 중…','Finishing…'));
-   run.timer=setTimeout(()=>{done();try{rec.abort()}catch{}},2500);
-   try{rec.stop()}catch{done()}
- };
- rec.onstart=()=>{if(session===run&&!run.stopping)voiceUI(t('듣고 있어요. 말씀을 마치면 중지를 누르세요.','Listening. Tap Stop when finished.'))};
- rec.onresult=e=>{
+   $('finish').disabled=false;
+   setPhase(t('듣고 있어요','Listening'),t('말씀하신 뒤 ✓를 누르세요.','Speak, then tap ✓.'),!run.analyser);
+  };
+  rec.onspeechstart=()=>{if(session===run&&!run.stopping){run.sound=Date.now();$('phase').textContent=t('받아쓰는 중','Dictating')}};
+  rec.onresult=e=>{
    if(session!==run)return;
-   let words=[];
-   for(let i=0;i<e.results.length;i++)words.push(e.results[i][0].transcript.trim());
-   const phrase=words.join(' ').trim();if(!phrase)return;
+   const phrase=Array.from(e.results,r=>r[0].transcript.trim()).join(' ').trim();if(!phrase)return;
    const full=base?base+' '+phrase:phrase;
-   run.heard=true;run.cut=full.length>limit;
-   input.value=full.slice(0,limit);input.scrollLeft=input.scrollWidth;
-   if(run.cut)run.finish()
- };
- rec.onerror=e=>done((errors[e.error]||'')+' '+fallback);
- rec.onend=()=>done();
- voiceUI(t('마이크 연결 중…','Starting microphone…'));
- run.timer=setTimeout(run.finish,30000);
- try{rec.start()}catch{done(fallback)}
+   run.heard=true;run.cut=full.length>limit;input.value=full.slice(0,limit);
+   live.textContent=input.value;live.scrollTop=live.scrollHeight;
+   if(run.cut||e.results[e.results.length-1].isFinal)run.finish()
+  };
+  rec.onerror=e=>done(errors[e.error]||t('음성 인식이 중단되었습니다.','Speech recognition stopped.'));
+  rec.onend=()=>done();
+  run.timer=setTimeout(run.finish,30000);
+  if(run.stream)rec.start(run.stream.getAudioTracks()[0]);else rec.start();
+ }catch{done(t('음성 인식을 시작할 수 없습니다.','Unable to start dictation.'))}
 }
+$('finish').onclick=()=>session?.finish?.();
+$('discard').onclick=cancelVoice;
 mic.onclick=dictate;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session)cancelVoice()});
 window.addEventListener('pagehide',cancelVoice);
-function mode(placeholder,hint){cancelVoice();$('form').hidden=!placeholder;voiceUI();input.value='';input.placeholder=placeholder||'';input.setAttribute('aria-label',placeholder||'Lumi');$('help').textContent=hint;scroll()}
+function mode(placeholder,hint){cancelVoice();input.value='';input.placeholder=placeholder||'';voiceUI();input.setAttribute('aria-label',placeholder||'Lumi');$('help').textContent=hint;scroll()}
 function setBusy(v){if(v&&session)cancelVoice();busy=v;input.disabled=v;voiceUI()}
 function menu(){
 step=-1;actions.replaceChildren();$('picker').hidden=false;
