@@ -534,6 +534,7 @@
                             <span data-i18n="cta-tell-us">TELL US WHAT YOU'RE HIRING FOR</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
+                        <!-- PLR start --><p class="mt-5"><a class="inline-block text-sm font-bold text-brand-navy underline underline-offset-4 hover:text-brand-orange" href="/employers/korean-english-shift-handover-interview/" data-pl-route="/employers/korean-english-shift-handover-interview/" data-pl-ko="/ko/employers/korean-english-shift-handover-interview/"><span lang="en">Interviewing for a bilingual role? Try the shift handover worksheet →</span><span lang="ko" hidden>한영 면접을 준비하시나요? 교대 인수인계 실습과 평가표 보기 →</span></a></p><!-- PLR end -->
                     </div>
                 </div>
             </section>
@@ -3187,7 +3188,7 @@
         }
         function localizeDetailLinks() {
             document.querySelectorAll('[data-pl-route]').forEach(a => {
-                a.href = a.dataset.plRoute + (currentLang === 'ko' ? '#ko' : '');
+                a.href = currentLang === 'ko' ? (a.dataset.plKo || a.dataset.plRoute + '#ko') : a.dataset.plRoute;
             });
             document.querySelectorAll('[data-pl-route] [lang], #pl-role-unavailable [lang]').forEach(s => { s.hidden = s.lang !== currentLang; });
         }
