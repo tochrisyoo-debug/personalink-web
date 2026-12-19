@@ -2,6 +2,16 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!-- PLR start --><link rel="canonical" href="https://personalink.me/">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://personalink.me/#organization",
+  "name": "Persona Link",
+  "legalName": "Skyblue Systems LLC",
+  "url": "https://personalink.me/",
+  "description": "Georgia-based recruiting and executive search firm for technical, manufacturing and bilingual positions in the United States."
+}</script><!-- PLR end -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Persona Link | Specialized Recruiting & Executive Search Firm</title>
     <meta name="description" content="Georgia-based U.S. recruiting and executive search firm specializing in semiconductor, engineering, manufacturing, automotive, EV battery, IT, corporate, and Korean-English bilingual talent.">
@@ -1409,6 +1419,7 @@
                 </div>
 
                 <!-- JOB LISTINGS GRID -->
+                <!-- PLR start --><p id="pl-role-unavailable" class="mb-4 text-brand-navy font-bold" hidden><span lang="en">This application link is no longer available. Browse current openings below.</span><span lang="ko" hidden>이 지원 링크는 더 이상 유효하지 않습니다. 아래에서 모집 중인 직무를 확인해 주세요.</span></p><!-- PLR end -->
                 <div id="jobs-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                     <!-- Populated dynamically via JS -->
                 </div>
@@ -1865,6 +1876,7 @@
                     <h4 class="text-xs font-bold text-brand-orange uppercase tracking-wider" data-i18n="footer-emp-head">For Employers</h4>
                     <ul class="text-xs text-slate-300 space-y-2">
                         <li><a href="#request-talent" onclick="navigateTo('request-talent')" class="hover:text-white" data-i18n="nav-primary-cta">Request Talent</a></li>
+                        <!-- PLR start --><li><a href="/employers/georgia-manufacturing-recruiting/" data-pl-route="/employers/georgia-manufacturing-recruiting/" class="hover:text-white"><span lang="en">Georgia Manufacturing Recruiting</span><span lang="ko" hidden>조지아 제조업 인재 채용</span></a></li><!-- PLR end -->
                         <li><a href="#employers" onclick="navigateTo('employers')" class="hover:text-white" data-i18n="nav-employers">Search Solutions</a></li>
                         <li><a href="#semiconductor" onclick="navigateTo('semiconductor')" class="hover:text-white" data-i18n="nav-semiconductor">Semiconductor Recruiting</a></li>
                         <li><a href="#bilingual" onclick="navigateTo('bilingual')" class="hover:text-white" data-i18n="nav-bilingual">Bilingual Talent</a></li>
@@ -1877,6 +1889,8 @@
                     <ul class="text-xs text-slate-300 space-y-2">
                         <li><a href="#about" onclick="navigateTo('about')" class="hover:text-white" data-i18n="nav-about">About Us</a></li>
                         <li><a href="#jobs" onclick="navigateTo('jobs')" class="hover:text-white" data-i18n="nav-jobs">Careers</a></li>
+                        <!-- PLR start --><li><a href="/jobs/savannah-mechanical-engineer-me01/" data-pl-route="/jobs/savannah-mechanical-engineer-me01/" class="hover:text-white"><span lang="en">Savannah · Mechanical Engineer</span><span lang="ko" hidden>사바나 · 기계 엔지니어(현장·설비)</span></a></li>
+                        <li><a href="/jobs/savannah-electrical-engineer-ee01/" data-pl-route="/jobs/savannah-electrical-engineer-ee01/" class="hover:text-white"><span lang="en">Savannah · Electrical Engineer</span><span lang="ko" hidden>사바나 · 전기 엔지니어(현장·배전)</span></a></li><!-- PLR end -->
                         <li><a href="#contact" onclick="navigateTo('contact')" class="hover:text-white" data-i18n="nav-contact">Contact</a></li>
                         <li><a href="/privacy" class="hover:text-white"><span data-i18n="ui-privacy-policy">Privacy Policy</span></a></li>
                     </ul>
@@ -2984,6 +2998,9 @@
 
         function switchLanguage() {
             currentLang = currentLang === 'en' ? 'ko' : 'en';
+            // PLR start
+            localizeDetailLinks();
+            // PLR end
             document.documentElement.lang = currentLang;
             window.refreshLumi?.();
             document.querySelectorAll('#candidate-resume-form [lang], #sms-privacy [lang], #view-terms [lang]').forEach(el => {
@@ -3161,6 +3178,20 @@
             }
         };
 
+        // PLR start
+        const JOB_DETAIL_PAGES = Object.freeze({"PL-JOB-2026-ME01": "/jobs/savannah-mechanical-engineer-me01/", "PL-JOB-2026-EE01": "/jobs/savannah-electrical-engineer-ee01/"});
+        function roleDetailLink(job,korean) {
+            if (!job.active || !Object.prototype.hasOwnProperty.call(JOB_DETAIL_PAGES,job.id)) return '';
+            const href = JOB_DETAIL_PAGES[job.id] + (korean ? '#ko' : '');
+            return '<a class="w-full text-sm text-center text-brand-navy font-bold underline py-2" href="' + href + '">' + (korean ? '공고 상세 보기' : 'View full job') + '</a>';
+        }
+        function localizeDetailLinks() {
+            document.querySelectorAll('[data-pl-route]').forEach(a => {
+                a.href = a.dataset.plRoute + (currentLang === 'ko' ? '#ko' : '');
+            });
+            document.querySelectorAll('[data-pl-route] [lang], #pl-role-unavailable [lang]').forEach(s => { s.hidden = s.lang !== currentLang; });
+        }
+        // PLR end
         function renderJobs(jobs) {
             const korean = currentLang === 'ko';
             const label = (en, ko) => korean ? ko : en;
@@ -3200,6 +3231,7 @@
                     </div>
                     ${!job.active ? `<p class="text-[11px] text-slate-500 mb-3">${label("Talent-network listing only. This is not a currently confirmed vacancy.", "향후 채용을 위한 인재풀 등록입니다. 현재 모집이 확정된 자리가 아닙니다.")}</p>` : ""}
                     <div class="pt-2 flex gap-2 flex-wrap">
+                        ${roleDetailLink(job,korean)}
                         <button type="button" onclick="openLumi('${job.id}')" class="w-full border border-slate-300 text-brand-navy py-2.5 rounded-xl font-bold text-sm hover:bg-slate-50">${label("Ask Lumi about this role", "루미에게 이 직무 물어보기")}</button>
                         <button onclick="openApplyForJob('${job.id}')" class="w-full bg-brand-orange hover:bg-brand-orange-hover text-white py-2.5 rounded-xl font-bold text-xs transition-colors text-center">
                             ${job.active ? label("Apply / Express Interest", "지원하기 / 관심 표시") : label("Join Talent Network", "인재풀 등록하기")}
@@ -3339,6 +3371,28 @@
             } else {
                 navigateTo('home');
             }
+            // PLR start
+            // Resolve only published roles and open the existing application form.
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('pl_lang');
+            if (lang === 'ko' && currentLang !== 'ko') switchLanguage();
+            const roleId = params.get('pl_apply');
+            if (roleId && hash === 'jobs') {
+                const current = JOBS_DATA.find(job => job.id === roleId && job.active === true);
+                if (current && Object.prototype.hasOwnProperty.call(JOB_DETAIL_PAGES, roleId)) {
+                    openApplyForJob(roleId);
+                } else {
+                    const oldNotice = document.getElementById('pl-role-unavailable');
+                    oldNotice.hidden = false;
+                }
+            }
+            if (roleId || lang) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('pl_apply');
+                url.searchParams.delete('pl_lang');
+                window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+            }
+            // PLR end
         };
 
         window.onhashchange = function() {
