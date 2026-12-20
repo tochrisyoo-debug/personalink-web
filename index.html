@@ -264,13 +264,14 @@
                 </a>
 
                 <!-- DESKTOP NAV LINKS -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <nav class="hidden xl:flex items-center gap-3 text-[13px] font-medium text-slate-300 whitespace-nowrap">
                     <a href="#home" onclick="navigateTo('home')" id="nav-home" class="hover:text-brand-orange transition-colors py-2 active-nav" data-i18n="nav-home">Home</a>
                     <a href="#employers" onclick="navigateTo('employers')" id="nav-employers" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-employers">For Employers</a>
                     <a href="#expertise" onclick="navigateTo('expertise')" id="nav-expertise" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-expertise">Expertise</a>
                     <a href="#semiconductor" onclick="navigateTo('semiconductor')" id="nav-semiconductor" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-semiconductor">Semiconductor</a>
                     <a href="#bilingual" onclick="navigateTo('bilingual')" id="nav-bilingual" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-bilingual">Bilingual</a>
                     <a href="#jobs" onclick="navigateTo('jobs')" id="nav-jobs" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-jobs">Careers</a>
+                    <a data-mag-menu="desktop" href="/insights/" class="hover:text-brand-orange transition-colors py-2">Insights</a>
                     <a href="#about" onclick="navigateTo('about')" id="nav-about" class="hover:text-brand-orange transition-colors py-2" data-i18n="nav-about">About Us</a>
                 </nav>
 
@@ -286,7 +287,7 @@
                 </div>
 
                 <!-- MOBILE MENU BUTTON -->
-                <div class="lg:hidden flex items-center gap-2">
+                <div class="xl:hidden flex items-center gap-2">
                     <button onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white p-2 rounded-lg border border-slate-800 focus:outline-none">
                         <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
                     </button>
@@ -295,7 +296,7 @@
         </div>
 
         <!-- MOBILE MENU DROPDOWN -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-brand-navy border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+        <div id="mobile-menu" class="hidden xl:hidden bg-brand-navy border-b border-slate-800 px-4 pt-2 pb-6 space-y-3 overflow-y-auto max-h-[75vh]">
             <a href="#home" onclick="navigateTo('home'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-home">Home</a>
             <a href="#request-talent" onclick="navigateTo('request-talent'); toggleMobileMenu();" class="block py-2 text-brand-orange font-bold text-base" data-i18n="nav-primary-cta">REQUEST TALENT</a>
             <a href="#employers" onclick="navigateTo('employers'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-employers">For Employers</a>
@@ -303,7 +304,8 @@
             <a href="#semiconductor" onclick="navigateTo('semiconductor'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-semiconductor">Semiconductor & Equipment</a>
             <a href="#bilingual" onclick="navigateTo('bilingual'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-bilingual">Bilingual Talent</a>
             <a href="#jobs" onclick="navigateTo('jobs'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-jobs">Careers / Job Board</a>
-            <a href="#about" onclick="navigateTo('about'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-about">About Persona Link</a>
+            <a data-mag-menu="mobile" href="/insights/" class="block py-2 text-slate-200 hover:text-brand-orange font-medium">Insights</a>
+                    <a href="#about" onclick="navigateTo('about'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-about">About Persona Link</a>
             <a href="#contact" onclick="navigateTo('contact'); toggleMobileMenu();" class="block py-2 text-slate-200 hover:text-brand-orange font-medium" data-i18n="nav-contact">Contact Us</a>
             <div class="pt-2 border-t border-slate-800 flex flex-col gap-2">
                 <button onclick="switchLanguage(); toggleMobileMenu();" class="w-full text-left py-2 text-slate-300 font-semibold text-sm flex items-center gap-2">
@@ -799,6 +801,23 @@
                 </div>
             </section>
 
+            <section id="home-insights" aria-labelledby="mag-name" class="bg-white py-12 md:py-16" data-en="Work &amp; Careers" data-ko="취업과 직장생활" data-en-intro="Explore careers, interviews and the decisions that shape working life." data-ko-intro="미국 취업과 면접, 인재 채용과 직장생활에 관한 기사를 읽어 보세요.">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+   <h2 id="mag-name" lang="en" class="font-bold text-3xl sm:text-4xl tracking-tight" style="font-family:Georgia,serif;color:#102940">Work &amp; Careers</h2>
+   <a data-mag-all href="/insights/" class="inline-block py-2 font-semibold text-sm hover:underline underline-offset-4" style="color:#0c6656">View all articles →</a>
+  </div>
+  <a data-mag-lead href="/insights/" class="group grid grid-cols-1 md:grid-cols-5 rounded-2xl overflow-hidden" style="background:#eaf5ef;word-break:keep-all;overflow-wrap:anywhere">
+   <div class="relative md:col-span-2 overflow-hidden min-h-[155px] sm:min-h-[230px]" aria-hidden="true"><svg width="960" height="380" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice" viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="960" height="380" rx="0" fill="#ffd6b4"/><circle cx="482" cy="232" r="198" fill="#ffca52"/><circle cx="53" cy="275" r="1.8" fill="#f46a48"/><circle cx="53" cy="289" r="1.8" fill="#f46a48"/><circle cx="53" cy="303" r="1.8" fill="#f46a48"/><circle cx="53" cy="317" r="1.8" fill="#f46a48"/><circle cx="67" cy="275" r="1.8" fill="#f46a48"/><circle cx="67" cy="289" r="1.8" fill="#f46a48"/><circle cx="67" cy="303" r="1.8" fill="#f46a48"/><circle cx="67" cy="317" r="1.8" fill="#f46a48"/><circle cx="81" cy="275" r="1.8" fill="#f46a48"/><circle cx="81" cy="289" r="1.8" fill="#f46a48"/><circle cx="81" cy="303" r="1.8" fill="#f46a48"/><circle cx="81" cy="317" r="1.8" fill="#f46a48"/><circle cx="95" cy="275" r="1.8" fill="#f46a48"/><circle cx="95" cy="289" r="1.8" fill="#f46a48"/><circle cx="95" cy="303" r="1.8" fill="#f46a48"/><circle cx="95" cy="317" r="1.8" fill="#f46a48"/><circle cx="109" cy="275" r="1.8" fill="#f46a48"/><circle cx="109" cy="289" r="1.8" fill="#f46a48"/><circle cx="109" cy="303" r="1.8" fill="#f46a48"/><circle cx="109" cy="317" r="1.8" fill="#f46a48"/><circle cx="123" cy="275" r="1.8" fill="#f46a48"/><circle cx="123" cy="289" r="1.8" fill="#f46a48"/><circle cx="123" cy="303" r="1.8" fill="#f46a48"/><circle cx="123" cy="317" r="1.8" fill="#f46a48"/><circle cx="137" cy="275" r="1.8" fill="#f46a48"/><circle cx="137" cy="289" r="1.8" fill="#f46a48"/><circle cx="137" cy="303" r="1.8" fill="#f46a48"/><circle cx="137" cy="317" r="1.8" fill="#f46a48"/><circle cx="818" cy="61" r="1.8" fill="#f46a48"/><circle cx="818" cy="75" r="1.8" fill="#f46a48"/><circle cx="818" cy="89" r="1.8" fill="#f46a48"/><circle cx="818" cy="103" r="1.8" fill="#f46a48"/><circle cx="832" cy="61" r="1.8" fill="#f46a48"/><circle cx="832" cy="75" r="1.8" fill="#f46a48"/><circle cx="832" cy="89" r="1.8" fill="#f46a48"/><circle cx="832" cy="103" r="1.8" fill="#f46a48"/><circle cx="846" cy="61" r="1.8" fill="#f46a48"/><circle cx="846" cy="75" r="1.8" fill="#f46a48"/><circle cx="846" cy="89" r="1.8" fill="#f46a48"/><circle cx="846" cy="103" r="1.8" fill="#f46a48"/><circle cx="860" cy="61" r="1.8" fill="#f46a48"/><circle cx="860" cy="75" r="1.8" fill="#f46a48"/><circle cx="860" cy="89" r="1.8" fill="#f46a48"/><circle cx="860" cy="103" r="1.8" fill="#f46a48"/><circle cx="874" cy="61" r="1.8" fill="#f46a48"/><circle cx="874" cy="75" r="1.8" fill="#f46a48"/><circle cx="874" cy="89" r="1.8" fill="#f46a48"/><circle cx="874" cy="103" r="1.8" fill="#f46a48"/><circle cx="888" cy="61" r="1.8" fill="#f46a48"/><circle cx="888" cy="75" r="1.8" fill="#f46a48"/><circle cx="888" cy="89" r="1.8" fill="#f46a48"/><circle cx="888" cy="103" r="1.8" fill="#f46a48"/><circle cx="902" cy="61" r="1.8" fill="#f46a48"/><circle cx="902" cy="75" r="1.8" fill="#f46a48"/><circle cx="902" cy="89" r="1.8" fill="#f46a48"/><circle cx="902" cy="103" r="1.8" fill="#f46a48"/><path d="M0 340H124V313H256V279H390V242H523V207H659V173H798V138H960V380H0Z" fill="#f46a48" stroke="none" stroke-width="0"/><path d="M80 380H231V357H363V325H497V293H631V256H764V222H960V380Z" fill="#c84432" stroke="none" stroke-width="0"/><path d="M297 151C373 46 497 179 575 102C611 68 557 42 542 81C521 141 615 157 688 76" fill="none" stroke="#10293d" stroke-width="3"/><path d="M635 59L794 24L692 121L681 78Z" fill="#fff7e3" stroke="none" stroke-width="0"/><path d="M681 78L794 24L701 88L692 121Z" fill="#3061d2" stroke="none" stroke-width="0"/><g transform="translate(209 225) scale(1.5)"><path d="M-34 1Q-54 -48 -13 -58C48 -75 30 -2 53 19L7 50L-42 28Z" fill="#10293d" stroke="none" stroke-width="0"/><path d="M-19 6L-25 48L7 66L21 47L11 12Z" fill="#ffb582" stroke="none" stroke-width="0"/><path d="M-13 19L15 32L19 45Q-6 45 -13 19" fill="#10293d" stroke="none" stroke-width="0"/><path d="M-31 -16Q-34 -53 8 -47Q29 -46 31 -17L41 0L32 2Q31 34 14 32Q-32 23 -31 -16Z" fill="#ffb582" stroke="none" stroke-width="0"/><path d="M-31 10Q-53 -31 -30 -49T27 -55Q44 -67 40 -39Q39 -28 10 -34L-2 -34L-9 -9L-20 -4L-19 17Z" fill="#10293d" stroke="none" stroke-width="0"/><circle cx="-12" cy="-4" r="8" fill="#ffb582"/><circle cx="21" cy="-13" r="2.4" fill="#10293d"/><path d="M16 -23L24 -24M31 12Q24 14 21 10" fill="none" stroke="#10293d" stroke-width="2.4"/><path d="M-26 36L6 54L20 42Q52 52 64 94L71 134H-99L-77 74Q-66 45 -26 36Z" fill="#137568" stroke="none" stroke-width="0"/><path d="M-26 35L3 54L-12 69L-40 43ZM4 54L20 42L28 50L17 64Z" fill="#fff7e3" stroke="none" stroke-width="0"/><path d="M4 56L10 117M-44 74L-59 124" fill="none" stroke="#10293d" stroke-width="2.6"/></g><g transform="translate(446 172) scale(1.32)"><path d="M-19 6L-25 48L7 66L21 47L11 12Z" fill="#ba7148" stroke="none" stroke-width="0"/><path d="M-13 19L15 32L19 45Q-6 45 -13 19" fill="#10293d" stroke="none" stroke-width="0"/><path d="M-31 -16Q-34 -53 8 -47Q29 -46 31 -17L41 0L32 2Q31 34 14 32Q-32 23 -31 -16Z" fill="#ba7148" stroke="none" stroke-width="0"/><path d="M-31 10Q-53 -31 -30 -49T27 -55Q44 -67 40 -39Q39 -28 10 -34L-2 -34L-9 -9L-20 -4L-19 17Z" fill="#10293d" stroke="none" stroke-width="0"/><circle cx="-12" cy="-4" r="8" fill="#ba7148"/><circle cx="21" cy="-13" r="2.4" fill="#10293d"/><path d="M16 -23L24 -24M31 12Q24 14 21 10" fill="none" stroke="#10293d" stroke-width="2.4"/><path d="M-26 36L6 54L20 42Q52 52 64 94L71 134H-99L-77 74Q-66 45 -26 36Z" fill="#3061d2" stroke="none" stroke-width="0"/><path d="M-26 35L3 54L-12 69L-40 43ZM4 54L20 42L28 50L17 64Z" fill="#fff7e3" stroke="none" stroke-width="0"/><path d="M4 56L10 117M-44 74L-59 124" fill="none" stroke="#10293d" stroke-width="2.6"/></g><g transform="translate(1415 0) scale(-1 1)"><g transform="translate(721 191) scale(1.22)"><path d="M-34 1Q-54 -48 -13 -58C48 -75 30 -2 53 19L7 50L-42 28Z" fill="#10293d" stroke="none" stroke-width="0"/><path d="M-19 6L-25 48L7 66L21 47L11 12Z" fill="#ffb582" stroke="none" stroke-width="0"/><path d="M-13 19L15 32L19 45Q-6 45 -13 19" fill="#10293d" stroke="none" stroke-width="0"/><path d="M-31 -16Q-34 -53 8 -47Q29 -46 31 -17L41 0L32 2Q31 34 14 32Q-32 23 -31 -16Z" fill="#ffb582" stroke="none" stroke-width="0"/><path d="M-31 10Q-53 -31 -30 -49T27 -55Q44 -67 40 -39Q39 -28 10 -34L-2 -34L-9 -9L-20 -4L-19 17Z" fill="#10293d" stroke="none" stroke-width="0"/><circle cx="-12" cy="-4" r="8" fill="#ffb582"/><circle cx="21" cy="-13" r="2.4" fill="#10293d"/><path d="M16 -23L24 -24M31 12Q24 14 21 10" fill="none" stroke="#10293d" stroke-width="2.4"/><path d="M-26 36L6 54L20 42Q52 52 64 94L71 134H-99L-77 74Q-66 45 -26 36Z" fill="#80dcc0" stroke="none" stroke-width="0"/><path d="M-26 35L3 54L-12 69L-40 43ZM4 54L20 42L28 50L17 64Z" fill="#fff7e3" stroke="none" stroke-width="0"/><path d="M4 56L10 117M-44 74L-59 124" fill="none" stroke="#10293d" stroke-width="2.6"/></g></g><g transform="translate(118 103) scale(1)"><path d="M0 -24 Q2 -2 24 0 Q2 2 0 24 Q-2 2 -24 0 Q-2 -2 0 -24Z" fill="#fff7e3" stroke="none" stroke-width="0"/></g><g transform="translate(868 173) scale(1.0833333333333333)"><path d="M0 -24 Q2 -2 24 0 Q2 2 0 24 Q-2 2 -24 0 Q-2 -2 0 -24Z" fill="#ffca52" stroke="none" stroke-width="0"/></g></svg></div>
+   <div class="md:col-span-3 p-6 md:p-8 lg:p-10 self-center">
+    <h3 class="font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight group-hover:underline underline-offset-4" style="line-height:1.34;color:#122f3c;text-wrap:balance">Work &amp; Careers</h3>
+    <p class="mt-3 text-base leading-relaxed" style="color:#324f56">Explore careers, interviews and the decisions that shape working life.</p>
+    <div data-credit class="mt-4 text-xs sm:text-sm leading-relaxed" style="color:#324f56"></div>
+    <span data-read class="mt-5 inline-block text-sm font-bold" style="color:#0c6656">Browse articles →</span>
+   </div>
+  </a>
+ </div>
+</section>
             <!-- BOTTOM REVENUE CTA BANNER -->
             <section class="py-20 relative overflow-hidden text-white">
                 <div class="absolute inset-0 bg-gradient-to-r from-brand-orange via-amber-600 to-brand-orange"></div>
@@ -1888,7 +1907,8 @@
                 <div class="md:col-span-3 space-y-3">
                     <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="ui-company">Company</h4>
                     <ul class="text-xs text-slate-300 space-y-2">
-                        <li><a href="#about" onclick="navigateTo('about')" class="hover:text-white" data-i18n="nav-about">About Us</a></li>
+                        <li><a data-mag-menu="footer" href="/insights/" class="hover:text-white">Insights</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')" class="hover:text-white" data-i18n="nav-about">About Us</a></li>
                         <li><a href="#jobs" onclick="navigateTo('jobs')" class="hover:text-white" data-i18n="nav-jobs">Careers</a></li>
                         <!-- PLR start --><li><a href="/jobs/savannah-mechanical-engineer-me01/" data-pl-route="/jobs/savannah-mechanical-engineer-me01/" class="hover:text-white"><span lang="en">Savannah · Mechanical Engineer</span><span lang="ko" hidden>사바나 · 기계 엔지니어(현장·설비)</span></a></li>
                         <li><a href="/jobs/savannah-electrical-engineer-ee01/" data-pl-route="/jobs/savannah-electrical-engineer-ee01/" class="hover:text-white"><span lang="en">Savannah · Electrical Engineer</span><span lang="ko" hidden>사바나 · 전기 엔지니어(현장·배전)</span></a></li><!-- PLR end -->
@@ -3626,6 +3646,84 @@ say([...new Set(sections.slice(0,2).map(k=>advise(k,j)))].join('\n\n'));menu()
 }
 $('form').onsubmit=e=>{e.preventDefault();if(session||busy)return;const v=input.value.trim();if(!v)return;if(step<0)ask(v);else if(step<fields().length)answer(v)};
 init()
+})();
+</script>
+<script>
+// Public, same-origin magazine. The static section and header work without this fetch.
+(()=>{
+ const area=document.getElementById('home-insights');
+ if(!area)return;
+ const lead=area.querySelector('[data-mag-lead]'),headline=lead.querySelector('h3'),intro=lead.querySelector('p'),info=lead.querySelector('[data-credit]'),action=lead.querySelector('[data-read]');
+ const labels={
+  en:['Insights','View all articles','Read article','Browse articles',area.dataset.en,area.dataset.enIntro],
+  ko:['기사·칼럼','기사 전체 보기','기사 읽기','기사 둘러보기',area.dataset.ko,area.dataset.koIntro]
+ };
+ const art=lead.querySelector('svg'), cache=new Map();
+ // Accept only inert geometry from the public list's own illustrated cover.
+ function cover(item){
+  const svg=item.querySelector('.plate svg');
+  if(!svg||svg.getAttribute('viewBox')!=='0 0 960 380')return null;
+  for(const el of [svg,...svg.querySelectorAll('*')]){
+   if(!['svg','rect','circle','path','g'].includes(el.localName))return null;
+   for(const a of el.attributes){
+    if(!/^(?:xmlns|aria-hidden|focusable|preserveAspectRatio|viewBox|fill|stroke|stroke-linejoin|stroke-linecap|stroke-width|width|height|x|y|rx|ry|cx|cy|r|d|transform)$/.test(a.name)||/url\s*\(/i.test(a.value))return null;
+   }
+  }
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+ }
+ function paint(src){
+  const panel=art.parentElement;
+  panel.querySelector('img')?.remove();
+  art.style.visibility='';
+  if(!src)return;
+  const image=new Image();
+  image.alt='';
+  image.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+  image.onload=()=>{if(image.isConnected)art.style.visibility='hidden'};
+  image.onerror=()=>image.remove();
+  panel.append(image);
+  image.src=src;
+ }
+ let ready=false,previous='',revision=0;
+ const menu=[...document.querySelectorAll('a[data-mag-menu]')];
+ async function refresh(force=false){
+  const lang=document.documentElement.lang==='ko'?'ko':'en',ko=lang==='ko';
+  if(previous===lang&&!force)return;
+  previous=lang;
+  const id=++revision;
+  const url='/insights/'+(ko?'?lang=ko':'');
+  const t=labels[lang];
+  for(const a of menu){a.setAttribute('href',url);a.textContent=t[0]}
+  const all=area.querySelector('[data-mag-all]');
+  all.href=url;all.textContent=t[1]+' →';
+  paint(null);lead.href=url;headline.textContent=t[4];intro.textContent=t[5];info.textContent='';action.textContent=t[3]+' →';
+  if(!ready)return;
+  try{
+   let v=cache.get(lang);
+   if(!v){
+    const response=await fetch(url,{credentials:'omit',mode:'same-origin',redirect:'error',referrerPolicy:'no-referrer'});
+    if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))return;
+    const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+    const item=doc.querySelector('main a.feature'),title=item?.querySelector('h2');
+    if(doc.documentElement.lang!==lang||!title||title.lang!==lang)return;
+    const path=item.getAttribute('href')||'';
+    if(!/^\/insights\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:\?lang=ko)?$/.test(path)||ko!==path.includes('?lang=ko'))return;
+    v={path,art:cover(item),title:title.textContent.trim(),summary:item.querySelector('.copy p')?.textContent.trim()||'',by:[...item.querySelectorAll('.credit span')].map(x=>x.textContent.trim()).join('  ·  ')};
+    if(!v.title||!v.summary)return;
+    cache.set(lang,v);
+   }
+   if(id!==revision)return;
+   paint(v.art);lead.href=v.path;headline.textContent=v.title;intro.textContent=v.summary;info.textContent=v.by;action.textContent=t[2]+' →';
+  }catch{/* Retain the local magazine entrance if a preview is unavailable. */}
+ }
+ refresh();
+ new MutationObserver(()=>refresh()).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const open=()=>{ready=true;refresh(true)};
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();open()}},{rootMargin:'680px 0px'});
+  observer.observe(area);
+ }else open();
+ window.addEventListener('pageshow',e=>{if(e.persisted){cache.clear();refresh(true)}});
 })();
 </script>
 </body>
