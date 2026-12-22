@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Keep this hidden agreement page out of Google/search engine results -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Persona Link — Recruiting & Direct-Hire Services Agreement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pl-orange: #EB7C22;
+      --pl-orange-dark: #D46812;
+      --pl-orange-soft: #FFF5ED;
+      --pl-orange-border: #FBD7B8;
+      --pl-navy: #0F172A;
+      --pl-slate-900: #1E293B;
+      --pl-slate-700: #334155;
+      --pl-slate-600: #475569;
+      --pl-slate-500: #64748B;
+      --pl-slate-400: #94A3B8;
+      --pl-border: #E2E8F0;
+      --pl-surface: #F8FAFC;
+      --pl-bg: #EEF2F6;
+      --pl-white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--pl-bg);
+      color: var(--pl-slate-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+    }
+
+    /* ================= FLOATING ACTION BAR (SCREEN ONLY) ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #F8FAFC;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .toolbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+    }
+
+    .toolbar-badge span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pl-orange);
+      box-shadow: 0 0 10px var(--pl-orange);
+    }
+
+    .toolbar-hint {
+      font-size: 12px;
+      color: #94A3B8;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      padding-left: 14px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--pl-orange);
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--pl-orange);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(235, 124, 34, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--pl-orange-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ================= DOCUMENT CANVAS ================= */
+    .document-wrapper {
+      max-width: 860px;
+      margin: 32px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .page-sheet {
+      background: var(--pl-white);
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HERO HEADER (WEBSITE INSPIRED) ================= */
+    .doc-hero {
+      position: relative;
+      background: linear-gradient(135deg, #0B1220 0%, #162238 60%, #1E293B 100%);
+      color: #FFFFFF;
+      padding: 36px 48px 32px;
+      overflow: hidden;
+    }
+
+    .doc-hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pl-orange) 0%, #F59E0B 60%, rgba(235, 124, 34, 0.15) 100%);
+    }
+
+    .hero-bg-network {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 340px;
+      height: 240px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .agency-meta {
+      text-align: right;
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: #CBD5E1;
+    }
+
+    .agency-meta strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .agency-meta a {
+      color: #FDBA74;
+      text-decoration: none;
+    }
+
+    .hero-title-block {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .doc-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FDBA74;
+      background: rgba(235, 124, 34, 0.16);
+      border: 1px solid rgba(235, 124, 34, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #FFFFFF;
+    }
+
+    .doc-subtitle {
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .doc-ref-box {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .doc-ref-box .ref-val {
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    /* ================= BODY CONTENT ================= */
+    .doc-body {
+      padding: 36px 48px 44px;
+    }
+
+    /* Party Information Card Grid */
+    .parties-card {
+      background: var(--pl-surface);
+      border: 1px solid var(--pl-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .parties-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--pl-border);
+    }
+
+    .parties-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pl-slate-600);
+    }
+
+    .effective-date-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pl-slate-700);
+    }
+
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .party-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .party-col.right-col {
+      border-left: 1px solid var(--pl-border);
+      padding-left: 20px;
+    }
+
+    .party-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pl-orange);
+    }
+
+    .party-name-static {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pl-navy);
+    }
+
+    .party-detail-line {
+      font-size: 12.5px;
+      color: var(--pl-slate-600);
+      line-height: 1.5;
+    }
+
+    /* Editable Fields */
+    .editable-input {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      color: var(--pl-navy);
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      border-radius: 6px;
+      padding: 6px 10px;
+      width: 100%;
+      transition: all 0.15s ease;
+    }
+
+    .editable-input:focus {
+      outline: none;
+      border-style: solid;
+      border-color: var(--pl-orange);
+      box-shadow: 0 0 0 3px rgba(235, 124, 34, 0.14);
+    }
+
+    .editable-input.bold-input {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .editable-input.inline-date {
+      width: 165px;
+      padding: 4px 8px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .editable-input::placeholder {
+      color: #94A3B8;
+      font-weight: 400;
+    }
+
+    textarea.editable-input {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .preamble {
+      font-size: 13px;
+      color: var(--pl-slate-700);
+      margin-bottom: 26px;
+      line-height: 1.68;
+    }
+
+    /* ================= CLAUSE SECTIONS ================= */
+    .clause-section {
+      margin-bottom: 24px;
+      break-inside: avoid;
+    }
+
+    .clause-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--pl-border);
+    }
+
+    .clause-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--pl-navy);
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    .clause-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--pl-navy);
+      text-transform: uppercase;
+    }
+
+    .clause-body {
+      font-size: 12.8px;
+      color: var(--pl-slate-700);
+      line-height: 1.66;
+    }
+
+    .clause-body p {
+      margin-bottom: 8px;
+    }
+
+    .clause-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-num {
+      font-weight: 700;
+      color: var(--pl-navy);
+    }
+
+    .styled-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .styled-list li {
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .styled-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pl-orange);
+    }
+
+    /* ================= INTERACTIVE FEE SCHEDULE CARDS ================= */
+    .fee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0 14px;
+    }
+
+    .fee-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--pl-border);
+      border-radius: 10px;
+      padding: 14px 14px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .fee-card:hover {
+      border-color: #CBD5E1;
+      background: #FAFCFF;
+    }
+
+    .fee-card.selected {
+      border-color: var(--pl-orange);
+      background: var(--pl-orange-soft);
+      box-shadow: 0 4px 14px rgba(235, 124, 34, 0.12);
+    }
+
+    .fee-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .fee-option-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--pl-slate-600);
+    }
+
+    .fee-card.selected .fee-option-label {
+      color: var(--pl-orange-dark);
+    }
+
+    .fee-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pl-navy);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .custom-radio {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .fee-card.selected .custom-radio {
+      background: var(--pl-orange);
+      border-color: var(--pl-orange);
+    }
+
+    .custom-radio svg {
+      display: none;
+    }
+
+    .fee-card.selected .custom-radio svg {
+      display: block;
+    }
+
+    .fee-rate-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pl-orange-dark);
+      background: #FFFFFF;
+      border: 1px solid var(--pl-orange-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .fee-card.selected .fee-rate-badge {
+      background: var(--pl-orange);
+      color: #FFFFFF;
+      border-color: var(--pl-orange);
+    }
+
+    .fee-desc {
+      font-size: 11.5px;
+      color: var(--pl-slate-600);
+      line-height: 1.5;
+    }
+
+    .tier-table {
+      width: 100%;
+      margin-top: 4px;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .tier-table td {
+      padding: 2px 0;
+      color: var(--pl-slate-700);
+    }
+
+    .tier-table td:last-child {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--pl-navy);
+    }
+
+    .callout-box {
+      background: var(--pl-orange-soft);
+      border: 1px solid var(--pl-orange-border);
+      border-left: 4px solid var(--pl-orange);
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 12.2px;
+      color: var(--pl-slate-700);
+      line-height: 1.6;
+    }
+
+    .callout-box strong {
+      color: var(--pl-navy);
+    }
+
+    /* ================= SIGNATURE SECTION ================= */
+    .signature-section {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 2px solid var(--pl-navy);
+      break-inside: avoid;
+    }
+
+    .witness-text {
+      font-size: 12.5px;
+      color: var(--pl-slate-700);
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .sig-card {
+      background: var(--pl-surface);
+      border: 1px solid var(--pl-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sig-card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pl-orange);
+    }
+
+    .sig-entity {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pl-navy);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--pl-border);
+    }
+
+    /* Electronic Signature Pad */
+    .sig-pad-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sig-pad-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sig-mode-tabs {
+      display: inline-flex;
+      background: #E2E8F0;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .sig-mode-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--pl-slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sig-mode-btn.active {
+      background: #FFFFFF;
+      color: var(--pl-navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .sig-clear-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pl-slate-500);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .sig-clear-btn:hover {
+      color: #DC2626;
+    }
+
+    .sig-pad-stage {
+      position: relative;
+      height: 88px;
+      background: #FFFFFF;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sig-pad-stage.has-sig {
+      border-style: solid;
+      border-color: #CBD5E1;
+    }
+
+    .sig-placeholder {
+      position: absolute;
+      font-size: 12px;
+      color: #94A3B8;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sig-pad-stage.has-sig .sig-placeholder,
+    .sig-pad-stage.mode-type .sig-placeholder {
+      display: none;
+    }
+
+    .sig-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .sig-pad-stage.mode-type .sig-canvas {
+      display: none;
+    }
+
+    .sig-type-input {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--pl-navy);
+      padding: 8px 12px;
+    }
+
+    .sig-type-input:focus {
+      outline: none;
+    }
+
+    .sig-pad-stage.mode-type .sig-type-input {
+      display: block;
+    }
+
+    .sig-timestamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #15803D;
+      min-height: 14px;
+    }
+
+    .sig-field-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .sig-field-label {
+      font-weight: 600;
+      color: var(--pl-slate-500);
+    }
+
+    .sig-field-val {
+      color: var(--pl-navy);
+      font-weight: 500;
+    }
+
+    /* ================= TWO-TRACK ACTION PANEL & MODAL ================= */
+    .action-panel {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border-radius: 12px;
+      padding: 20px 24px;
+      color: #F8FAFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .action-track {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .action-track-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+    }
+
+    .action-track-label.highlight {
+      color: #FDBA74;
+    }
+
+    .action-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.07);
+      color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+    }
+
+    .btn-submit-cta {
+      background: var(--pl-orange);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      box-shadow: 0 4px 14px rgba(235, 124, 34, 0.4);
+    }
+
+    .btn-submit-cta:hover {
+      background: var(--pl-orange-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ================= EXHIBIT A ================= */
+    .exhibit-sheet {
+      page-break-before: always;
+    }
+
+    .exhibit-header {
+      background: var(--pl-navy);
+      color: #FFFFFF;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 4px solid var(--pl-orange);
+    }
+
+    .exhibit-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .exhibit-sub {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pl-navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 6px 0;
+      font-size: 12.5px;
+      color: var(--pl-slate-700);
+    }
+
+    .checkbox-group label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .checkbox-group input {
+      accent-color: var(--pl-orange);
+    }
+
+    /* ================= FOOTER ================= */
+    .doc-footer {
+      background: var(--pl-surface);
+      border-top: 1px solid var(--pl-border);
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--pl-slate-500);
+    }
+
+    /* ================= TOAST & MODAL ================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(235, 124, 34, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      border: 1px solid var(--pl-border);
+    }
+
+    .modal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #15803D;
+      background: #DCFCE7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pl-navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: var(--pl-slate-600);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .modal-summary {
+      background: var(--pl-surface);
+      border: 1px solid var(--pl-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--pl-slate-700);
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-summary strong {
+      color: var(--pl-navy);
+      text-align: right;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      justify-content: center;
+      width: 100%;
+      padding: 11px 16px;
+    }
+
+    .btn-modal-close {
+      background: transparent;
+      color: var(--pl-slate-500);
+      border: 1px solid var(--pl-border);
+    }
+
+    .btn-modal-close:hover {
+      background: var(--pl-surface);
+      color: var(--pl-navy);
+    }
+
+    /* ================= PRINT / PDF OPTIMIZATION ================= */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.45in;
+      }
+
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar,
+      .action-panel,
+      .toast-banner,
+      .modal-backdrop,
+      .sig-pad-controls {
+        display: none !important;
+      }
+
+      .document-wrapper {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+
+      .page-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+      }
+
+      .doc-hero {
+        padding: 24px 32px 22px;
+      }
+
+      .doc-body {
+        padding: 24px 32px 28px;
+      }
+
+      .doc-footer {
+        padding: 10px 32px;
+      }
+
+      .editable-input {
+        border: none;
+        border-bottom: 1px solid #CBD5E1;
+        border-radius: 0;
+        padding: 2px 4px;
+        background: transparent;
+      }
+
+      .sig-pad-stage {
+        border: none;
+        border-bottom: 1px solid #94A3B8;
+        border-radius: 0;
+        background: transparent;
+      }
+    }
+
+    /* ================= MOBILE RESPONSIVE ================= */
+    @media (max-width: 720px) {
+      .toolbar {
+        padding: 12px 16px;
+      }
+      .toolbar-hint {
+        display: none;
+      }
+      .doc-hero {
+        padding: 26px 22px 24px;
+      }
+      .hero-top {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .agency-meta,
+      .doc-ref-box {
+        text-align: left;
+      }
+      .doc-body {
+        padding: 24px 20px 32px;
+      }
+      .parties-grid,
+      .fee-grid,
+      .sig-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .party-col.right-col {
+        border-left: none;
+        border-top: 1px solid var(--pl-border);
+        padding-left: 0;
+        padding-top: 16px;
+      }
+      .exhibit-header {
+        padding: 20px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .doc-footer {
+        padding: 14px 20px;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+      }
+      .action-panel {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING SCREEN TOOLBAR (HIDDEN IN PDF) -->
+  <nav class="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-badge">
+        <span class="dot"></span>
+        PERSONA LINK &bull; CLIENT AGREEMENT
+      </div>
+      <span class="toolbar-hint">Fill details, select fee schedule, sign below &amp; submit</span>
+    </div>
+    <div class="toolbar-actions">
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleExhibit" onchange="toggleExhibitSheet()" />
+        Include Exhibit A (Job Order)
+      </label>
+      <button type="button" class="btn btn-secondary" onclick="copyResumeLink()">Copy Saved Link</button>
+      <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="document-wrapper">
+
+    <!-- SHEET 1: MAIN AGREEMENT -->
+    <div class="page-sheet">
+      <!-- HERO HEADER -->
+      <header class="doc-hero">
+        <!-- Subtle Network Graphic -->
+        <svg class="hero-bg-network" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="190" x2="120" y2="110" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="120" y1="110" x2="210" y2="145" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="210" y1="145" x2="295" y2="55" stroke="#EB7C22" stroke-width="2"/>
+          <line x1="120" y1="110" x2="185" y2="45" stroke="#94A3B8" stroke-width="1.2"/>
+          <line x1="185" y1="45" x2="295" y2="55" stroke="#94A3B8" stroke-width="1.2"/>
+          <circle cx="40" cy="190" r="6" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="120" cy="110" r="7" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="210" cy="145" r="7" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="185" cy="45" r="5" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+          <circle cx="295" cy="55" r="8" fill="#EB7C22" stroke="#FDBA74" stroke-width="2.5"/>
+        </svg>
+
+        <div class="hero-top">
+          <div class="brand-lockup">
+            <!-- High-Resolution Vector Persona Link Logo -->
+            <svg width="215" height="62" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="154" y1="21" x2="180" y2="9" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="180" y1="9" x2="205" y2="19" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="205" y1="19" x2="233" y2="7" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="154" cy="21" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+              <circle cx="180" cy="9" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+              <circle cx="205" cy="19" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+              <circle cx="233" cy="7" r="4.5" fill="#EB7C22" stroke="#EB7C22" stroke-width="2.4"/>
+              <text x="0" y="51" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="-1.2">
+                <tspan fill="#EB7C22">persona</tspan><tspan fill="#E2E8F0">link</tspan>
+              </text>
+              <text x="2" y="70" font-family="'Inter', sans-serif" font-weight="500" font-size="11" letter-spacing="3.2" fill="#94A3B8">EXECUTIVE SEARCH</text>
+            </svg>
+          </div>
+
+          <div class="agency-meta">
+            <strong>SKYBLUE SYSTEMS LLC (d/b/a Persona Link)</strong>
+            3465 Ivy Farm Path, Buford, GA 30519<br/>
+            <a href="https://www.personalink.me" target="_blank" rel="noopener">www.personalink.me</a> &nbsp;|&nbsp; <a href="mailto:chris.yoo@personalink.me">chris.yoo@personalink.me</a>
+          </div>
+        </div>
+
+        <div class="hero-title-block">
+          <div>
+            <div class="doc-kicker">Direct-Hire &amp; Executive Search</div>
+            <h1 class="doc-title">Recruiting Services Agreement</h1>
+            <p class="doc-subtitle">Non-Exclusive Contingency &amp; Retained Search Fee Agreement</p>
+          </div>
+          <div class="doc-ref-box">
+            <div>FORM: <span class="ref-val">PL-MSA-2026</span></div>
+            <div>JURISDICTION: <span class="ref-val">GA, USA</span></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN BODY -->
+      <main class="doc-body">
+
+        <!-- PARTIES & EFFECTIVE DATE -->
+        <section class="parties-card">
+          <div class="parties-card-header">
+            <span class="parties-card-title">Contracting Parties</span>
+            <div class="effective-date-wrap">
+              <label for="effectiveDate">Effective Date:</label>
+              <input type="date" id="effectiveDate" class="editable-input inline-date" />
+            </div>
+          </div>
+          <div class="parties-grid">
+            <div class="party-col">
+              <span class="party-role">Agency (Recruiting Firm)</span>
+              <div class="party-name-static">SKYBLUE SYSTEMS LLC (d/b/a Persona Link)</div>
+              <div class="party-detail-line">
+                Attn: Chris Taeho Yoo, President<br/>
+                3465 Ivy Farm Path, Buford, GA 30519<br/>
+                chris.yoo@personalink.me
+              </div>
+            </div>
+            <div class="party-col right-col">
+              <span class="party-role">Client Organization</span>
+              <input type="text" id="clientName" class="editable-input bold-input" placeholder="[Insert Client Legal Name, Inc. / LLC]" oninput="syncClientName()" />
+              <input type="text" id="clientAddress" class="editable-input" placeholder="[Insert Client Business Address, City, State, ZIP]" oninput="syncClientAddress()" />
+              <input type="text" id="clientContact" class="editable-input" placeholder="[Primary Contact Name, Title &amp; Email]" />
+            </div>
+          </div>
+        </section>
+
+        <p class="preamble">
+          This Recruiting Services Agreement ("Agreement") is entered into as of the Effective Date set forth above by and between <strong>SKYBLUE SYSTEMS LLC, doing business as Persona Link</strong> ("Agency"), and the Client organization identified above ("Client"). Agency and Client are each referred to individually as a "Party" and collectively as the "Parties." In consideration of the mutual covenants set forth herein, the Parties agree as follows:
+        </p>
+
+        <!-- SECTION 1 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">01</span>
+            <h2 class="clause-title">Scope of Services &amp; Non-Exclusive Engagement</h2>
+          </div>
+          <div class="clause-body">
+            <p><span class="sub-num">1.1 Direct-Hire Recruiting Services.</span> Upon Client's request for assistance in filling one or more open positions, Agency will source, screen, and present qualified candidates for Client's review and potential direct-hire (permanent) employment. Agency may also coordinate interviews, relay feedback, and assist with offer negotiation at Client's request.</p>
+            <p><span class="sub-num">1.2 Non-Exclusive &amp; Binding Terms.</span> This Agreement is non-exclusive and contingency-based unless Retained Executive Search (Option C or D) is selected in Section 3. Client has no obligation to hire any candidate presented by Agency and remains free to recruit independently or engage other agencies. Once executed, the terms of this Agreement are legally binding with respect to all candidates referred by Agency.</p>
+            <p><span class="sub-num">1.3 Temporary / Temp-to-Hire Services (Optional).</span> If Client requests temporary staffing or temp-to-hire payroll services, such services will be governed by a separate written Staffing Addendum specifying hourly bill rates, conversion fees, and insurance terms.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">02</span>
+            <h2 class="clause-title">Candidate Referral &amp; Twelve-Month Ownership Period</h2>
+          </div>
+          <div class="clause-body">
+            <p><span class="sub-num">2.1 Definition of Referred Candidate.</span> A "Referred Candidate" is any individual whose resume, profile, or identifying information is submitted by Agency to Client via email, applicant tracking system, or written communication, or who is introduced to Client by Agency.</p>
+            <p><span class="sub-num">2.2 Prior Active Contact Exception.</span> If Client has already conducted a substantive interview or been engaged in active, documented recruiting discussions with a Referred Candidate <strong>for the same specific position within the three (3) months</strong> immediately preceding Agency's submission, Client must notify Agency in writing within <strong>three (3) business days</strong> of receipt of the referral, accompanied by written proof of such active discussions. Passive receipt or storage of a resume in Client's database or ATS without active recruiting engagement shall not constitute prior contact. Absent timely written notice with documentation, Agency shall be conclusively deemed the procuring cause of the referral.</p>
+            <p><span class="sub-num">2.3 Twelve (12) Month Referral Window.</span> Agency's placement fee shall be deemed earned if Client—or any parent, subsidiary, affiliate, joint venture, or related entity of Client—hires, engages, or retains a Referred Candidate in any capacity (whether full-time, part-time, temporary, independent contractor, or consultant, and whether for the originally requested role or a different position) within <strong>twelve (12) months</strong> following the later of: (a) Agency's initial referral of the candidate, or (b) the last Agency-facilitated interview or communication regarding the candidate.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">03</span>
+            <h2 class="clause-title">Placement Fee Schedule &amp; Calculation</h2>
+          </div>
+          <div class="clause-body">
+            <p>All placements through Agency are strictly employer-paid; candidates are never charged a fee. Click to select the applicable fee structure for this Agreement:</p>
+
+            <!-- Interactive Fee Option Cards (4 Fixed Options) -->
+            <div class="fee-grid" id="feeGrid">
+              <!-- Option A -->
+              <div class="fee-card selected" data-option="A" onclick="selectFeeOption(this)">
+                <div class="fee-card-top">
+                  <div class="fee-option-label">
+                    <span class="custom-radio">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Option A
+                  </div>
+                  <span class="fee-rate-badge">20% Flat</span>
+                </div>
+                <div class="fee-card-title">Standard Flat Contingency</div>
+                <div class="fee-desc">
+                  Success-based contingency search across all direct-hire positions. Fixed fee of <strong>20%</strong> of First-Year Total Compensation.
+                </div>
+              </div>
+
+              <!-- Option B -->
+              <div class="fee-card" data-option="B" onclick="selectFeeOption(this)">
+                <div class="fee-card-top">
+                  <div class="fee-option-label">
+                    <span class="custom-radio">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Option B
+                  </div>
+                  <span class="fee-rate-badge">18% – 30%</span>
+                </div>
+                <div class="fee-card-title">Tiered Contingency</div>
+                <div class="fee-desc">
+                  <table class="tier-table">
+                    <tr><td>Under $100,000</td><td>18%</td></tr>
+                    <tr><td>$100,000 – $199,999</td><td>20%</td></tr>
+                    <tr><td>$200,000 and above</td><td>30%</td></tr>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Option C -->
+              <div class="fee-card" data-option="C" onclick="selectFeeOption(this)">
+                <div class="fee-card-top">
+                  <div class="fee-option-label">
+                    <span class="custom-radio">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Option C
+                  </div>
+                  <span class="fee-rate-badge">30% Total</span>
+                </div>
+                <div class="fee-card-title">Retained Search (20% / 10%)</div>
+                <div class="fee-desc">
+                  Dedicated executive scouting: <strong>20%</strong> upfront non-refundable retainer upon launch; <strong>10%</strong> balance due upon start date.
+                </div>
+              </div>
+
+              <!-- Option D -->
+              <div class="fee-card" data-option="D" onclick="selectFeeOption(this)">
+                <div class="fee-card-top">
+                  <div class="fee-option-label">
+                    <span class="custom-radio">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Option D
+                  </div>
+                  <span class="fee-rate-badge">35% Total</span>
+                </div>
+                <div class="fee-card-title">Retained Search (10% / 25%)</div>
+                <div class="fee-desc">
+                  Lower-upfront executive scouting: <strong>10%</strong> upfront non-refundable retainer upon launch; <strong>25%</strong> balance due upon start date.
+                </div>
+              </div>
+            </div>
+
+            <div class="callout-box">
+              <strong>Definition of First-Year Total Compensation:</strong> The placement fee is calculated as a percentage of the Referred Candidate's first-year gross compensation, consisting solely of annualized <strong>Base Salary</strong> plus any first-year <strong>Sign-On Bonus</strong>. Target or discretionary performance bonuses, equity/stock options, and standard employee benefits (health insurance, 401(k) match) are excluded. If engaged on an hourly or consulting basis, First-Year Compensation shall be annualized based on 2,080 hours per year (or actual contracted amount if less than 12 months).
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">04</span>
+            <h2 class="clause-title">Invoicing &amp; Payment Terms</h2>
+          </div>
+          <div class="clause-body">
+            <p><span class="sub-num">4.1 Payment Terms (Net 14).</span> Agency will issue an invoice upon the Referred Candidate's confirmed start date (or upon signed offer acceptance, payable upon start date). Payment in full is strictly due within <strong>fourteen (14) calendar days</strong> following the candidate's start date (<strong>"Net 14"</strong>).</p>
+            <p><span class="sub-num">4.2 Past-Due Balances.</span> Invoices remaining unpaid past fourteen (14) calendar days from the candidate's start date may accrue late interest at 1.5% per month (or the maximum rate permitted by law, whichever is lower). Client shall be responsible for reasonable collection costs and attorneys' fees incurred in collecting undisputed past-due balances.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">05</span>
+            <h2 class="clause-title">Ninety-Day Replacement Guarantee</h2>
+          </div>
+          <div class="clause-body">
+            <p><span class="sub-num">5.1 Free One-Time Replacement.</span> If a Referred Candidate placed on a direct-hire basis <strong>voluntarily resigns</strong> from Client, or is terminated strictly for documented <strong>gross misconduct</strong> (limited exclusively to theft, fraud, workplace violence, illegal activity, or willful material breach of law), within <strong>ninety (90) calendar days</strong> of their start date, Agency will conduct a one-time replacement search for the same or substantially similar position at no additional placement fee ("Replacement Guarantee").</p>
+            <p><span class="sub-num">5.2 Conditions &amp; Exclusions.</span> The Replacement Guarantee is strictly conditioned upon all of the following:</p>
+            <ul class="styled-list">
+              <li><strong>Timely Payment:</strong> Client has paid Agency's original placement invoice in full within the agreed Net 14 payment terms in Section 4;</li>
+              <li><strong>Written Notice:</strong> Client notifies Agency in writing within ten (10) business days of the candidate's separation date (along with written documentation in the event of gross misconduct);</li>
+              <li><strong>Excluded Separations:</strong> The Replacement Guarantee does not apply—and the placement fee is deemed fully earned—if separation results from involuntary termination for job performance, skills mismatch, cultural fit, job redundancy, layoff, corporate restructuring, merger, acquisition, financial cutbacks, lack of work, material adverse change in the candidate's job duties, title, location, or compensation, or unlawful/unsafe working conditions;</li>
+              <li><strong>One-Time Remedy:</strong> The Replacement Guarantee is Client's sole and exclusive remedy under this Section and applies once per placement. No cash refunds are provided unless mutually agreed in writing. If a replacement candidate is hired at a higher First-Year Compensation, Client shall pay only the incremental fee difference.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">06</span>
+            <h2 class="clause-title">Client Responsibilities &amp; Offer Confirmation</h2>
+          </div>
+          <div class="clause-body">
+            <p>Client agrees to keep Agency reasonably informed regarding interview progress and to notify Agency promptly upon extending a verbal or written offer to a Referred Candidate. Upon acceptance, Client will confirm in writing the candidate's start date, job title, base salary, and any sign-on bonus to enable accurate invoicing.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">07</span>
+            <h2 class="clause-title">Confidentiality &amp; Candidate Privacy</h2>
+          </div>
+          <div class="clause-body">
+            <p>Each Party agrees to maintain in strict confidence any non-public business, compensation, or technical information disclosed by the other Party. Client agrees that resumes and personal data of Referred Candidates are provided solely for Client's internal hiring evaluation and shall not be shared with any third party outside Client's organization without Agency's prior written consent. If Client refers a Referred Candidate to a third party who subsequently hires the candidate within twelve (12) months, Client shall be responsible for the applicable placement fee.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">08</span>
+            <h2 class="clause-title">Screening Disclaimer &amp; Limitation of Liability</h2>
+          </div>
+          <div class="clause-body">
+            <p>Agency uses reasonable professional diligence in sourcing and screening candidates; however, Agency relies on information provided by candidates and does not guarantee any candidate's job performance, credentials, or length of employment. Client is solely responsible for final hiring decisions, reference verification, background checks, drug screening, and employment eligibility verification (Form I-9 / E-Verify). In no event shall either Party be liable for indirect, incidental, special, or consequential damages. Agency's aggregate liability arising out of any placement shall not exceed the placement fee actually paid by Client to Agency for that specific placement.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 9 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">09</span>
+            <h2 class="clause-title">Independent Contractor &amp; Equal Employment Opportunity</h2>
+          </div>
+          <div class="clause-body">
+            <p>Agency acts solely as an independent contractor and not as an agent, partner, or employee of Client. Both Parties affirm that they are Equal Opportunity Employers and shall comply with all applicable federal, state, and local laws prohibiting discrimination in employment.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 10 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">10</span>
+            <h2 class="clause-title">Term &amp; Termination</h2>
+          </div>
+          <div class="clause-body">
+            <p>This Agreement commences on the Effective Date and remains in effect until terminated by either Party upon fifteen (15) calendar days' written notice to the other Party. Termination shall not affect any payment obligations, confidentiality duties, replacement guarantees, or Agency's twelve (12) month referral rights with respect to candidates referred prior to the effective date of termination.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 11 -->
+        <section class="clause-section">
+          <div class="clause-header">
+            <span class="clause-num">11</span>
+            <h2 class="clause-title">Governing Law, Counterparts &amp; Entire Agreement</h2>
+          </div>
+          <div class="clause-body">
+            <p>This Agreement shall be governed by and construed in accordance with the laws of the <strong>State of Georgia</strong>, without regard to its conflict-of-laws principles. This Agreement constitutes the entire agreement between the Parties regarding direct-hire recruiting services and supersedes all prior proposals or understandings. Any amendment must be in writing and signed by both Parties. Electronic signatures (including PDF, DocuSign, or email execution) shall have the same legal force and effect as original ink signatures.</p>
+          </div>
+        </section>
+
+        <!-- EXECUTION & SIGNATURES -->
+        <section class="signature-section">
+          <p class="witness-text">IN WITNESS WHEREOF, the Parties have caused this Agreement to be executed by their duly authorized representatives as of the Effective Date.</p>
+
+          <div class="sig-grid">
+            <!-- Agency Signature Card -->
+            <div class="sig-card">
+              <div class="sig-card-label">Agency</div>
+              <div class="sig-entity">SKYBLUE SYSTEMS LLC (d/b/a Persona Link)</div>
+
+              <div class="sig-pad-wrapper" data-party="agency">
+                <div class="sig-pad-controls">
+                  <div class="sig-mode-tabs">
+                    <button type="button" class="sig-mode-btn active" onclick="setSigMode('agency', 'draw', this)">Draw</button>
+                    <button type="button" class="sig-mode-btn" onclick="setSigMode('agency', 'type', this)">Type</button>
+                  </div>
+                  <button type="button" class="sig-clear-btn" onclick="clearSignature('agency')">Clear</button>
+                </div>
+                <div class="sig-pad-stage" id="sigStage-agency">
+                  <span class="sig-placeholder">Draw signature here</span>
+                  <canvas class="sig-canvas" id="sigCanvas-agency"></canvas>
+                  <input type="text" class="sig-type-input" id="sigType-agency" placeholder="Type name to sign..." oninput="handleTypeSign('agency')" />
+                </div>
+                <div class="sig-timestamp" id="sigTime-agency"></div>
+              </div>
+
+              <div class="sig-field-row">
+                <span class="sig-field-label">Name:</span>
+                <span class="sig-field-val">Chris Taeho Yoo</span>
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Title:</span>
+                <span class="sig-field-val">President</span>
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Address:</span>
+                <span class="sig-field-val">3465 Ivy Farm Path, Buford, GA 30519</span>
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Date:</span>
+                <input type="text" class="editable-input" id="agencySignDate" placeholder="MM / DD / YYYY" />
+              </div>
+            </div>
+
+            <!-- Client Signature Card -->
+            <div class="sig-card">
+              <div class="sig-card-label">Client</div>
+              <div class="sig-entity" id="sigClientEntity">[Client Legal Name]</div>
+
+              <div class="sig-pad-wrapper" data-party="client">
+                <div class="sig-pad-controls">
+                  <div class="sig-mode-tabs">
+                    <button type="button" class="sig-mode-btn active" onclick="setSigMode('client', 'draw', this)">Draw</button>
+                    <button type="button" class="sig-mode-btn" onclick="setSigMode('client', 'type', this)">Type</button>
+                  </div>
+                  <button type="button" class="sig-clear-btn" onclick="clearSignature('client')">Clear</button>
+                </div>
+                <div class="sig-pad-stage" id="sigStage-client">
+                  <span class="sig-placeholder">Draw signature here</span>
+                  <canvas class="sig-canvas" id="sigCanvas-client"></canvas>
+                  <input type="text" class="sig-type-input" id="sigType-client" placeholder="Type name to sign..." oninput="handleTypeSign('client')" />
+                </div>
+                <div class="sig-timestamp" id="sigTime-client"></div>
+              </div>
+
+              <div class="sig-field-row">
+                <span class="sig-field-label">Name:</span>
+                <input type="text" class="editable-input" id="clientSignerName" placeholder="[Authorized Signer Name]" />
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Title:</span>
+                <input type="text" class="editable-input" id="clientSignerTitle" placeholder="[Title]" />
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Address:</span>
+                <input type="text" class="editable-input" id="sigClientAddress" placeholder="[Client Business Address]" />
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Date:</span>
+                <input type="text" class="editable-input" id="clientSignDate" placeholder="MM / DD / YYYY" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-Track Action Panel (Hidden when printing) -->
+          <div class="action-panel">
+            <div class="action-track">
+              <span class="action-track-label">Need Internal Approval First? (결재용)</span>
+              <div class="action-btn-row">
+                <button type="button" class="btn btn-outline-light" onclick="saveApprovalPDF()">
+                  Save Draft PDF
+                </button>
+                <button type="button" class="btn btn-outline-light" onclick="copyResumeLink()">
+                  Copy Saved Link
+                </button>
+              </div>
+            </div>
+
+            <div class="action-track">
+              <span class="action-track-label highlight">Ready to Execute? (서명 완료 시)</span>
+              <div class="action-btn-row">
+                <button type="button" class="btn btn-submit-cta" onclick="submitSignedAgreement()">
+                  Complete &amp; Submit to Persona Link
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="doc-footer">
+        <span>SKYBLUE SYSTEMS LLC (d/b/a Persona Link) &bull; Confidential Commercial Agreement</span>
+        <span>www.personalink.me</span>
+      </footer>
+    </div>
+
+    <!-- SHEET 2: EXHIBIT A — JOB ORDER FORM (OPTIONAL, HIDDEN BY DEFAULT) -->
+    <div class="page-sheet exhibit-sheet hidden" id="exhibitSheet">
+      <div class="exhibit-header">
+        <div>
+          <div class="doc-kicker" style="margin-bottom: 6px;">Optional Launch Form</div>
+          <h2 class="exhibit-title">Exhibit A — Position Requisition / Job Order</h2>
+          <p class="exhibit-sub">Complete below to launch an immediate search, or email your Job Description to chris.yoo@personalink.me</p>
+        </div>
+        <svg width="130" height="38" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="154" y1="21" x2="180" y2="9" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="180" y1="9" x2="205" y2="19" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="205" y1="19" x2="233" y2="7" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="154" cy="21" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+          <circle cx="180" cy="9" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+          <circle cx="205" cy="19" r="4.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.4"/>
+          <circle cx="233" cy="7" r="4.5" fill="#EB7C22" stroke="#EB7C22" stroke-width="2.4"/>
+          <text x="0" y="51" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="37" letter-spacing="-1.2">
+            <tspan fill="#EB7C22">persona</tspan><tspan fill="#CBD5E1">link</tspan>
+          </text>
+        </svg>
+      </div>
+
+      <div class="doc-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Position Title</label>
+            <input type="text" class="editable-input" placeholder="e.g., Senior Process Engineer / HR Manager" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Start Date / Urgency</label>
+            <input type="text" class="editable-input" placeholder="e.g., Immediate / Q1 2027" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Work Arrangement</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" /> On-site</label>
+              <label><input type="checkbox" /> Hybrid</label>
+              <label><input type="checkbox" /> Remote</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Work Location (City, State)</label>
+            <input type="text" class="editable-input" placeholder="e.g., Duluth, GA / Austin, TX" />
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">Employment Type</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" checked /> Direct-Hire (Permanent)</label>
+              <label><input type="checkbox" /> Retained Executive Search</label>
+              <label><input type="checkbox" /> Temp / Temp-to-Hire (Separate Addendum)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Base Salary Range</label>
+            <input type="text" class="editable-input" placeholder="e.g., $110,000 – $140,000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Bonus / Sign-On / Relocation</label>
+            <input type="text" class="editable-input" placeholder="e.g., 10% Annual Bonus + Relocation Package" />
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">Language &amp; Work Authorization Requirements</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" /> Bilingual (Korean / English)</label>
+              <label><input type="checkbox" /> English Only</label>
+              <label><input type="checkbox" /> Visa Sponsorship Available</label>
+              <label><input type="checkbox" /> US Work Authorization Required (No Sponsorship)</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Hiring / Interviewing Manager</label>
+            <input type="text" class="editable-input" placeholder="Name &amp; Title" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Manager Contact (Email &amp; Phone)</label>
+            <input type="text" class="editable-input" placeholder="email@company.com  |  (000) 000-0000" />
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">Key Required Qualifications (Skills, Experience, Degree)</label>
+            <textarea class="editable-input" placeholder="List must-have technical skills, years of experience, industry background, or certifications..."></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label class="form-label">Additional Notes / Interview Process</label>
+            <textarea class="editable-input" placeholder="e.g., 1st round phone screen with HR, 2nd round technical interview with Engineering Director..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <footer class="doc-footer">
+        <span>SKYBLUE SYSTEMS LLC (d/b/a Persona Link) &bull; Exhibit A: Job Order Form</span>
+        <span>chris.yoo@personalink.me</span>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal-backdrop" id="submitModal" onclick="if(event.target === this) closeSubmitModal()">
+    <div class="modal-card">
+      <div class="modal-badge" id="modalBadge">✓ Signature Verified</div>
+      <h3 class="modal-title" id="modalTitle">Agreement Ready to Finalize</h3>
+      <p class="modal-desc" id="modalDesc">
+        Your electronic signature has been recorded. Save your signed PDF copy below for your records.
+      </p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="downloadSignedPDF()">
+          Save Signed PDF Copy (For Your Records)
+        </button>
+        <button type="button" class="btn btn-secondary" style="background:#0F172A;color:#FFFFFF;" onclick="sendSignedEmail()">
+          Open Email App (Optional Backup)
+        </button>
+        <button type="button" class="btn btn-modal-close" onclick="closeSubmitModal()">
+          Return to Agreement
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Select fee option card
+    function selectFeeOption(card) {
+      document.querySelectorAll('.fee-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    }
+
+    // Sync Client Name & Address to Signature Block
+    function syncClientName() {
+      const val = document.getElementById('clientName').value.trim();
+      document.getElementById('sigClientEntity').textContent = val || '[Client Legal Name]';
+    }
+
+    function syncClientAddress() {
+      const val = document.getElementById('clientAddress').value;
+      document.getElementById('sigClientAddress').value = val;
+    }
+
+    // Show or hide Exhibit A (Job Order Form)
+    function toggleExhibitSheet() {
+      const checked = document.getElementById('toggleExhibit').checked;
+      const sheet = document.getElementById('exhibitSheet');
+      if (checked) {
+        sheet.classList.remove('hidden');
+      } else {
+        sheet.classList.add('hidden');
+      }
+    }
+
+    // Format today's local date as YYYY-MM-DD for <input type="date">
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // Format today's local date as MM / DD / YYYY for signature date fields
+    function getTodayFormatted() {
+      const now = new Date();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const y = now.getFullYear();
+      return `${m} / ${d} / ${y}`;
+    }
+
+    // Initialize Effective Date to today and prevent selecting past dates
+    function initEffectiveDate() {
+      const dateInput = document.getElementById('effectiveDate');
+      if (!dateInput) return;
+      const todayISO = getTodayISO();
+      dateInput.min = todayISO;
+      dateInput.value = todayISO;
+
+      dateInput.addEventListener('change', () => {
+        const minISO = getTodayISO();
+        dateInput.min = minISO;
+        if (!dateInput.value || dateInput.value < minISO) {
+          dateInput.value = minISO;
+        }
+      });
+    }
+
+    // ================= ELECTRONIC SIGNATURE PAD =================
+    const sigState = {
+      agency: { drawing: false, hasDrawn: false, lastX: 0, lastY: 0 },
+      client: { drawing: false, hasDrawn: false, lastX: 0, lastY: 0 }
+    };
+
+    function resizeSigCanvas(party) {
+      const canvas = document.getElementById(`sigCanvas-${party}`);
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      let snapshot = null;
+      if (sigState[party].hasDrawn && canvas.width > 0 && canvas.height > 0) {
+        snapshot = canvas.toDataURL();
+      }
+
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (snapshot) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = snapshot;
+      }
+    }
+
+    function getPointerPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    function stampSignature(party) {
+      const stage = document.getElementById(`sigStage-${party}`);
+      const timeEl = document.getElementById(`sigTime-${party}`);
+      const dateField = document.getElementById(`${party}SignDate`);
+
+      if (stage) stage.classList.add('has-sig');
+      if (timeEl) {
+        const now = new Date();
+        const stamp = now.toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        timeEl.textContent = `✓ Electronically signed • ${stamp}`;
+      }
+      if (dateField && !dateField.value.trim()) {
+        dateField.value = getTodayFormatted();
+      }
+    }
+
+    function initSignaturePad(party) {
+      const canvas = document.getElementById(`sigCanvas-${party}`);
+      if (!canvas) return;
+      resizeSigCanvas(party);
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        if (canvas.setPointerCapture && e.pointerId !== undefined) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        const pos = getPointerPos(canvas, e);
+        sigState[party].drawing = true;
+        sigState[party].lastX = pos.x;
+        sigState[party].lastY = pos.y;
+
+        const ctx = canvas.getContext('2d');
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+
+      const moveDraw = (e) => {
+        if (!sigState[party].drawing) return;
+        e.preventDefault();
+        const pos = getPointerPos(canvas, e);
+        const ctx = canvas.getContext('2d');
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        sigState[party].lastX = pos.x;
+        sigState[party].lastY = pos.y;
+
+        if (!sigState[party].hasDrawn) {
+          sigState[party].hasDrawn = true;
+          stampSignature(party);
+        }
+      };
+
+      const endDraw = () => {
+        if (!sigState[party].drawing) return;
+        sigState[party].drawing = false;
+        if (sigState[party].hasDrawn) {
+          stampSignature(party);
+        }
+      };
+
+      canvas.addEventListener('pointerdown', startDraw);
+      canvas.addEventListener('pointermove', moveDraw);
+      canvas.addEventListener('pointerup', endDraw);
+      canvas.addEventListener('pointercancel', endDraw);
+      canvas.addEventListener('pointerleave', endDraw);
+    }
+
+    function setSigMode(party, mode, btn) {
+      const wrapper = btn.closest('.sig-pad-wrapper');
+      wrapper.querySelectorAll('.sig-mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const stage = document.getElementById(`sigStage-${party}`);
+      if (mode === 'type') {
+        stage.classList.add('mode-type');
+        const input = document.getElementById(`sigType-${party}`);
+        if (input) {
+          input.focus();
+          if (input.value.trim()) {
+            stampSignature(party);
+          } else {
+            stage.classList.remove('has-sig');
+            document.getElementById(`sigTime-${party}`).textContent = '';
+          }
+        }
+      } else {
+        stage.classList.remove('mode-type');
+        resizeSigCanvas(party);
+        if (sigState[party].hasDrawn) {
+          stage.classList.add('has-sig');
+        } else {
+          stage.classList.remove('has-sig');
+          document.getElementById(`sigTime-${party}`).textContent = '';
+        }
+      }
+    }
+
+    function handleTypeSign(party) {
+      const input = document.getElementById(`sigType-${party}`);
+      const stage = document.getElementById(`sigStage-${party}`);
+      const timeEl = document.getElementById(`sigTime-${party}`);
+      if (input && input.value.trim()) {
+        stampSignature(party);
+      } else {
+        if (stage) stage.classList.remove('has-sig');
+        if (timeEl) timeEl.textContent = '';
+      }
+    }
+
+    function clearSignature(party) {
+      const canvas = document.getElementById(`sigCanvas-${party}`);
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      sigState[party].hasDrawn = false;
+      sigState[party].drawing = false;
+
+      const typeInput = document.getElementById(`sigType-${party}`);
+      if (typeInput) typeInput.value = '';
+
+      const stage = document.getElementById(`sigStage-${party}`);
+      if (stage) stage.classList.remove('has-sig');
+
+      const timeEl = document.getElementById(`sigTime-${party}`);
+      if (timeEl) timeEl.textContent = '';
+
+      const dateField = document.getElementById(`${party}SignDate`);
+      if (dateField) dateField.value = '';
+    }
+
+    // Reset all editable fields, fee selection, and signatures
+    function resetForm() {
+      document.querySelectorAll('.editable-input').forEach(el => {
+        if (el.id === 'effectiveDate') {
+          const todayISO = getTodayISO();
+          el.min = todayISO;
+          el.value = todayISO;
+        } else {
+          el.value = '';
+        }
+      });
+
+      document.getElementById('sigClientEntity').textContent = '[Client Legal Name]';
+      clearSignature('agency');
+      clearSignature('client');
+
+      const optionA = document.querySelector('.fee-card[data-option="A"]');
+      if (optionA) selectFeeOption(optionA);
+
+      const exhibitToggle = document.getElementById('toggleExhibit');
+      if (exhibitToggle) {
+        exhibitToggle.checked = false;
+        toggleExhibitSheet();
+      }
+    }
+
+    // ================= TWO-TRACK WORKFLOW (APPROVAL DRAFT + SUBMIT) =================
+    // Zero-signup automatic email delivery directly to chris.yoo@personalink.me
+    const AUTO_SUBMIT_WEBHOOK_URL = 'https://formsubmit.co/ajax/chris.yoo@personalink.me';
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function getSelectedFeeInfo() {
+      const active = document.querySelector('.fee-card.selected');
+      if (!active) return { code: 'A', label: 'Option A — 20% Flat Contingency' };
+      const code = active.getAttribute('data-option') || 'A';
+      const title = active.querySelector('.fee-card-title')?.textContent?.trim() || '';
+      const badge = active.querySelector('.fee-rate-badge')?.textContent?.trim() || '';
+      return { code, label: `Option ${code} — ${title} (${badge})` };
+    }
+
+    function hasPartySigned(party) {
+      const stage = document.getElementById(`sigStage-${party}`);
+      if (!stage) return false;
+      if (stage.classList.contains('mode-type')) {
+        const val = document.getElementById(`sigType-${party}`)?.value?.trim();
+        return Boolean(val);
+      }
+      return Boolean(sigState[party]?.hasDrawn);
+    }
+
+    // Track 1A: Save clean Draft PDF for internal corporate approval (결재용)
+    function saveApprovalPDF() {
+      const client = (document.getElementById('clientName')?.value || 'Client').trim().replace(/\s+/g, '_');
+      const prevTitle = document.title;
+      document.title = `PersonaLink_Agreement_Draft_${client}`;
+      showToast('결재용 PDF 저장 창을 엽니다. (Save as PDF 선택)');
+      setTimeout(() => {
+        window.print();
+        document.title = prevTitle;
+      }, 250);
+    }
+
+    // Track 1B: Copy pre-filled URL so client doesn't re-type after internal approval
+    function copyResumeLink() {
+      const params = new URLSearchParams();
+      const map = {
+        client: document.getElementById('clientName')?.value?.trim(),
+        addr: document.getElementById('clientAddress')?.value?.trim(),
+        contact: document.getElementById('clientContact')?.value?.trim(),
+        date: document.getElementById('effectiveDate')?.value?.trim(),
+        signer: document.getElementById('clientSignerName')?.value?.trim(),
+        title: document.getElementById('clientSignerTitle')?.value?.trim(),
+        fee: getSelectedFeeInfo().code
+      };
+      Object.entries(map).forEach(([k, v]) => {
+        if (v) params.set(k, v);
+      });
+
+      const baseUrl = window.location.href.split('?')[0];
+      const fullUrl = `${baseUrl}?${params.toString()}`;
+
+      // Fallback-safe clipboard copy (works inside iframes)
+      const tempInput = document.createElement('textarea');
+      tempInput.value = fullUrl;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('입력 내용이 담긴 링크가 복사되었습니다! 결재 후 이 링크로 바로 서명하세요.');
+      } catch (err) {
+        showToast('링크 복사에 실패했습니다. 브라우저 주소창을 확인해 주세요.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Load pre-filled values from URL parameters (for Chris's outbound links or client resume links)
+    function loadFromURLParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.toString()) return;
+
+      const setVal = (id, key) => {
+        const val = params.get(key);
+        const el = document.getElementById(id);
+        if (val && el) el.value = val;
+      };
+
+      setVal('clientName', 'client');
+      setVal('clientAddress', 'addr');
+      setVal('clientContact', 'contact');
+      setVal('clientSignerName', 'signer');
+      setVal('clientSignerTitle', 'title');
+
+      const dateParam = params.get('date');
+      const dateInput = document.getElementById('effectiveDate');
+      if (dateParam && dateInput && dateParam >= getTodayISO()) {
+        dateInput.value = dateParam;
+      }
+
+      const feeParam = params.get('fee');
+      if (feeParam) {
+        const card = document.querySelector(`.fee-card[data-option="${feeParam.toUpperCase()}"]`);
+        if (card) selectFeeOption(card);
+      }
+
+      syncClientName();
+      syncClientAddress();
+    }
+
+    // Track 2: Validate signature and open finalization modal (+ optional webhook auto-send)
+    async function submitSignedAgreement() {
+      const clientName = document.getElementById('clientName')?.value?.trim();
+      const signerName = document.getElementById('clientSignerName')?.value?.trim();
+
+      if (!clientName) {
+        showToast('먼저 상단 Client Legal Name(회사명)을 입력해 주세요.');
+        document.getElementById('clientName')?.focus();
+        return;
+      }
+      if (!hasPartySigned('client')) {
+        showToast('하단 Client 서명란에 전자서명을 입력한 뒤 제출해 주세요.');
+        document.getElementById('sigStage-client')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const feeInfo = getSelectedFeeInfo();
+      const effDate = document.getElementById('effectiveDate')?.value || getTodayISO();
+      const signTime = document.getElementById('sigTime-client')?.textContent || `Signed ${getTodayFormatted()}`;
+
+      // Populate confirmation modal summary
+      const summaryEl = document.getElementById('modalSummary');
+      summaryEl.innerHTML = `
+        <div><span>Client:</span><strong>${clientName}</strong></div>
+        <div><span>Authorized Signer:</span><strong>${signerName || '(Signed on Pad)'}</strong></div>
+        <div><span>Effective Date:</span><strong>${effDate}</strong></div>
+        <div><span>Selected Fee:</span><strong>${feeInfo.label}</strong></div>
+        <div><span>Timestamp:</span><strong>${signTime.replace('✓ ', '')}</strong></div>
+      `;
+
+      const badgeEl = document.getElementById('modalBadge');
+      const titleEl = document.getElementById('modalTitle');
+      const descEl = document.getElementById('modalDesc');
+
+      // Auto-transmit directly to chris.yoo@personalink.me
+      if (AUTO_SUBMIT_WEBHOOK_URL) {
+        showToast('Persona Link로 서명 내역을 전송 중입니다...');
+        try {
+          const res = await fetch(AUTO_SUBMIT_WEBHOOK_URL, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `[Signed Recruiting Agreement] ${clientName}`,
+              _template: 'table',
+              Client_Legal_Name: clientName,
+              Client_Address: document.getElementById('clientAddress')?.value || '',
+              Client_Contact: document.getElementById('clientContact')?.value || '',
+              Authorized_Signer: signerName || '(Signed on Pad)',
+              Signer_Title: document.getElementById('clientSignerTitle')?.value || '',
+              Effective_Date: effDate,
+              Selected_Fee_Schedule: feeInfo.label,
+              Electronic_Signature_Timestamp: signTime
+            })
+          });
+          if (res.ok) {
+            if (badgeEl) badgeEl.textContent = '✓ Sent to Persona Link';
+            if (titleEl) titleEl.textContent = 'Agreement Submitted Successfully';
+            if (descEl) descEl.textContent = 'Your signed agreement details have been automatically sent to Persona Link (chris.yoo@personalink.me). Please save a signed PDF copy below for your records.';
+            showToast('서명 완료! Persona Link 이메일로 자동 전송되었습니다.');
+          } else {
+            throw new Error('Auto-send returned non-OK status');
+          }
+        } catch (e) {
+          console.error('Auto-submit failed:', e);
+          if (badgeEl) badgeEl.textContent = '✓ Signature Recorded';
+          if (titleEl) titleEl.textContent = 'Save PDF & Send Confirmation';
+          if (descEl) descEl.textContent = 'Your electronic signature is recorded. Please save your signed PDF copy and click the email button below to notify Persona Link.';
+        }
+      }
+
+      document.getElementById('submitModal').classList.add('open');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.remove('open');
+    }
+
+    function downloadSignedPDF() {
+      const client = (document.getElementById('clientName')?.value || 'Client').trim().replace(/\s+/g, '_');
+      const prevTitle = document.title;
+      document.title = `PersonaLink_SIGNED_Agreement_${client}`;
+      closeSubmitModal();
+      setTimeout(() => {
+        window.print();
+        document.title = prevTitle;
+      }, 200);
+    }
+
+    function sendSignedEmail() {
+      const clientName = document.getElementById('clientName')?.value?.trim() || 'Client';
+      const signerName = document.getElementById('clientSignerName')?.value?.trim() || '';
+      const signerTitle = document.getElementById('clientSignerTitle')?.value?.trim() || '';
+      const effDate = document.getElementById('effectiveDate')?.value || getTodayISO();
+      const feeInfo = getSelectedFeeInfo();
+      const signTime = document.getElementById('sigTime-client')?.textContent || '';
+
+      const subject = encodeURIComponent(`[Signed Agreement] Persona Link — ${clientName}`);
+      const body = encodeURIComponent(
+        `Hello Chris,\n\n` +
+        `We have electronically signed the Persona Link Recruiting & Direct-Hire Services Agreement.\n\n` +
+        `- Client: ${clientName}\n` +
+        `- Authorized Signer: ${signerName}${signerTitle ? ' (' + signerTitle + ')' : ''}\n` +
+        `- Effective Date: ${effDate}\n` +
+        `- Selected Fee Schedule: ${feeInfo.label}\n` +
+        `- Electronic Signature Record: ${signTime}\n\n` +
+        `(Please find our saved PDF copy attached if applicable.)\n\n` +
+        `Best regards,\n${signerName || clientName}`
+      );
+      window.location.href = `mailto:chris.yoo@personalink.me?subject=${subject}&body=${body}`;
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initEffectiveDate();
+      initSignaturePad('agency');
+      initSignaturePad('client');
+      loadFromURLParams();
+    });
+
+    window.addEventListener('resize', () => {
+      resizeSigCanvas('agency');
+      resizeSigCanvas('client');
+    });
+  </script>
+</body>
+</html>
