@@ -2243,10 +2243,8 @@
     }
 
     // ================= TWO-TRACK WORKFLOW (APPROVAL DRAFT + SUBMIT) =================
-    // Zero-signup automatic email delivery directly to chris.yoo@personalink.me
-    const AUTO_SUBMIT_WEBHOOK_URL = 'https://formsubmit.co/ajax/chris.yoo@personalink.me';
-    // Optional: Paste a Google Apps Script Web App URL here to auto-save signed PDFs into Google Drive + Google Sheets
-    const GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL = '';
+    // Primary delivery: Google Apps Script (Auto-saves signed PDF to Drive, logs to Sheet, emails PDF to chris.yoo@personalink.me)
+    const GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwozfJVqBcpqUCDFgzjssLzl3mCw24AhMNJs8qAFIVmTw1fTfgRxmmy4lRZcRoP30tq/exec';
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2414,10 +2412,8 @@
       if (descEl) descEl.textContent = 'No further action is required. We are delivering your signed confirmation to Persona Link (chris.yoo@personalink.me) in the background.';
       document.getElementById('submitModal').classList.add('open');
 
-      // Transmit in the background to chris.yoo@personalink.me
+      // Transmit via Google Apps Script (Drive PDF + Google Sheet + Email PDF attachment)
       const submissionPayload = {
-        _subject: `[Signed Recruiting Agreement] ${clientName} (${refId})`,
-        _template: 'table',
         Agreement_ID: refId,
         Suggested_Filename: `${buildAgreementFilename(true)}.pdf`,
         Client_Legal_Name: clientName,
@@ -2430,15 +2426,14 @@
         Electronic_Signature_Timestamp: signTime
       };
 
-      // Optional: Auto-archive into Google Drive + Google Sheets if Apps Script URL is configured
-      if (GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL) {
-        const clientCanvas = document.getElementById('sigCanvas-client');
-        const clientStage = document.getElementById('sigStage-client');
-        const clientSigData = clientStage?.classList.contains('mode-type')
-          ? (document.getElementById('sigType-client')?.value || '')
-          : (clientCanvas ? clientCanvas.toDataURL('image/png') : '');
+      const clientCanvas = document.getElementById('sigCanvas-client');
+      const clientStage = document.getElementById('sigStage-client');
+      const clientSigData = clientStage?.classList.contains('mode-type')
+        ? (document.getElementById('sigType-client')?.value || '')
+        : (clientCanvas ? clientCanvas.toDataURL('image/png') : '');
 
-        fetch(GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL, {
+      try {
+        await fetch(GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2447,51 +2442,39 @@
             Client_Signature_Type: clientStage?.classList.contains('mode-type') ? 'type' : 'draw',
             Client_Signature_Data: clientSigData
           })
-        }).catch(err => console.warn('Google Drive archive webhook error:', err));
-      }
+        });
 
-      if (AUTO_SUBMIT_WEBHOOK_URL) {
-        try {
-          const res = await fetch(AUTO_SUBMIT_WEBHOOK_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(submissionPayload)
-          });
-          if (res.ok) {
-            if (badgeEl) {
-              badgeEl.textContent = '✓ Sent to Persona Link';
-              badgeEl.style.background = '#DCFCE7';
-              badgeEl.style.color = '#15803D';
-            }
-            if (descEl) descEl.textContent = 'Your signed agreement has been delivered to Persona Link (chris.yoo@personalink.me). You may close this window or optionally save a PDF copy for your records.';
-            if (submitBtn) {
-              submitBtn.classList.remove('btn-feedback-busy');
-              submitBtn.classList.add('btn-feedback-success');
-              submitBtn.innerHTML = '✓ Submitted to Persona Link';
-              submitBtn.disabled = true;
-            }
-            showToast('Persona Link로 서명 내역이 정상 전송되었습니다.');
-          } else {
-            throw new Error('Auto-send returned non-OK status');
-          }
-        } catch (e) {
-          console.error('Auto-submit failed:', e);
-          if (badgeEl) {
-            badgeEl.textContent = '✓ Signature Recorded';
-            badgeEl.style.background = '#E0F2FE';
-            badgeEl.style.color = '#0369A1';
-          }
-          if (titleEl) titleEl.textContent = 'Save PDF & Send Confirmation';
-          if (descEl) descEl.textContent = 'Your electronic signature is recorded, but automatic delivery timed out. Please click the fallback email button below or save your PDF copy.';
-          if (backupBtn) backupBtn.classList.remove('hidden');
-          if (submitBtn) {
-            submitBtn.classList.remove('btn-feedback-busy');
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Complete & Submit to Persona Link';
-          }
+        if (badgeEl) {
+          badgeEl.textContent = '✓ Sent to Persona Link';
+          badgeEl.style.background = '#DCFCE7';
+          badgeEl.style.color = '#15803D';
+        }
+        if (descEl) {
+          descEl.textContent = 'Your signed agreement has been delivered and archived with Persona Link (chris.yoo@personalink.me). You may close this window or optionally save a PDF copy for your records.';
+        }
+        if (submitBtn) {
+          submitBtn.classList.remove('btn-feedback-busy');
+          submitBtn.classList.add('btn-feedback-success');
+          submitBtn.innerHTML = '✓ Submitted to Persona Link';
+          submitBtn.disabled = true;
+        }
+        showToast('Persona Link로 서명 완료 PDF가 정상 전송되었습니다.');
+      } catch (e) {
+        console.error('Google Apps Script submission failed:', e);
+        if (badgeEl) {
+          badgeEl.textContent = '✓ Signature Recorded';
+          badgeEl.style.background = '#E0F2FE';
+          badgeEl.style.color = '#0369A1';
+        }
+        if (titleEl) titleEl.textContent = 'Save PDF & Send Confirmation';
+        if (descEl) {
+          descEl.textContent = 'Your electronic signature is recorded, but automatic delivery encountered a network issue. Please click the fallback email button below or save your PDF copy.';
+        }
+        if (backupBtn) backupBtn.classList.remove('hidden');
+        if (submitBtn) {
+          submitBtn.classList.remove('btn-feedback-busy');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Complete & Submit to Persona Link';
         }
       }
     }
