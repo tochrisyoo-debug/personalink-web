@@ -1654,7 +1654,7 @@
               </div>
               <div class="sig-field-row">
                 <span class="sig-field-label">Address:</span>
-                <span class="sig-field-val">3465 Ivy Farm Path, Buford, GA 30519</span>
+                <input type="text" class="editable-input" id="sigClientAddress" placeholder="[Client Business Address]" oninput="syncClientAddressFromSig()" />
               </div>
               <div class="sig-field-row">
                 <span class="sig-field-label">Date:</span>
@@ -1886,15 +1886,11 @@
       document.getElementById('sigClientAddress').value = val;
     }
 
-    // Show or hide Exhibit A (Job Order Form)
-    function toggleExhibitSheet() {
-      const checked = document.getElementById('toggleExhibit').checked;
-      const sheet = document.getElementById('exhibitSheet');
-      if (checked) {
-        sheet.classList.remove('hidden');
-      } else {
-        sheet.classList.add('hidden');
-      }
+    function syncClientAddressFromSig() {
+      const val = document.getElementById('sigClientAddress').value;
+      const topAddr = document.getElementById('clientAddress');
+      if (topAddr) topAddr.value = val;
+    }
     }
 
     // Format today's local date as YYYY-MM-DD for <input type="date">
@@ -2288,7 +2284,7 @@
       const map = {
         ref: currentAgreementId,
         client: document.getElementById('clientName')?.value?.trim(),
-        addr: document.getElementById('clientAddress')?.value?.trim(),
+        addr: document.getElementById('clientAddress')?.value?.trim() || document.getElementById('sigClientAddress')?.value?.trim(),
         contact: document.getElementById('clientContact')?.value?.trim(),
         date: document.getElementById('effectiveDate')?.value?.trim(),
         signer: document.getElementById('clientSignerName')?.value?.trim(),
