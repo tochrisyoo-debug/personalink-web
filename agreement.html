@@ -1654,6 +1654,45 @@
               </div>
               <div class="sig-field-row">
                 <span class="sig-field-label">Address:</span>
+                <span class="sig-field-val">3465 Ivy Farm Path, Buford, GA 30519</span>
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Date:</span>
+                <input type="text" class="editable-input" id="agencySignDate" placeholder="MM / DD / YYYY" />
+              </div>
+            </div>
+
+            <!-- Client Signature Card -->
+            <div class="sig-card">
+              <div class="sig-card-label">Client</div>
+              <div class="sig-entity" id="sigClientEntity">[Client Legal Name]</div>
+
+              <div class="sig-pad-wrapper" data-party="client">
+                <div class="sig-pad-controls">
+                  <div class="sig-mode-tabs">
+                    <button type="button" class="sig-mode-btn active" onclick="setSigMode('client', 'draw', this)">Draw</button>
+                    <button type="button" class="sig-mode-btn" onclick="setSigMode('client', 'type', this)">Type</button>
+                  </div>
+                  <button type="button" class="sig-clear-btn" onclick="clearSignature('client')">Clear</button>
+                </div>
+                <div class="sig-pad-stage" id="sigStage-client">
+                  <span class="sig-placeholder">Draw signature here</span>
+                  <canvas class="sig-canvas" id="sigCanvas-client"></canvas>
+                  <input type="text" class="sig-type-input" id="sigType-client" placeholder="Type name to sign..." oninput="handleTypeSign('client')" />
+                </div>
+                <div class="sig-timestamp" id="sigTime-client"></div>
+              </div>
+
+              <div class="sig-field-row">
+                <span class="sig-field-label">Name:</span>
+                <input type="text" class="editable-input" id="clientSignerName" placeholder="[Authorized Signer Name]" />
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Title:</span>
+                <input type="text" class="editable-input" id="clientSignerTitle" placeholder="[Title]" />
+              </div>
+              <div class="sig-field-row">
+                <span class="sig-field-label">Address:</span>
                 <input type="text" class="editable-input" id="sigClientAddress" placeholder="[Client Business Address]" oninput="syncClientAddressFromSig()" />
               </div>
               <div class="sig-field-row">
@@ -1875,6 +1914,13 @@
       card.classList.add('selected');
     }
 
+    // Show/hide optional Exhibit A (Job Order) sheet
+    function toggleExhibitSheet() {
+      const checked = document.getElementById('toggleExhibit')?.checked;
+      const sheet = document.getElementById('exhibitSheet');
+      if (sheet) sheet.classList.toggle('hidden', !checked);
+    }
+
     // Sync Client Name & Address to Signature Block
     function syncClientName() {
       const val = document.getElementById('clientName').value.trim();
@@ -1890,7 +1936,6 @@
       const val = document.getElementById('sigClientAddress').value;
       const topAddr = document.getElementById('clientAddress');
       if (topAddr) topAddr.value = val;
-    }
     }
 
     // Format today's local date as YYYY-MM-DD for <input type="date">
@@ -2413,7 +2458,7 @@
         Agreement_ID: refId,
         Suggested_Filename: `${buildAgreementFilename(true)}.pdf`,
         Client_Legal_Name: clientName,
-        Client_Address: document.getElementById('clientAddress')?.value || '',
+        Client_Address: document.getElementById('clientAddress')?.value || document.getElementById('sigClientAddress')?.value || '',
         Client_Contact: document.getElementById('clientContact')?.value || '',
         Authorized_Signer: signerName || '(Signed on Pad)',
         Signer_Title: document.getElementById('clientSignerTitle')?.value || '',
