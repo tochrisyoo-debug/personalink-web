@@ -160,6 +160,43 @@
       transform: translateY(-1px);
     }
 
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.8;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-feedback-success {
+      background: #16A34A !important;
+      color: #FFFFFF !important;
+      border-color: #16A34A !important;
+      box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35) !important;
+    }
+
+    .btn-feedback-busy {
+      background: #475569 !important;
+      color: #FFFFFF !important;
+      border-color: #475569 !important;
+    }
+
+    .btn-spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: pl-spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes pl-spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* ================= DOCUMENT CANVAS ================= */
     .document-wrapper {
       max-width: 860px;
@@ -1269,9 +1306,9 @@
         <input type="checkbox" id="toggleExhibit" onchange="toggleExhibitSheet()" />
         Include Exhibit A (Job Order)
       </label>
-      <button type="button" class="btn btn-secondary" onclick="copyResumeLink()">Copy Saved Link</button>
-      <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
-      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      <button type="button" class="btn btn-secondary" onclick="copyResumeLink(this)">Copy Saved Link</button>
+      <button type="button" class="btn btn-secondary" onclick="resetForm(this)">Reset</button>
+      <button type="button" class="btn btn-primary" onclick="triggerPrintWithFeedback(this)">Print / Save PDF</button>
     </div>
   </nav>
 
@@ -1669,10 +1706,10 @@
             <div class="action-track">
               <span class="action-track-label">Need Internal Approval First? (결재용)</span>
               <div class="action-btn-row">
-                <button type="button" class="btn btn-outline-light" onclick="saveApprovalPDF()">
+                <button type="button" class="btn btn-outline-light" onclick="saveApprovalPDF(this)">
                   Save Draft PDF
                 </button>
-                <button type="button" class="btn btn-outline-light" onclick="copyResumeLink()">
+                <button type="button" class="btn btn-outline-light" onclick="copyResumeLink(this)">
                   Copy Saved Link
                 </button>
               </div>
@@ -1681,7 +1718,7 @@
             <div class="action-track">
               <span class="action-track-label highlight">Ready to Execute? (서명 완료 시)</span>
               <div class="action-btn-row">
-                <button type="button" class="btn btn-submit-cta" onclick="submitSignedAgreement()">
+                <button type="button" id="submitAgreementBtn" class="btn btn-submit-cta" onclick="submitSignedAgreement(this)">
                   Complete &amp; Submit to Persona Link
                 </button>
               </div>
@@ -1810,21 +1847,21 @@
   <!-- Submission Confirmation Modal -->
   <div class="modal-backdrop" id="submitModal" onclick="if(event.target === this) closeSubmitModal()">
     <div class="modal-card">
-      <div class="modal-badge" id="modalBadge">✓ Signature Verified</div>
-      <h3 class="modal-title" id="modalTitle">Agreement Ready to Finalize</h3>
+      <div class="modal-badge" id="modalBadge">✓ Sending to Persona Link...</div>
+      <h3 class="modal-title" id="modalTitle">Agreement Signed — You're All Set!</h3>
       <p class="modal-desc" id="modalDesc">
-        Your electronic signature has been recorded. Save your signed PDF copy below for your records.
+        No further action is required. Your signed agreement is being delivered to Persona Link (chris.yoo@personalink.me).
       </p>
       <div class="modal-summary" id="modalSummary"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" onclick="downloadSignedPDF()">
-          Save Signed PDF Copy (For Your Records)
+          Download Signed PDF Copy (Optional)
         </button>
-        <button type="button" class="btn btn-secondary" style="background:#0F172A;color:#FFFFFF;" onclick="sendSignedEmail()">
-          Open Email App (Optional Backup)
+        <button type="button" id="modalBackupEmailBtn" class="btn btn-secondary hidden" style="background:#0F172A;color:#FFFFFF;" onclick="sendSignedEmail()">
+          Send via Email App (Fallback)
         </button>
         <button type="button" class="btn btn-modal-close" onclick="closeSubmitModal()">
-          Return to Agreement
+          Done / Close
         </button>
       </div>
     </div>
@@ -2098,7 +2135,7 @@
     }
 
     // Reset all editable fields, fee selection, and signatures
-    function resetForm() {
+    function resetForm(btn) {
       document.querySelectorAll('.editable-input').forEach(el => {
         if (el.id === 'effectiveDate') {
           const todayISO = getTodayISO();
@@ -2122,6 +2159,39 @@
         exhibitToggle.checked = false;
         toggleExhibitSheet();
       }
+
+      const submitBtn = document.getElementById('submitAgreementBtn');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('btn-feedback-success', 'btn-feedback-busy');
+        submitBtn.textContent = 'Complete & Submit to Persona Link';
+      }
+
+      flashButtonFeedback(btn, '✓ Reset Done', 'btn-feedback-success', 1600);
+    }
+
+    // Visual feedback helper so every button clearly shows it was clicked
+    function flashButtonFeedback(btn, label, cssClass, durationMs) {
+      if (!btn) return;
+      if (!btn.dataset.origHtml) {
+        btn.dataset.origHtml = btn.innerHTML;
+      }
+      clearTimeout(btn._feedbackTimer);
+      btn.classList.remove('btn-feedback-success', 'btn-feedback-busy');
+      if (cssClass) btn.classList.add(cssClass);
+      btn.innerHTML = label;
+      btn.disabled = true;
+
+      btn._feedbackTimer = setTimeout(() => {
+        btn.innerHTML = btn.dataset.origHtml;
+        btn.classList.remove('btn-feedback-success', 'btn-feedback-busy');
+        btn.disabled = false;
+      }, durationMs || 2000);
+    }
+
+    function triggerPrintWithFeedback(btn) {
+      flashButtonFeedback(btn, 'Opening PDF...', 'btn-feedback-busy', 1400);
+      setTimeout(() => window.print(), 120);
     }
 
     // ================= TWO-TRACK WORKFLOW (APPROVAL DRAFT + SUBMIT) =================
@@ -2158,7 +2228,8 @@
     }
 
     // Track 1A: Save clean Draft PDF for internal corporate approval (결재용)
-    function saveApprovalPDF() {
+    function saveApprovalPDF(btn) {
+      flashButtonFeedback(btn, 'Opening PDF...', 'btn-feedback-busy', 1500);
       const client = (document.getElementById('clientName')?.value || 'Client').trim().replace(/\s+/g, '_');
       const prevTitle = document.title;
       document.title = `PersonaLink_Agreement_Draft_${client}`;
@@ -2166,11 +2237,11 @@
       setTimeout(() => {
         window.print();
         document.title = prevTitle;
-      }, 250);
+      }, 200);
     }
 
     // Track 1B: Copy pre-filled URL so client doesn't re-type after internal approval
-    function copyResumeLink() {
+    function copyResumeLink(btn) {
       const params = new URLSearchParams();
       const map = {
         client: document.getElementById('clientName')?.value?.trim(),
@@ -2197,6 +2268,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
+        flashButtonFeedback(btn, '✓ Link Copied!', 'btn-feedback-success', 2200);
         showToast('입력 내용이 담긴 링크가 복사되었습니다! 결재 후 이 링크로 바로 서명하세요.');
       } catch (err) {
         showToast('링크 복사에 실패했습니다. 브라우저 주소창을 확인해 주세요.');
@@ -2238,7 +2310,8 @@
     }
 
     // Track 2: Validate signature and open finalization modal (+ optional webhook auto-send)
-    async function submitSignedAgreement() {
+    async function submitSignedAgreement(btn) {
+      const submitBtn = btn || document.getElementById('submitAgreementBtn');
       const clientName = document.getElementById('clientName')?.value?.trim();
       const signerName = document.getElementById('clientSignerName')?.value?.trim();
 
@@ -2251,6 +2324,14 @@
         showToast('하단 Client 서명란에 전자서명을 입력한 뒤 제출해 주세요.');
         document.getElementById('sigStage-client')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
+      }
+
+      // Immediately lock & show sending state on the button to prevent double-clicks
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.remove('btn-feedback-success');
+        submitBtn.classList.add('btn-feedback-busy');
+        submitBtn.innerHTML = '<span class="btn-spinner"></span> Sending...';
       }
 
       const feeInfo = getSelectedFeeInfo();
@@ -2270,10 +2351,21 @@
       const badgeEl = document.getElementById('modalBadge');
       const titleEl = document.getElementById('modalTitle');
       const descEl = document.getElementById('modalDesc');
+      const backupBtn = document.getElementById('modalBackupEmailBtn');
 
-      // Auto-transmit directly to chris.yoo@personalink.me
+      // Open confirmation modal IMMEDIATELY (0ms wait) so the client never stares at a frozen screen
+      if (backupBtn) backupBtn.classList.add('hidden');
+      if (badgeEl) {
+        badgeEl.textContent = '⏳ Sending to Persona Link...';
+        badgeEl.style.background = '#FEF3C7';
+        badgeEl.style.color = '#B45309';
+      }
+      if (titleEl) titleEl.textContent = "Agreement Signed — You're All Set!";
+      if (descEl) descEl.textContent = 'No further action is required. We are delivering your signed confirmation to Persona Link (chris.yoo@personalink.me) in the background.';
+      document.getElementById('submitModal').classList.add('open');
+
+      // Transmit in the background to chris.yoo@personalink.me
       if (AUTO_SUBMIT_WEBHOOK_URL) {
-        showToast('Persona Link로 서명 내역을 전송 중입니다...');
         try {
           const res = await fetch(AUTO_SUBMIT_WEBHOOK_URL, {
             method: 'POST',
@@ -2295,22 +2387,39 @@
             })
           });
           if (res.ok) {
-            if (badgeEl) badgeEl.textContent = '✓ Sent to Persona Link';
-            if (titleEl) titleEl.textContent = 'Agreement Submitted Successfully';
-            if (descEl) descEl.textContent = 'Your signed agreement details have been automatically sent to Persona Link (chris.yoo@personalink.me). Please save a signed PDF copy below for your records.';
-            showToast('서명 완료! Persona Link 이메일로 자동 전송되었습니다.');
+            if (badgeEl) {
+              badgeEl.textContent = '✓ Sent to Persona Link';
+              badgeEl.style.background = '#DCFCE7';
+              badgeEl.style.color = '#15803D';
+            }
+            if (descEl) descEl.textContent = 'Your signed agreement has been delivered to Persona Link (chris.yoo@personalink.me). You may close this window or optionally save a PDF copy for your records.';
+            if (submitBtn) {
+              submitBtn.classList.remove('btn-feedback-busy');
+              submitBtn.classList.add('btn-feedback-success');
+              submitBtn.innerHTML = '✓ Submitted to Persona Link';
+              submitBtn.disabled = true;
+            }
+            showToast('Persona Link로 서명 내역이 정상 전송되었습니다.');
           } else {
             throw new Error('Auto-send returned non-OK status');
           }
         } catch (e) {
           console.error('Auto-submit failed:', e);
-          if (badgeEl) badgeEl.textContent = '✓ Signature Recorded';
+          if (badgeEl) {
+            badgeEl.textContent = '✓ Signature Recorded';
+            badgeEl.style.background = '#E0F2FE';
+            badgeEl.style.color = '#0369A1';
+          }
           if (titleEl) titleEl.textContent = 'Save PDF & Send Confirmation';
-          if (descEl) descEl.textContent = 'Your electronic signature is recorded. Please save your signed PDF copy and click the email button below to notify Persona Link.';
+          if (descEl) descEl.textContent = 'Your electronic signature is recorded, but automatic delivery timed out. Please click the fallback email button below or save your PDF copy.';
+          if (backupBtn) backupBtn.classList.remove('hidden');
+          if (submitBtn) {
+            submitBtn.classList.remove('btn-feedback-busy');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Complete & Submit to Persona Link';
+          }
         }
       }
-
-      document.getElementById('submitModal').classList.add('open');
     }
 
     function closeSubmitModal() {
