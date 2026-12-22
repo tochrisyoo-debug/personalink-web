@@ -8,7 +8,7 @@
   <title>Persona Link — Recruiting & Direct-Hire Services Agreement</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Herr+Von+Muellerhoff&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --pl-orange: #EB7C22;
@@ -817,11 +817,13 @@
       border: none;
       background: transparent;
       text-align: center;
-      font-family: 'Dancing Script', cursive;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--pl-navy);
-      padding: 8px 12px;
+      font-family: 'Herr Von Muellerhoff', 'Dancing Script', cursive;
+      font-size: 50px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #0F2557;
+      transform: rotate(-3deg);
+      padding: 4px 12px;
     }
 
     .sig-type-input:focus {
@@ -1591,15 +1593,15 @@
               <div class="sig-pad-wrapper" data-party="agency">
                 <div class="sig-pad-controls">
                   <div class="sig-mode-tabs">
-                    <button type="button" class="sig-mode-btn active" onclick="setSigMode('agency', 'draw', this)">Draw</button>
-                    <button type="button" class="sig-mode-btn" onclick="setSigMode('agency', 'type', this)">Type</button>
+                    <button type="button" class="sig-mode-btn" onclick="setSigMode('agency', 'draw', this)">Draw</button>
+                    <button type="button" class="sig-mode-btn active" onclick="setSigMode('agency', 'type', this)">Type</button>
                   </div>
                   <button type="button" class="sig-clear-btn" onclick="clearSignature('agency')">Clear</button>
                 </div>
-                <div class="sig-pad-stage" id="sigStage-agency">
+                <div class="sig-pad-stage mode-type has-sig" id="sigStage-agency">
                   <span class="sig-placeholder">Draw signature here</span>
                   <canvas class="sig-canvas" id="sigCanvas-agency"></canvas>
-                  <input type="text" class="sig-type-input" id="sigType-agency" placeholder="Type name to sign..." oninput="handleTypeSign('agency')" />
+                  <input type="text" class="sig-type-input" id="sigType-agency" value="Chris Yoo" placeholder="Type name to sign..." oninput="handleTypeSign('agency')" />
                 </div>
                 <div class="sig-timestamp" id="sigTime-agency"></div>
               </div>
@@ -2073,6 +2075,28 @@
       if (dateField) dateField.value = '';
     }
 
+    // Pre-populate Agency (Chris Yoo) signature so sent links are already countersigned
+    function initAgencyPreSignature() {
+      const stage = document.getElementById('sigStage-agency');
+      const typeInput = document.getElementById('sigType-agency');
+      const timeEl = document.getElementById('sigTime-agency');
+      const dateField = document.getElementById('agencySignDate');
+
+      if (stage) stage.classList.add('mode-type', 'has-sig');
+      if (typeInput) typeInput.value = 'Chris Yoo';
+      if (dateField) dateField.value = getTodayFormatted();
+      if (timeEl) timeEl.textContent = `✓ Pre-signed by Agency • ${getTodayFormatted()}`;
+
+      const wrapper = stage?.closest('.sig-pad-wrapper');
+      if (wrapper) {
+        const btns = wrapper.querySelectorAll('.sig-mode-btn');
+        if (btns.length === 2) {
+          btns[0].classList.remove('active');
+          btns[1].classList.add('active');
+        }
+      }
+    }
+
     // Reset all editable fields, fee selection, and signatures
     function resetForm() {
       document.querySelectorAll('.editable-input').forEach(el => {
@@ -2087,6 +2111,7 @@
 
       document.getElementById('sigClientEntity').textContent = '[Client Legal Name]';
       clearSignature('agency');
+      initAgencyPreSignature();
       clearSignature('client');
 
       const optionA = document.querySelector('.fee-card[data-option="A"]');
@@ -2330,6 +2355,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initEffectiveDate();
       initSignaturePad('agency');
+      initAgencyPreSignature();
       initSignaturePad('client');
       loadFromURLParams();
     });
