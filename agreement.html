@@ -1365,6 +1365,7 @@
           </div>
           <div class="doc-ref-box">
             <div>FORM: <span class="ref-val">PL-MSA-2026</span></div>
+            <div>REF ID: <span class="ref-val" id="agreementRefId">PL-2026-0000</span></div>
             <div>JURISDICTION: <span class="ref-val">GA, USA</span></div>
           </div>
         </div>
@@ -1914,6 +1915,50 @@
       return `${m} / ${d} / ${y}`;
     }
 
+    // Generate & manage unique Agreement Reference ID (e.g., PL-20261222-4819)
+    let currentAgreementId = '';
+    function generateAgreementId() {
+      const dateCompact = getTodayISO().replace(/-/g, '');
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `PL-${dateCompact}-${rand}`;
+    }
+
+    function setAgreementId(id) {
+      currentAgreementId = id || generateAgreementId();
+      const refEl = document.getElementById('agreementRefId');
+      if (refEl) refEl.textContent = currentAgreementId;
+    }
+
+    // Build clean, OS-safe PDF filename using Client Company Name + Agreement ID
+    function sanitizeFilenamePart(str) {
+      return String(str || '')
+        .trim()
+        .replace(/[<>:"/\\|?*]+/g, '')
+        .replace(/\s+/g, '_')
+        .slice(0, 50) || 'Client';
+    }
+
+    function buildAgreementFilename(isSigned) {
+      const clientRaw = document.getElementById('clientName')?.value?.trim();
+      const safeClient = sanitizeFilenamePart(clientRaw);
+      const statusTag = isSigned ? 'SIGNED' : 'DRAFT';
+      const refId = currentAgreementId || generateAgreementId();
+      return `PersonaLink_${statusTag}_${safeClient}_${refId}`;
+    }
+
+    function printWithSmartFilename(isSigned) {
+      const prevTitle = document.title;
+      document.title = buildAgreementFilename(isSigned);
+      const restore = () => {
+        document.title = prevTitle;
+        window.removeEventListener('afterprint', restore);
+      };
+      window.addEventListener('afterprint', restore);
+      window.print();
+      // Fallback restore in case browser does not fire afterprint
+      setTimeout(restore, 3000);
+    }
+
     // Initialize Effective Date to today and prevent selecting past dates
     function initEffectiveDate() {
       const dateInput = document.getElementById('effectiveDate');
@@ -2160,6 +2205,8 @@
         toggleExhibitSheet();
       }
 
+      setAgreementId(generateAgreementId());
+
       const submitBtn = document.getElementById('submitAgreementBtn');
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -2191,12 +2238,15 @@
 
     function triggerPrintWithFeedback(btn) {
       flashButtonFeedback(btn, 'Opening PDF...', 'btn-feedback-busy', 1400);
-      setTimeout(() => window.print(), 120);
+      const isSigned = hasPartySigned('client');
+      setTimeout(() => printWithSmartFilename(isSigned), 120);
     }
 
     // ================= TWO-TRACK WORKFLOW (APPROVAL DRAFT + SUBMIT) =================
     // Zero-signup automatic email delivery directly to chris.yoo@personalink.me
     const AUTO_SUBMIT_WEBHOOK_URL = 'https://formsubmit.co/ajax/chris.yoo@personalink.me';
+    // Optional: Paste a Google Apps Script Web App URL here to auto-save signed PDFs into Google Drive + Google Sheets
+    const GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL = '';
 
     let toastTimer = null;
     function showToast(msg) {
@@ -2230,20 +2280,15 @@
     // Track 1A: Save clean Draft PDF for internal corporate approval (결재용)
     function saveApprovalPDF(btn) {
       flashButtonFeedback(btn, 'Opening PDF...', 'btn-feedback-busy', 1500);
-      const client = (document.getElementById('clientName')?.value || 'Client').trim().replace(/\s+/g, '_');
-      const prevTitle = document.title;
-      document.title = `PersonaLink_Agreement_Draft_${client}`;
       showToast('결재용 PDF 저장 창을 엽니다. (Save as PDF 선택)');
-      setTimeout(() => {
-        window.print();
-        document.title = prevTitle;
-      }, 200);
+      setTimeout(() => printWithSmartFilename(false), 200);
     }
 
     // Track 1B: Copy pre-filled URL so client doesn't re-type after internal approval
     function copyResumeLink(btn) {
       const params = new URLSearchParams();
       const map = {
+        ref: currentAgreementId,
         client: document.getElementById('clientName')?.value?.trim(),
         addr: document.getElementById('clientAddress')?.value?.trim(),
         contact: document.getElementById('clientContact')?.value?.trim(),
@@ -2280,6 +2325,9 @@
     function loadFromURLParams() {
       const params = new URLSearchParams(window.location.search);
       if (!params.toString()) return;
+
+      const refParam = params.get('ref');
+      if (refParam) setAgreementId(refParam);
 
       const setVal = (id, key) => {
         const val = params.get(key);
@@ -2337,10 +2385,12 @@
       const feeInfo = getSelectedFeeInfo();
       const effDate = document.getElementById('effectiveDate')?.value || getTodayISO();
       const signTime = document.getElementById('sigTime-client')?.textContent || `Signed ${getTodayFormatted()}`;
+      const refId = currentAgreementId || generateAgreementId();
 
       // Populate confirmation modal summary
       const summaryEl = document.getElementById('modalSummary');
       summaryEl.innerHTML = `
+        <div><span>Agreement ID:</span><strong>${refId}</strong></div>
         <div><span>Client:</span><strong>${clientName}</strong></div>
         <div><span>Authorized Signer:</span><strong>${signerName || '(Signed on Pad)'}</strong></div>
         <div><span>Effective Date:</span><strong>${effDate}</strong></div>
@@ -2365,6 +2415,41 @@
       document.getElementById('submitModal').classList.add('open');
 
       // Transmit in the background to chris.yoo@personalink.me
+      const submissionPayload = {
+        _subject: `[Signed Recruiting Agreement] ${clientName} (${refId})`,
+        _template: 'table',
+        Agreement_ID: refId,
+        Suggested_Filename: `${buildAgreementFilename(true)}.pdf`,
+        Client_Legal_Name: clientName,
+        Client_Address: document.getElementById('clientAddress')?.value || '',
+        Client_Contact: document.getElementById('clientContact')?.value || '',
+        Authorized_Signer: signerName || '(Signed on Pad)',
+        Signer_Title: document.getElementById('clientSignerTitle')?.value || '',
+        Effective_Date: effDate,
+        Selected_Fee_Schedule: feeInfo.label,
+        Electronic_Signature_Timestamp: signTime
+      };
+
+      // Optional: Auto-archive into Google Drive + Google Sheets if Apps Script URL is configured
+      if (GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL) {
+        const clientCanvas = document.getElementById('sigCanvas-client');
+        const clientStage = document.getElementById('sigStage-client');
+        const clientSigData = clientStage?.classList.contains('mode-type')
+          ? (document.getElementById('sigType-client')?.value || '')
+          : (clientCanvas ? clientCanvas.toDataURL('image/png') : '');
+
+        fetch(GOOGLE_DRIVE_ARCHIVE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ...submissionPayload,
+            Client_Signature_Type: clientStage?.classList.contains('mode-type') ? 'type' : 'draw',
+            Client_Signature_Data: clientSigData
+          })
+        }).catch(err => console.warn('Google Drive archive webhook error:', err));
+      }
+
       if (AUTO_SUBMIT_WEBHOOK_URL) {
         try {
           const res = await fetch(AUTO_SUBMIT_WEBHOOK_URL, {
@@ -2373,18 +2458,7 @@
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             },
-            body: JSON.stringify({
-              _subject: `[Signed Recruiting Agreement] ${clientName}`,
-              _template: 'table',
-              Client_Legal_Name: clientName,
-              Client_Address: document.getElementById('clientAddress')?.value || '',
-              Client_Contact: document.getElementById('clientContact')?.value || '',
-              Authorized_Signer: signerName || '(Signed on Pad)',
-              Signer_Title: document.getElementById('clientSignerTitle')?.value || '',
-              Effective_Date: effDate,
-              Selected_Fee_Schedule: feeInfo.label,
-              Electronic_Signature_Timestamp: signTime
-            })
+            body: JSON.stringify(submissionPayload)
           });
           if (res.ok) {
             if (badgeEl) {
@@ -2427,14 +2501,8 @@
     }
 
     function downloadSignedPDF() {
-      const client = (document.getElementById('clientName')?.value || 'Client').trim().replace(/\s+/g, '_');
-      const prevTitle = document.title;
-      document.title = `PersonaLink_SIGNED_Agreement_${client}`;
       closeSubmitModal();
-      setTimeout(() => {
-        window.print();
-        document.title = prevTitle;
-      }, 200);
+      setTimeout(() => printWithSmartFilename(true), 200);
     }
 
     function sendSignedEmail() {
@@ -2462,6 +2530,7 @@
 
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
+      setAgreementId(generateAgreementId());
       initEffectiveDate();
       initSignaturePad('agency');
       initAgencyPreSignature();
